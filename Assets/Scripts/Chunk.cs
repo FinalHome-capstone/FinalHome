@@ -42,7 +42,12 @@ public class Chunk : MonoBehaviour
         {
             return chunkSizeY;
         }
-   
+  
+    public bool tileAtChunkExists(int x,int y)
+        {
+            return tileData[y][x] != null;
+        }        
+
     //Logic flaw: if you already have a large array of Tiles of type "Tile", then why are you adding it again to the chunk?
     public void addTile(Tile.Tile tile)
     {

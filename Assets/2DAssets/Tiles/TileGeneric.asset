@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: TileGeneric
   m_EditorClassIdentifier: Assembly-CSharp::TilemapCustomTile
   currBlockType: 0
-  sprite: {fileID: 21300000, guid: d6b5ed1f9c57a594eb0968faa5799533, type: 3}
+  grassSprite: {fileID: 21300000, guid: d6b5ed1f9c57a594eb0968faa5799533, type: 3}
