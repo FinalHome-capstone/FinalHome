@@ -30,7 +30,7 @@ public class TerrainGenerator : MonoBehaviour
 
     const int MAX_CAVE_HEIGHT = 50;
 
-    const int SEED = 5400;
+    const int SEED = 5200;
 
     const int TILE_SIZE = 8;
 
@@ -54,8 +54,9 @@ public class TerrainGenerator : MonoBehaviour
         }
 
         GenerateHeightTerrain();
-        //GenerateCaveEmptyTiles(50);
-        //CarveWormFlood(200);
+        GenerateCaveEmptyTiles(50);
+        CarveWormFlood(50000,200,15,150);
+        //CarveWorm(500, 250, 200);
         ShowChunk();
 
     }
@@ -110,52 +111,120 @@ public class TerrainGenerator : MonoBehaviour
 
     }
 
-    void CarveWormFlood(int worm_length)
+    void CarveWormFlood(int worm_length,int iterations,int step,int y_limit)
         {
-            for(int y = 0; y < 10; y++)
+            for(int y = 0; y < iterations; y+=step)
             {
-                for(int x = 0; x < 10; x++)
+                for(int x = 0; x < iterations; x+=step)
                 {
-                    int rand_x = Mathf.FloorToInt(Mathf.Clamp(Mathf.PerlinNoise1D(x + SEED), 0, MAPSIZE_X));
-                    int rand_y = Mathf.FloorToInt(Mathf.Clamp(Mathf.PerlinNoise1D(y + SEED), 0, MAPSIZE_Y));
-                    
-                    CarveWorm(rand_x, rand_y, worm_length);
+                    float rand_x = (Mathf.PerlinNoise1D(x*0.01f + SEED));
+                    float rand_y = (Mathf.PerlinNoise1D(y*0.01f + SEED));
+
+
+                    int x_start = Mathf.FloorToInt(rand_x*(MAPSIZE_X-1)); 
+                    int y_start = Mathf.FloorToInt(rand_y*(MAPSIZE_Y-y_limit-1));
+        
+                    //TODO: Fix xstart and y start sticking to the same values
+                    //print($"X START: {x_start}, Y START: {y_start}");
+
+                    CarveWorm(x_start, y_start, worm_length);
 
                 }
             }
+
+
         }
 
         //TODO: Fix worming
-    void CarveWorm(int startX, int startY, int length)
+    void CarveWorm(int startX, int startY, int run_length)
         {
-            float pi = 6.28318f;
-
-            float x = startX;
-            float y = startY;
+            //float pi = 6.28318f;
             
-            for(int i = 0; i < length; i++)
+            int x = startX;
+            int y = startY;
+
+            float xWatch = 0;
+            float yWatch = 0;
+
+
+
+            
+            for(int i = 0; i < run_length; i++)
             {
-                float rand_angle = Mathf.PerlinNoise(x+SEED, y+SEED) * pi;
 
-                float int_x = Mathf.Clamp(x, 0, MAPSIZE_X-1);
-                float int_y = Mathf.Clamp(y, 0, MAPSIZE_Y-1);
+                float rand_angle = Mathf.PerlinNoise(x*0.1f+SEED, y*0.1f+SEED) * Mathf.PI * 2f;
+                //float rand_angle = Random.Range(0f, Mathf.PI * 2);
 
-                
-                if (sourceTiles[(int)int_y][(int)int_x] != null)
-                {
-                    sourceTiles[(int)int_y][(int)int_x] = null;
-                }
-
-                x += Mathf.Abs(Mathf.Cos(rand_angle));
-                y += Mathf.Abs(Mathf.Sin(rand_angle));
-
-                if(x >= MAPSIZE_X || y >= MAPSIZE_Y)
+                if (x >= MAPSIZE_X || y >= MAPSIZE_Y || x < 0 || y < 0)
                 {
                     break;
                 } 
+            
+                //TODO:Replace with circle cutting
+                if (sourceTiles[y][x] != null)
+                {
+                    //sourceTiles[y][x] = null;
+                    CarveCircle(x, y, 4);
+                }
+
+                xWatch += Mathf.Cos(rand_angle);
+                yWatch += Mathf.Sin(rand_angle);
+
+                //print($"X:{x} Y:{y}");
+
+                if(xWatch >= 1)
+                {
+                    x += 1;
+                    xWatch -= 1;
+                }
+
+                else if(xWatch <= -1)
+                {
+                    x -= 1;
+                    xWatch += 1;
+                } 
+
+                if(yWatch >= 1)
+                {
+                    y += 1;
+                    yWatch -= 1;
+                }
+
+                else if(yWatch <= -1)
+                {
+                    y -= 1;
+                    yWatch += 1;
+                }
+
 
             }
 
+        }
+
+
+       void CarveCircle(int x_start, int y_start, int radius) { 
+            for(int y = y_start - radius; y <= y_start + radius; y ++)
+            {
+                for(int x = x_start - radius; x <=  x_start + radius; x ++)
+                {
+                    int dx = x - x_start;
+                    int dy = y - y_start;
+
+                    int x_dis_squared = dx * dx;
+                    int y_dis_squared = dy * dy;
+
+                    if(x_dis_squared + y_dis_squared < radius * radius)
+                    {
+                        if (y < MAPSIZE_Y && x < MAPSIZE_X && x >= 0 && y >= 0)
+                        {
+                            //Debug.Log("X:"+x);
+                            //Debug.Log("Y:"+y);
+                            sourceTiles[y][x] = null; 
+                        }
+
+                    }
+                }
+            }
         }
 
     void GenerateCaveEmptyTiles(int y_limit)
