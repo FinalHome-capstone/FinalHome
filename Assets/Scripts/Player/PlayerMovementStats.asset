@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9507b1b24d6217a44abe0f0b7876cee1, type: 3}
+  m_Name: PlayerMovementStats
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovemenStats
+  MaxWalkSpeed: 12.5
+  GroundAcceleration: 5
+  GroundDecelertion: 20
+  AirAceleration: 5
+  AirDeceleration: 5
+  MaxRunSpeed: 20
+  GroundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  GroundDetectionRayLength: 0.08
+  HeadDetectionRayLength: 0.08
+  HeadWidth: 0.75
+  JumpHeight: 4
+  JumpHeightCompensationFactor: 1.054
+  TimeTillJumpApex: 0.35
+  FallGravityMultiplier: 1.8
+  GravityOnReleaseMultiplier: 3
+  MaxFallSpeed: 35
+  NumberOfJumpsAllowed: 2
+  TimeForUpwardsCancel: 0.2
+  ApexThreshold: 0.98
+  ApexHangTime: 0.025
+  JumpBufferTime: 0.125
+  JumpCoyoteTime: 0.1
+  DebugShowIsGroundedBox: 1
+  DebugShowHeadBumpBox: 0
+  ShowWalkJumpArc: 0
+  ShowRunJumpArc: 0
+  StopOnCollision: 1
+  DrawRight: 1
+  ArcResolution: 20
+  VisualizationSteps: 90
