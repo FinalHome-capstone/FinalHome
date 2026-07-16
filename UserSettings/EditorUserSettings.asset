@@ -5,11 +5,38 @@ EditorUserSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 4
   m_ConfigSettings:
+    GraphicsSettingsInspector_UserSettings:
+      value: 18134705175a055722080a3115371d4a0d55006876786860616b0471b8b07a68ffab74f9ee2a3a30300cea1a11320d0beb1a0c25f7060f494b4cdf1b18f3045e38cb5ad8
+      flags: 0
     QuickInstaller_com.unity.purchasing_installRecorded:
       value: 2550581500
       flags: 0
     QuickInstaller_com.unity.services.levelplay_installRecorded:
       value: 2550581500
+      flags: 0
+    RecentlyUsedSceneGuid-0:
+      value: 05040c5353035d5d585d5e7445705944414e497e2829743329781c62b1b06c3d
+      flags: 0
+    RecentlyUsedSceneGuid-1:
+      value: 0602045e51565a0f5f570d2143255b444f4f4072782d76637e7f4a65e7b5356f
+      flags: 0
+    RecentlyUsedSceneGuid-2:
+      value: 5252030453045b0f090a5a7113725944121540737d2b24602f7d4431e1b03268
+      flags: 0
+    RecentlyUsedSceneGuid-3:
+      value: 0553070054005c030b5d0d761472594447154a2b75297661287e1f63e0b1676a
+      flags: 0
+    RecentlyUsedSceneGuid-4:
+      value: 5b0150555c0d0d5f5f5b5e711427094410161c737d7e7e34787f4d6ab0e66d6a
+      flags: 0
+    RecentlyUsedSceneGuid-5:
+      value: 53085152505351585c575a7b40705e444e4f4a29287e70617a70486bb2b1653c
+      flags: 0
+    RecentlyUsedSceneGuid-6:
+      value: 0205505754540d5d5d565f744922084445154b7d2a7d7f647e794b6bbab93769
+      flags: 0
+    RecentlyUsedSceneGuid-7:
+      value: 5706045107505d080c5f5d70127a5944174f1d7f797a7460747e1e61b2e3613a
       flags: 0
     vcSharedLogLevel:
       value: 0d5e400f0650
