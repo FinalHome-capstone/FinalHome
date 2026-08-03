@@ -1,0 +1,48 @@
+.menu-root {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(30, 30, 30);
+}
+
+.title-label {
+    font-size: 48px;
+    color: white;
+    margin-bottom: 40px;
+    -unity-font-style: bold;
+}
+
+.button-column {
+    align-items: center;
+}
+
+.state-button {
+    width: 200px;
+    margin: 6px;
+    padding: 8px 16px;
+    font-size: 16px;
+}
+
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.overlay-title {
+    font-size: 32px;
+    color: white;
+    margin-bottom: 8px;
+    -unity-font-style: bold;
+}
+
+.overlay-subtitle {
+    font-size: 16px;
+    color: rgb(200, 200, 200);
+    margin-bottom: 20px;
+}
