@@ -24,7 +24,7 @@ MonoBehaviour:
   GroundDetectionRayLength: 0.08
   HeadDetectionRayLength: 0.08
   HeadWidth: 0.75
-  JumpHeight: 4
+  JumpHeight: 6
   JumpHeightCompensationFactor: 1.054
   TimeTillJumpApex: 0.35
   FallGravityMultiplier: 1.8
