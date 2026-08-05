@@ -1,9 +1,14 @@
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Mm]emoryCaptures/
-UserSettings/
-.vs
+# --- Unity Crash & Auto-Recovery Backups ---
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/[Cc]rash[Dd]ump/
+sysinfo.txt
+
+# --- Visual Studio & IDE artifacts ---
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
