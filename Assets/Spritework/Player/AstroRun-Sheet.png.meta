@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -115,18 +115,18 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 360
-        height: 680
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.3, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8fb9ce95e31578e489d77f4a15c47f4c
-      internalID: -865373393
+      spriteID: 3437e44325a47fd469bbcb4b656ef5a3
+      internalID: -1147064019
       vertices: []
       indices: 
       edges: []
@@ -135,20 +135,20 @@ TextureImporter:
       name: AstroRun-Sheet_1
       rect:
         serializedVersion: 2
-        x: 360
+        x: 64
         y: 0
-        width: 360
-        height: 680
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.3, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d176a019ff213124d90db6bf1ee75ae3
-      internalID: -511895594
+      spriteID: d72d443440f23a04bb07deb44256841c
+      internalID: -239988674
       vertices: []
       indices: 
       edges: []
@@ -157,20 +157,20 @@ TextureImporter:
       name: AstroRun-Sheet_2
       rect:
         serializedVersion: 2
-        x: 720
+        x: 128
         y: 0
-        width: 360
-        height: 680
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.3, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b4a2cbdf263b4db40a96931ddfbb6768
-      internalID: -743825880
+      spriteID: eae59ee640ed987438ae110f1353f7f5
+      internalID: 876725924
       vertices: []
       indices: 
       edges: []
@@ -179,20 +179,20 @@ TextureImporter:
       name: AstroRun-Sheet_3
       rect:
         serializedVersion: 2
-        x: 1080
+        x: 192
         y: 0
-        width: 360
-        height: 680
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.3, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46fe26592e0d21f439ca83693e36799b
-      internalID: 1946894698
+      spriteID: 7639fa3368cb8da45b5836380bacb010
+      internalID: 1725484940
       vertices: []
       indices: 
       edges: []
@@ -201,20 +201,20 @@ TextureImporter:
       name: AstroRun-Sheet_4
       rect:
         serializedVersion: 2
-        x: 1440
+        x: 256
         y: 0
-        width: 360
-        height: 680
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.3, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5fd0cddbc6e45149a391573b9a32f91
-      internalID: 1636731078
+      spriteID: 08ad8cce4f0a24d439fd50e68b996da8
+      internalID: -1415830221
       vertices: []
       indices: 
       edges: []
@@ -223,20 +223,20 @@ TextureImporter:
       name: AstroRun-Sheet_5
       rect:
         serializedVersion: 2
-        x: 1800
+        x: 320
         y: 0
-        width: 360
-        height: 680
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.3, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 26970c75a986dae4cb7c8bf01a3deb3b
-      internalID: 185954829
+      spriteID: 2b5bdb77746d2ac49a8486afee38ba86
+      internalID: -1972890578
       vertices: []
       indices: 
       edges: []
@@ -245,20 +245,20 @@ TextureImporter:
       name: AstroRun-Sheet_6
       rect:
         serializedVersion: 2
-        x: 2160
+        x: 384
         y: 0
-        width: 360
-        height: 680
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.3, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30de20af2f2e5754ea6e70dd8ccf22bd
-      internalID: 930478139
+      spriteID: 37dd4c7c9210cee4e9a42f6660cb6e34
+      internalID: -47112290
       vertices: []
       indices: 
       edges: []
@@ -267,20 +267,20 @@ TextureImporter:
       name: AstroRun-Sheet_7
       rect:
         serializedVersion: 2
-        x: 2520
+        x: 448
         y: 0
-        width: 360
-        height: 680
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.3, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff51375e5c170674b96fc1b23994308b
-      internalID: -1952376462
+      spriteID: 9bb237dfd214d3c49a4944d493183b5f
+      internalID: 1822644020
       vertices: []
       indices: 
       edges: []
@@ -289,7 +289,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f0fb35f198169da4fb126f079a723071
+    spriteID: 720cbfc187b386042832a2e91458f2d2
     internalID: 0
     vertices: []
     indices: 
@@ -299,16 +299,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":360.0,"y":680.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      AstroRun-Sheet_0: -865373393
-      AstroRun-Sheet_1: -511895594
-      AstroRun-Sheet_2: -743825880
-      AstroRun-Sheet_3: 1946894698
-      AstroRun-Sheet_4: 1636731078
-      AstroRun-Sheet_5: 185954829
-      AstroRun-Sheet_6: 930478139
-      AstroRun-Sheet_7: -1952376462
+      AstroRun-Sheet_0: -1147064019
+      AstroRun-Sheet_1: -239988674
+      AstroRun-Sheet_2: 876725924
+      AstroRun-Sheet_3: 1725484940
+      AstroRun-Sheet_4: -1415830221
+      AstroRun-Sheet_5: -1972890578
+      AstroRun-Sheet_6: -47112290
+      AstroRun-Sheet_7: 1822644020
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
