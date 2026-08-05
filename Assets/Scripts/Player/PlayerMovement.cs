@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
@@ -6,6 +5,15 @@ public class PlayerMovement : MonoBehaviour
     public PlayerMovemenStats MoveStats;
     [SerializeField] private Collider2D _feetColl;
     [SerializeField] private Collider2D _bodyColl;
+
+    [Header("Damage Knockback")]
+    [SerializeField] private float knockbackForceX = 6f;
+    [SerializeField] private float knockbackForceY = 8f;
+    [SerializeField] private float knockbackDuration = 0.35f;
+
+    private bool _isKnockedBack;
+    private float _knockbackTimer;
+    private float _knockbackXVelocity;
 
     private Rigidbody2D _rb;
     private Animator _animator;
@@ -52,6 +60,15 @@ public class PlayerMovement : MonoBehaviour
     {
         //1. First check if you are touching ground or ceiling.
         CollissionChecks();
+
+        // If player is knocked back, do not allow normal movement to cancel it
+        if (_isKnockedBack)
+        {
+            HandleDamageKnockback();
+            UpdateAnimations();
+            return;
+        }
+
 
         //2. Update timers like coyote time.
         CountTimers();
@@ -446,6 +463,47 @@ public class PlayerMovement : MonoBehaviour
         _animator.SetBool("isJumping", isJumping);
     }
 
-    #endregion      
+    #endregion
+
+    #region Enemy logic
+
+    public void ApplyDamageKnockback(Vector2 attackerPosition)
+    {
+        float knockbackDirection = transform.position.x > attackerPosition.x ? 1f : -1f;
+
+        _isKnockedBack = true;
+        _knockbackTimer = knockbackDuration;
+
+        _knockbackXVelocity = knockbackDirection * knockbackForceX;
+
+        _moveVelocity = Vector2.zero;
+
+        _isJumping = false;
+        _isFalling = true;
+        _isFastFalling = false;
+
+        VerticalVelocity = knockbackForceY;
+
+        _rb.linearVelocity = new Vector2(_knockbackXVelocity, VerticalVelocity);
+    }
+
+    private void HandleDamageKnockback()
+    {
+        _knockbackTimer -= Time.fixedDeltaTime;
+
+        // Use custom gravity system so the player falls normally
+        VerticalVelocity += MoveStats.Gravity * MoveStats.FallGravityMultiplier * Time.fixedDeltaTime;
+        VerticalVelocity = Mathf.Clamp(VerticalVelocity, -MoveStats.MaxFallSpeed, knockbackForceY);
+
+        _rb.linearVelocity = new Vector2(_knockbackXVelocity, VerticalVelocity);
+
+        if (_knockbackTimer <= 0f)
+        {
+            _isKnockedBack = false;
+            _moveVelocity = Vector2.zero;
+        }
+    }
+
+    #endregion
 
 }

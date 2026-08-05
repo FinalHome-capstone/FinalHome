@@ -21,6 +21,9 @@ public class PlayerRaycastMining : MonoBehaviour
     [SerializeField] private float swingDuration = 0.2f;
     [SerializeField] private float swingAngle = 55f;
 
+    [Header("Enemy Damage")]
+    [SerializeField] private int pickaxeDamage = 1;
+
     private bool isMining;
 
     private void Start()
@@ -28,7 +31,7 @@ public class PlayerRaycastMining : MonoBehaviour
         if (pickaxeSpriteObject != null)
         {
             pickaxeSpriteObject.SetActive(false);
-        }
+        } 
     }
 
     private void Update()
@@ -52,24 +55,12 @@ public class PlayerRaycastMining : MonoBehaviour
 
         if (hit.collider == null)
         {
-            Debug.Log("Raycast did not hit a mineable block");
+            Debug.Log("Raycast did not hit anything mineable or damageable");
             isMining = false;
             yield break;
         }
 
-        //Gets the actual tiel instead of collider
-        //Without this offset unity may select air cell beside the block
-        Vector3 tileWorldPoint = hit.point - hit.normal * 0.05f;
-        Vector3Int cellPosition = mineableTilemap.WorldToCell(tileWorldPoint);
-
-        TileBase tile = mineableTilemap.GetTile(cellPosition);
-
-        if (tile == null)
-        {
-            Debug.Log("Raycast hit collider, no tile found at cell");
-            isMining = false;
-            yield break;
-        }
+        Debug.Log("Raycast hit: " + hit.collider.gameObject.name);
 
         if (playerAnimator != null)
         {
@@ -83,10 +74,60 @@ public class PlayerRaycastMining : MonoBehaviour
 
         yield return StartCoroutine(SwingPickaxe(direction));
 
+        // Check enemy FIRST before trying tilemap
+        EnemySlime enemy = hit.collider.GetComponentInParent<EnemySlime>();
+
+        if (enemy != null)
+        {
+            enemy.TakeDamage(pickaxeDamage, transform.position);
+            Debug.Log("Hit enemy with pickaxe");
+
+            if (pickaxeSpriteObject != null)
+            {
+                pickaxeSpriteObject.SetActive(false);
+            }
+
+            yield return new WaitForSeconds(miningCoolDown);
+
+            isMining = false;
+            yield break;
+        }
+
+        //Gets the actual tiel instead of collider
+        //Without this offset unity may select air cell beside the block
+        Vector3 tileWorldPoint = hit.point - hit.normal * 0.05f;
+        Vector3Int cellPosition = mineableTilemap.WorldToCell(tileWorldPoint);
+
+        TileBase tile = mineableTilemap.GetTile(cellPosition);
+
+        if (tile == null)
+        {
+            Debug.Log("Raycast hit collider but no tile found at cell");
+
+            if (pickaxeSpriteObject != null)
+            {
+                pickaxeSpriteObject.SetActive(false);
+            }
+
+            yield return new WaitForSeconds(miningCoolDown);
+
+            isMining = false;
+            yield break;
+        }
+
         mineableTilemap.SetTile(cellPosition, null);
+        Debug.Log("Mined tile at: " + cellPosition);
+
+        if (pickaxeSpriteObject != null)
+        {
+            pickaxeSpriteObject.SetActive(false);
+        }
+
+        yield return new WaitForSeconds(miningCoolDown);
 
         isMining = false;
     }
+
     private IEnumerator SwingPickaxe(Vector2 direction)
     {
         if (pickaxePivot == null)
