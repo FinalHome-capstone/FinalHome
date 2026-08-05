@@ -20,7 +20,7 @@ public class TerrainGenerator : MonoBehaviour
     private int[] emptyTileHeightValues;
 
     PerlinNoiseAdditions perlinNoiseAdditions;
-        Noise.PerlinNoise perlinNoise;
+    Noise.PerlinNoise perlinNoise;
 
     const int MAX_HEIGHT = 500;
 
@@ -37,42 +37,46 @@ public class TerrainGenerator : MonoBehaviour
         int currChunkX = 0;
         int currChunkY = 0;
 
-        private Chunk.Chunk chunk;
+        private Chunk.Chunk primaryChunk; //Right now we are using 1 chunk. Later on, we will use a 4x4 array of chunks.
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+           generateTerrain();
+
+            if(tilemap != null)
+                ShowChunk();
+
+    }
+
+    public Chunk.Chunk getChunk()
+        {
+            return primaryChunk;
+        }
+
+
+    public void generateTerrain()
+        {
         perlinNoiseAdditions = new PerlinNoiseAdditions();
-        perlinNoise = new Noise.PerlinNoise();
+        perlinNoise 
+                = new Noise.PerlinNoise();
 
         heightValues = new int[MAPSIZE_X];
         sourceTiles = new Tile.Tile[MAPSIZE_Y][];
 
         for(var i = 0; i < MAPSIZE_Y; i++)
         {
-            sourceTiles[i] = new Tile.Tile[MAPSIZE_X];  
+            sourceTiles[i] = new Tile.Tile[MAPSIZE_X];   //Right now we are making a grass tile
         }
 
         GenerateHeightTerrain();
         GenerateCaveEmptyTiles(50);
         CarveWormFlood(50000,200,15,150);
+        GenerateChunk();
         //CarveWorm(500, 250, 200);
-        ShowChunk();
-
-    }
-
-
-    void PrintTiles()
-    {
-        for(var y = 0; y < MAPSIZE_Y; y++)
-        {
-            for(var x = 0; x < MAPSIZE_X; x++)
-            {
-                print(sourceTiles[y][x]);  
-
-            }
         }
-    }
+
 
     public bool IsTileNull(int x, int y)
         {
@@ -103,6 +107,10 @@ public class TerrainGenerator : MonoBehaviour
 
                 for (int atHeight = 0; atHeight < heightValues[x]; atHeight++)
                 {
+                     if(atHeight < 40)
+                        {
+                            //sourceTiles[atHeight][x] = new Tile.Tile(...,...)
+                        }
                     sourceTiles[atHeight][x] = new Tile.Tile(x*32,atHeight*32); 
                 }
 
@@ -131,8 +139,6 @@ public class TerrainGenerator : MonoBehaviour
 
                 }
             }
-
-
         }
 
         //TODO: Fix worming
@@ -245,17 +251,33 @@ public class TerrainGenerator : MonoBehaviour
                 } 
             } 
         }
+   
+    void GenerateChunk()
+        {
+            primaryChunk = new Chunk.Chunk(MAPSIZE_X, MAPSIZE_Y);
 
+            for(int y = 0; y < primaryChunk.getChunkSizeY(); y++)
+            {
+                for(int x = 0; x < primaryChunk.getChunkSizeX(); x++)
+                {
+                    primaryChunk.addTile(sourceTiles[y][x]);
+                }
+            }
+        }        
 
     void ShowChunk()
         {
 
-        chunk = new Chunk.Chunk(MAPSIZE_X, MAPSIZE_Y);
+
+         if(primaryChunk == null)
+            {
+                print("Chunk is null! Cant show it in 'ShowChunk()'!");
+            }
 
         Vector3Int grassTilemapPos = new Vector3Int(0, 0, 0);
-        for(int y = 0; y < chunk.getChunkSizeY(); y++)
+        for(int y = 0; y < primaryChunk.getChunkSizeY(); y++)
         {
-           for(int x = 0; x < chunk.getChunkSizeX(); x++)
+           for(int x = 0; x < primaryChunk.getChunkSizeX(); x++)
             {
                     if (sourceTiles[y][x] != null)
                     {

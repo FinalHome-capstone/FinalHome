@@ -29,8 +29,6 @@ public class Chunk : MonoBehaviour
         }
 
 
-
-
     }
 
     public int getChunkSizeX()
@@ -42,25 +40,41 @@ public class Chunk : MonoBehaviour
         {
             return chunkSizeY;
         }
+
+
+    public bool removeTileAtChunk(int x, int y)
+        {
+            tileData[y][x] = null;
+            return tileData[y][x] == null;
+        }
   
     public bool tileAtChunkExists(int x,int y)
         {
             return tileData[y][x] != null;
         }        
 
+    public Tile.Tile getTileAtChunk(int x, int y)
+        {
+            if(tileData[y][x] == null)
+            {
+                return null;
+            }
+            return tileData[y][x];
+        }
+
+
     //Logic flaw: if you already have a large array of Tiles of type "Tile", then why are you adding it again to the chunk?
     public void addTile(Tile.Tile tile)
     {
+
             int tileSize = 32;
             //print(tile.getX());
             if(tile != null)
             {
-            tileData[tile.getY()/tileSize][tile.getX()/tileSize] = new Tile.Tile(tile.getX(),tile.getY());
+            tileData[tile.GetY()/tileSize][tile.GetX()/tileSize] = new Tile.Tile(tile.GetX(),tile.GetY());
             }
 
     }
-
-    //Chunk pulls data from 
 
 }
 }

@@ -1,0 +1,16 @@
+{
+    "name": "TerrainAssemblyDefinitions",
+    "rootNamespace": "",
+    "references": [
+        "GUID:e5e9a6e1af812bd4f84ab734032a7da3"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
