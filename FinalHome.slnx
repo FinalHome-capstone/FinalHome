@@ -1,3 +1,7 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="TerrainAssemblyDefinitions.csproj" />
+  <Project Path="MiningAnimationAssemblyDefinitions.csproj" />
+  <Project Path="IntegrationTestsDefinition.csproj" />
+  <Project Path="PlayerToolsDefinitions.csproj" />
 </Solution>

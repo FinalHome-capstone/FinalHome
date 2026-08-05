@@ -1,0 +1,175 @@
+using UnityEngine;
+using System.Collections;
+using UnityEngine.InputSystem.Processors;
+using UnityEngine.XR;
+using System.Runtime.CompilerServices;
+using UnityEngine.Rendering;
+public class EnemySlime : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private Transform player;
+    [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Rigidbody2D rb;
+
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 2f;
+    [SerializeField] private float detectionRange = 6f;
+    [SerializeField] private float stopDistance = 0.8f;
+
+    [Header("Attack")]
+    [SerializeField] private int damage = 1;
+    [SerializeField] private float attackRange = 1f;
+    [SerializeField] private float attackCooldown = 1.2f;
+
+    [Header("Health")]
+    [SerializeField] private int maxHealth = 3;
+
+    [Header("Knockback")]
+    [SerializeField] private float knockbackForceX = 4f;
+    [SerializeField] private float knockbackForceY = 5f;
+    [SerializeField] private float knockbackControlLockTime = 0.5f;
+
+    private int currentHealth;
+    private float nextAttackTime;
+    private bool isHitStunned;
+    private bool isDead;
+
+    private Coroutine knockbackCoroutine;
+
+    private void Awake()
+    {
+        currentHealth = maxHealth;
+
+        if (animator == null) animator = GetComponent<Animator>();
+        if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void Start()
+    {
+        if (player == null)
+        {
+            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+
+            if (playerObject != null)
+            {
+                player = playerObject.transform;
+            }
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (isDead || isHitStunned || player == null)
+        {
+            return;
+        }
+
+        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+
+        if (distanceToPlayer <= detectionRange && distanceToPlayer > stopDistance)
+        {
+            MoveTowardPlayer();
+        }
+        else
+        {
+            StopMoving();
+        }
+
+        if (distanceToPlayer <= attackRange &&  Time.deltaTime >= nextAttackTime)
+        {
+            AttackPlayer();
+        }
+    }
+
+    private void MoveTowardPlayer()
+    {
+        float directionX = Mathf.Sign(player.position.x - transform.position.x);
+
+        rb.linearVelocity = new Vector2(directionX * moveSpeed, rb.linearVelocity.y);
+
+        animator.SetBool("isMoving", true);
+
+        if (directionX < 0)
+        {
+            spriteRenderer.flipX = true;
+        }
+        else if (directionX > 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+
+    }
+
+    private void StopMoving()
+    {
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        animator.SetBool("isMoving", false);
+    }
+
+    private void AttackPlayer()
+    {
+        nextAttackTime = Time.time + attackCooldown;
+
+        Debug.Log("Enemy attacked player");
+
+        PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
+
+        if (playerHealth != null)
+        {
+            playerHealth.TakeDamage(damage);
+        }
+    } 
+    public void TakeDamage(int damageAmount, Vector2 attackerPosition)
+    {
+        if (isDead) return;
+
+        currentHealth -= damageAmount;
+
+        Debug.Log("Slime took damage. Health: " + currentHealth);
+
+        if (animator != null)
+        {
+            animator.SetTrigger("Hit");
+            animator.SetBool("isMoving", false);
+        }
+
+        if (knockbackCoroutine != null)
+        {
+            StopCoroutine(knockbackCoroutine);
+        }
+
+        knockbackCoroutine = StartCoroutine(ApplyKnockback(attackerPosition));
+
+        if (currentHealth < 0)
+        {
+            Die();
+        }
+    }
+
+    private IEnumerator ApplyKnockback(Vector2 attackerPosition)
+    {
+        isHitStunned = true;
+
+        float knockbackDirection = transform.position.x > attackerPosition.x ? 1f : -1f;
+        
+        //Launch slime upward and backward
+        rb.linearVelocity = new Vector2(knockbackDirection * knockbackForceX, knockbackForceY);
+
+        //Eenemy movement is disabled during this so it does not cancel knockback
+        yield return new WaitForSeconds(knockbackControlLockTime);
+
+        isHitStunned = false;
+    }
+
+    private void Die()
+    {
+        isDead = true;
+        rb.linearVelocity = Vector2.zero;
+
+        animator.SetBool("isDead", true);
+
+        Destroy(gameObject, 0.4f);
+    }
+}
