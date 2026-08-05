@@ -1,9 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.InputSystem.Processors;
-using UnityEngine.XR;
-using System.Runtime.CompilerServices;
-using UnityEngine.Rendering;
 public class EnemySlime : MonoBehaviour
 {
     [Header("References")]
@@ -11,6 +7,7 @@ public class EnemySlime : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Collider2D slimeCollider;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2f;
@@ -30,6 +27,10 @@ public class EnemySlime : MonoBehaviour
     [SerializeField] private float knockbackForceY = 5f;
     [SerializeField] private float knockbackControlLockTime = 0.5f;
 
+    [Header("Death")]
+    [SerializeField] private float deathDestroyDelay = 0.6f;
+
+
     private int currentHealth;
     private float nextAttackTime;
     private bool isHitStunned;
@@ -44,6 +45,8 @@ public class EnemySlime : MonoBehaviour
         if (animator == null) animator = GetComponent<Animator>();
         if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
         if (rb == null) rb = GetComponent<Rigidbody2D>();
+        if (slimeCollider == null) slimeCollider = GetComponent<Collider2D>();
+
     }
 
     private void Start()
@@ -77,10 +80,10 @@ public class EnemySlime : MonoBehaviour
             StopMoving();
         }
 
-        if (distanceToPlayer <= attackRange &&  Time.deltaTime >= nextAttackTime)
+        if (distanceToPlayer <= attackRange &&  Time.time >= nextAttackTime)
         {
             AttackPlayer();
-        }
+        }   
     }
 
     private void MoveTowardPlayer()
@@ -116,11 +119,25 @@ public class EnemySlime : MonoBehaviour
 
         PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
 
-        if (playerHealth != null)
+        if (playerHealth == null)
         {
-            playerHealth.TakeDamage(damage);
+            playerHealth = player.GetComponentInChildren<PlayerHealth>();
         }
-    } 
+
+        if (playerHealth == null)
+        {
+            playerHealth = player.GetComponentInParent<PlayerHealth>();
+        }
+
+        if (playerHealth == null)
+        {
+            Debug.LogWarning("PlayerHealth not found on player object");
+            return;
+        }
+
+        playerHealth.TakeDamage(damage, transform.position);
+
+    }
     public void TakeDamage(int damageAmount, Vector2 attackerPosition)
     {
         if (isDead) return;
@@ -128,6 +145,12 @@ public class EnemySlime : MonoBehaviour
         currentHealth -= damageAmount;
 
         Debug.Log("Slime took damage. Health: " + currentHealth);
+
+        if (currentHealth <= 0)
+        {
+            Die();
+            return;
+        }
 
         if (animator != null)
         {
@@ -142,10 +165,6 @@ public class EnemySlime : MonoBehaviour
 
         knockbackCoroutine = StartCoroutine(ApplyKnockback(attackerPosition));
 
-        if (currentHealth < 0)
-        {
-            Die();
-        }
     }
 
     private IEnumerator ApplyKnockback(Vector2 attackerPosition)
@@ -166,10 +185,25 @@ public class EnemySlime : MonoBehaviour
     private void Die()
     {
         isDead = true;
+
+        if (knockbackCoroutine != null)
+        {
+            StopCoroutine(knockbackCoroutine);
+        }
+
         rb.linearVelocity = Vector2.zero;
 
-        animator.SetBool("isDead", true);
+        if (slimeCollider != null)
+        {
+            slimeCollider.enabled = false;
+        }
 
-        Destroy(gameObject, 0.4f);
+        if (animator != null)
+        {
+            animator.SetBool("isMoving", false);
+            animator.SetTrigger("Death");
+        }
+
+        Destroy(gameObject, deathDestroyDelay);
     }
 }
