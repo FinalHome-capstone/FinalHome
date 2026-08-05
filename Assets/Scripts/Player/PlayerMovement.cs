@@ -69,7 +69,6 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-
         //2. Update timers like coyote time.
         CountTimers();
 
@@ -97,8 +96,9 @@ public class PlayerMovement : MonoBehaviour
     private void Move(float acceleration, float deceleration, Vector2 moveInput)
     {
         if (moveInput != Vector2.zero)
-        {
-            TurnCheck(moveInput);
+        {   
+            //Mouse facing handles turning for now
+            //TurnCheck(moveInput);
             Vector2 targetVelcotiy = Vector2.zero;
 
             if (InputManager.RunIsHeld)
@@ -457,10 +457,13 @@ public class PlayerMovement : MonoBehaviour
         if (_animator == null)
             return;
 
-        bool isJumping = _hasCheckedGround && Mathf.Abs(_rb.linearVelocity.y) > 0.1f;
+        bool isRunning = Mathf.Abs(_rb.linearVelocity.x) > 0.1f && _isGrounded;
+        bool isJumping = !_isGrounded && _rb.linearVelocity.y > 0.1f;
+        bool isFalling = !_isGrounded && _rb.linearVelocity.y < -0.1f;
 
-        _animator.SetBool("isRunning", Mathf.Abs(_rb.linearVelocity.x) > 0.1f);
+        _animator.SetBool("isRunning", isRunning);
         _animator.SetBool("isJumping", isJumping);
+        _animator.SetBool("isFalling", isFalling);
     }
 
     #endregion
