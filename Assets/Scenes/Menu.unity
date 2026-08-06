@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 187290653}
   - component: {fileID: 187290655}
   - component: {fileID: 187290656}
+  - component: {fileID: 187290657}
   m_Layer: 0
   m_Name: Menu UI
   m_TagString: Untagged
@@ -201,6 +202,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4607c7231de70d54ba46badd9300c178, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeSettingsPanel
+--- !u!114 &187290657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187290651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa09721c132c0f844bbd5da2373f6e12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISoundPlayer
+  uiHover: {fileID: 8300000, guid: 28d4a80330e3bc1448d2e5c6e8b716d4, type: 3}
+  uiSelect: {fileID: 8300000, guid: 6880b07c87309464e895362c2400203f, type: 3}
+  uiClick: {fileID: 8300000, guid: fcad5e2713a4a8d4881bd27d025ce35e, type: 3}
 --- !u!1 &1727805681
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,11 +15,12 @@
     -unity-font-style: bold;
 }
 
-/* --- Health bar (placeholder) --- */
+/* --- Health bar --- */
 
+/* The top inset leaves room for the label that sits above the bar. */
 .health-bar {
     position: absolute;
-    top: 16px;
+    top: 40px;
     right: 16px;
     width: 180px;
     height: 20px;
@@ -27,12 +28,27 @@
     border-width: 2px;
     border-color: rgb(220, 220, 220);
     border-radius: 4px;
+    overflow: hidden;
 }
 
 .health-fill {
     height: 100%;
     width: 100%;
     background-color: rgb(200, 60, 60);
+}
+
+/* bottom: 100% puts the label's bottom edge at the bar's top edge, so it sits
+   just above it. Spanning left/right keeps it centred on the bar. */
+.health-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    margin-bottom: 2px;
+    -unity-text-align: middle-center;
+    font-size: 14px;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
 /* --- Slots: shared by the hotbar, inventory grid and crafting row --- */
