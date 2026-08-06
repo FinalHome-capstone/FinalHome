@@ -1,7 +1,6 @@
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PlayerShooting : MonoBehaviour
 {
@@ -13,8 +12,11 @@ public class PlayerShooting : MonoBehaviour
 
     [Header("Shooting settings")]
     [SerializeField] private float shootCooldown = 0.3f;
+    [SerializeField] private float shootAnimationDuration = 0.25f;
+
 
     private float nextShootTime;
+    private Coroutine shootAnimationCoroutine;
 
     private void Awake()
     {
@@ -51,7 +53,15 @@ public class PlayerShooting : MonoBehaviour
 
         if (animator != null)
         {
+            animator.ResetTrigger("Shoot");
             animator.SetTrigger("Shoot");
+
+            if (shootAnimationCoroutine != null)
+            {
+                StopCoroutine(shootAnimationCoroutine);
+            }
+
+            shootAnimationCoroutine = StartCoroutine(ReturnToGunIdleAfterShoot());
         }
 
         GameObject bulletObject = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
@@ -66,6 +76,17 @@ public class PlayerShooting : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         bulletObject.transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
+
+    private IEnumerator ReturnToGunIdleAfterShoot()
+    {
+        yield return new WaitForSeconds(shootAnimationDuration);
+
+        if (PlayerToolModeController.CurrentMode == PlayerToolMode.Shoot && animator != null)
+        {
+            animator.CrossFade("GunIdle", 0.05f);
+        }
+    }
+
 
     private Vector3 GetMouseWorldPosition()
     {
