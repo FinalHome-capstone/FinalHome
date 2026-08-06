@@ -1,0 +1,53 @@
+/* Shared by MainMenu.uxml and GameHUD.uxml — edit once, both settings
+   windows follow. Rows themselves are built by VolumeRow.cs. */
+
+.volume-controls {
+    width: 420px;
+    margin-bottom: 16px;
+}
+
+.volume-row {
+    flex-direction: row;
+    align-items: center;
+    margin: 3px 0;
+}
+
+.volume-name {
+    width: 76px;
+    font-size: 14px;
+    color: white;
+}
+
+.volume-slider {
+    flex-grow: 1;
+    margin: 0 6px;
+}
+
+.volume-step {
+    width: 26px;
+    height: 22px;
+    padding: 0;
+    margin: 0 2px;
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.volume-value {
+    width: 42px;
+    font-size: 13px;
+    color: rgb(215, 215, 215);
+    -unity-text-align: middle-right;
+}
+
+.volume-mute {
+    width: 68px;
+    height: 22px;
+    padding: 0;
+    margin-left: 10px;
+    font-size: 12px;
+}
+
+.volume-mute.muted {
+    background-color: rgb(150, 50, 50);
+    color: white;
+}

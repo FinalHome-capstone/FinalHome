@@ -1,0 +1,180 @@
+.hud-root {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.timer-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 24px;
+    color: white;
+    -unity-font-style: bold;
+}
+
+/* --- Health bar (placeholder) --- */
+
+.health-bar {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 180px;
+    height: 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-width: 2px;
+    border-color: rgb(220, 220, 220);
+    border-radius: 4px;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background-color: rgb(200, 60, 60);
+}
+
+/* --- Slots: shared by the hotbar, inventory grid and crafting row --- */
+
+.slot {
+    width: 44px;
+    height: 44px;
+    margin: 3px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-width: 2px;
+    border-color: rgb(120, 120, 120);
+    border-radius: 4px;
+}
+
+.slot.selected {
+    border-color: rgb(255, 210, 60);
+}
+
+/* Centred, sized by its slots, wraps rather than overflowing the screen. */
+.hotbar {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* --- Inventory panel --- */
+
+/* Full-screen centring layer, so the panel below can size to its content. */
+.centered-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+/* No fixed size: grows with its contents, capped so it always fits on screen. */
+.inventory-panel {
+    max-width: 80%;
+    max-height: 80%;
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+}
+
+/* flex-shrink lets the scroll view give up space once max-height is hit. */
+.inventory-scroll {
+    flex-shrink: 1;
+}
+
+/* --- Tabs --- */
+
+.tab-bar {
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.tab-button {
+    padding: 4px 12px;
+    margin-right: 4px;
+    font-size: 14px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 4px;
+    color: rgb(230, 230, 230);
+}
+
+.tab-button.selected {
+    background-color: rgba(0, 0, 0, 0.6);
+    border-color: rgb(255, 210, 60);
+    color: white;
+}
+
+/* --- Inventory tab --- */
+
+.inventory-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* --- Crafting tab --- */
+
+.crafting-view {
+    align-items: center;
+    padding: 8px;
+}
+
+.craft-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.craft-symbol {
+    font-size: 22px;
+    color: rgb(20, 20, 20);
+    margin: 0 6px;
+    -unity-font-style: bold;
+}
+
+.craft-button {
+    margin-top: 12px;
+    padding: 6px 20px;
+    font-size: 14px;
+}
+
+/* --- Overlays --- */
+
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.overlay-title {
+    font-size: 32px;
+    color: white;
+    margin-bottom: 8px;
+    -unity-font-style: bold;
+}
+
+.overlay-subtitle {
+    font-size: 16px;
+    color: rgb(200, 200, 200);
+    margin-bottom: 20px;
+}
+
+.state-button {
+    width: 200px;
+    margin: 6px;
+    padding: 8px 16px;
+    font-size: 16px;
+}
