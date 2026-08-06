@@ -7,6 +7,9 @@ public class PlayerHealth : MonoBehaviour
     [Header("Damage Cooldown")]
     [SerializeField] private float damageInvincibilityTime = 0.7f;
 
+    [Header("UI")]
+    [SerializeField] private HealthBarDisplay healthBarDisplay;
+
     private int currentHealth;
     private PlayerMovement playerMovement;
     private float nextTimeCanTakeDamage;
@@ -17,6 +20,11 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = maxHealth;
         playerMovement = GetComponent<PlayerMovement>();
 
+    }
+
+    private void Start()
+    {
+        UpdateHealthUI();
     }
 
     public void TakeDamage(int damange, Vector2 attackerPosition)
@@ -32,20 +40,39 @@ public class PlayerHealth : MonoBehaviour
         nextTimeCanTakeDamage = Time.time + damageInvincibilityTime;
 
         currentHealth -= damange;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         Debug.Log("Player took damage. Health : " + currentHealth);
+
+        UpdateHealthUI();
+
+        if (currentHealth <= 0)
+        {
+            Die();
+            return;
+        }
 
         if (playerMovement != null)
         {
             playerMovement.ApplyDamageKnockback(attackerPosition);
         }
+    }
 
-        if (currentHealth <= 0)
+    private void UpdateHealthUI()
+    {
+        if (healthBarDisplay == null)
         {
-            Die();
+            healthBarDisplay = FindAnyObjectByType<HealthBarDisplay>();
+        }
+
+        if (healthBarDisplay != null)
+        {
+            float normalizedHealth = (float)currentHealth / maxHealth;
+            healthBarDisplay.SetHealth(normalizedHealth);
         }
     }
-    
+
+
     private void Die()
     {
         isDead = true;

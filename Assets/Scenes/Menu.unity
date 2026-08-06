@@ -188,7 +188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 786082c9b1f70b04bad08755392a678f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  gameSceneName: Game
+  gameSceneName: SampleScene
 --- !u!114 &187290656
 MonoBehaviour:
   m_ObjectHideFlags: 0
