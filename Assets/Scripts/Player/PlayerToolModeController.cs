@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,9 +10,10 @@ public enum PlayerToolMode
 
 public class PlayerToolModeController : MonoBehaviour
 {
-    public static PlayerToolMode CurrentMode { get; private set; } = PlayerToolMode.Empty;
+    public static PlayerToolMode CurrentMode { get; private set; }
 
-    public event Action<PlayerToolMode> OnModeChanged;
+    // Lets the hotbar know when the tool changes
+    public static event System.Action<PlayerToolMode> OnModeChanged;
 
     [Header("References")]
     [SerializeField] private GameObject pickaxeObject;
@@ -52,6 +52,7 @@ public class PlayerToolModeController : MonoBehaviour
         }
     }
 
+    // Changed from private to public so the hotbar can call it
     public void SetMode(PlayerToolMode newMode)
     {
         CurrentMode = newMode;
@@ -68,18 +69,23 @@ public class PlayerToolModeController : MonoBehaviour
 
             playerAnimator.SetInteger("ToolMode", (int)CurrentMode);
 
-            if (CurrentMode == PlayerToolMode.Shoot)
-            {
-                playerAnimator.CrossFade("GunIdle", 0.05f);
-            }
-            else
+            if (CurrentMode == PlayerToolMode.Mine)
             {
                 playerAnimator.CrossFade("Idle", 0.05f);
             }
+            else if (CurrentMode == PlayerToolMode.Empty)
+            {
+                playerAnimator.CrossFade("Idle", 0.05f);
+            }
+            else if (CurrentMode == PlayerToolMode.Shoot)
+            {
+                playerAnimator.CrossFade("GunIdle", 0.05f);
+            }
         }
 
-        Debug.Log("Tool mode: " + CurrentMode);
-
+        // Tell the UI that the tool changed
         OnModeChanged?.Invoke(CurrentMode);
+
+        Debug.Log("Tool mode: " + CurrentMode);
     }
 }

@@ -67,11 +67,13 @@ public class PlayerHealth : MonoBehaviour
 
         if (healthBarDisplay != null)
         {
-            float normalizedHealth = (float)currentHealth / maxHealth;
-            healthBarDisplay.SetHealth(normalizedHealth);
+            healthBarDisplay.SetHealth(currentHealth, maxHealth);
+        }
+        else
+        {
+            Debug.LogWarning("HealthBarDisplay was not found.");
         }
     }
-
 
     private void Die()
     {

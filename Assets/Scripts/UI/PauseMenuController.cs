@@ -1,63 +1,150 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(UIDocument))]
 public class PauseMenuController : MonoBehaviour
 {
-    VisualElement pausePanel;
-    VisualElement settingsPanel;
+    [SerializeField] private string menuSceneName = "Menu";
 
-    void OnEnable()
+    private VisualElement pausePanel;
+    private VisualElement settingsPanel;
+
+    private void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
 
         pausePanel = root.Q<VisualElement>("pause-panel");
         settingsPanel = root.Q<VisualElement>("settings-panel");
 
-        root.Q<Button>("resume-button").clicked += Resume;
-        root.Q<Button>("pause-settings-button").clicked += OpenSettings;
-        root.Q<Button>("pause-quit-button").clicked += Application.Quit;
-        root.Q<Button>("settings-back-button").clicked += CloseSettings;
+        Button resumeButton = root.Q<Button>("resume-button");
+        Button settingsButton = root.Q<Button>("pause-settings-button");
+        Button quitButton = root.Q<Button>("pause-quit-button");
+        Button settingsBackButton = root.Q<Button>("settings-back-button");
 
-        GameManager.Instance.OnStateChanged += OnStateChanged;
+        if (pausePanel == null) Debug.LogWarning("pause-panel was not found.");
+        if (settingsPanel == null) Debug.LogWarning("settings-panel was not found.");
+        if (resumeButton == null) Debug.LogWarning("resume-button was not found.");
+        if (settingsButton == null) Debug.LogWarning("pause-settings-button was not found.");
+        if (quitButton == null) Debug.LogWarning("pause-quit-button was not found.");
+        if (settingsBackButton == null) Debug.LogWarning("settings-back-button was not found.");
+
+        if (resumeButton != null) resumeButton.clicked += Resume;
+        if (settingsButton != null) settingsButton.clicked += OpenSettings;
+        if (quitButton != null) quitButton.clicked += ReturnToMainMenu;
+        if (settingsBackButton != null) settingsBackButton.clicked += CloseSettings;
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnStateChanged += OnStateChanged;
+            OnStateChanged(GameManager.Instance.CurrentState);
+        }
+        else
+        {
+            Debug.LogWarning("GameManager.Instance was not found.");
+        }
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
         if (GameManager.Instance != null)
+        {
             GameManager.Instance.OnStateChanged -= OnStateChanged;
+        }
     }
 
-    void Update()
+    private void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (Keyboard.current == null) return;
+        if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
+
+        if (GameManager.Instance == null)
+        {
+            Debug.LogWarning("Cannot pause because GameManager is missing.");
+            return;
+        }
+
+        Debug.Log("Escape pressed. Current state: " + GameManager.Instance.CurrentState);
 
         if (GameManager.Instance.CurrentState == GameState.Playing)
+        {
             GameManager.Instance.SetState(GameState.Paused);
+        }
         else if (GameManager.Instance.CurrentState == GameState.Paused)
+        {
             Resume();
+        }
     }
 
-    void Resume()
+    private void Resume()
     {
-        settingsPanel.style.display = DisplayStyle.None;
-        GameManager.Instance.SetState(GameState.Playing);
+        if (settingsPanel != null)
+        {
+            settingsPanel.style.display = DisplayStyle.None;
+        }
+
+        if (pausePanel != null)
+        {
+            pausePanel.style.display = DisplayStyle.None;
+        }
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetState(GameState.Playing);
+        }
     }
 
-    void OpenSettings()
+    private void OpenSettings()
     {
-        pausePanel.style.display = DisplayStyle.None;
-        settingsPanel.style.display = DisplayStyle.Flex;
+        if (pausePanel != null)
+        {
+            pausePanel.style.display = DisplayStyle.None;
+        }
+
+        if (settingsPanel != null)
+        {
+            settingsPanel.style.display = DisplayStyle.Flex;
+        }
     }
 
-    void CloseSettings()
+    private void CloseSettings()
     {
-        settingsPanel.style.display = DisplayStyle.None;
-        pausePanel.style.display = DisplayStyle.Flex;
+        if (settingsPanel != null)
+        {
+            settingsPanel.style.display = DisplayStyle.None;
+        }
+
+        if (pausePanel != null)
+        {
+            pausePanel.style.display = DisplayStyle.Flex;
+        }
     }
 
-    void OnStateChanged(GameState state)
+    private void ReturnToMainMenu()
     {
-        pausePanel.style.display = state == GameState.Paused ? DisplayStyle.Flex : DisplayStyle.None;
+        Time.timeScale = 1f;
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetState(GameState.Menu);
+        }
+
+        SceneManager.LoadScene(menuSceneName);
+    }
+
+    private void OnStateChanged(GameState state)
+    {
+        if (pausePanel != null)
+        {
+            pausePanel.style.display = state == GameState.Paused
+                ? DisplayStyle.Flex
+                : DisplayStyle.None;
+        }
+
+        if (state != GameState.Paused && settingsPanel != null)
+        {
+            settingsPanel.style.display = DisplayStyle.None;
+        }
     }
 }

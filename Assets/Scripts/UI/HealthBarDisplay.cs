@@ -1,54 +1,57 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// A plain health bar with a "Life: current/max" readout above it.
-/// </summary>
 [RequireComponent(typeof(UIDocument))]
 public class HealthBarDisplay : MonoBehaviour
 {
-    [SerializeField] float maxHealth = 100f;
+    private VisualElement fill;
+    private Label healthText;
 
-    [Tooltip("How much health the O / P test keys add or remove.")]
-    [SerializeField] float testStepAmount = 20f;
+    private void OnEnable()
+    {
+        CacheUIElements();
+    }
 
-    VisualElement fill;
-    Label healthText;
-    float currentHealth;
-
-    public float MaxHealth => maxHealth;
-    public float CurrentHealth => currentHealth;
-
-    void OnEnable()
+    private void CacheUIElements()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
 
         fill = root.Q("health-fill");
         healthText = root.Q<Label>("health-text");
 
-        SetHealth(maxHealth);
+        if (fill == null)
+        {
+            Debug.LogWarning("health-fill was not found in GameHUD.uxml");
+        }
+
+        if (healthText == null)
+        {
+            Debug.LogWarning("health-text was not found in GameHUD.uxml");
+        }
     }
 
-    // PLACEHOLDER: test keys until the player's real combat code drives this.
-    // Delete this method and call TakeDamage()/Heal() from there instead.
-    void Update()
+    public void SetHealth(float currentHealth, float maxHealth)
     {
-        if (Input.GetKeyDown(KeyCode.O)) TakeDamage(testStepAmount);
-        if (Input.GetKeyDown(KeyCode.P)) Heal(testStepAmount);
-    }
+        if (fill == null || healthText == null)
+        {
+            CacheUIElements();
+        }
 
-    /// <summary>Removes health. Stops at 0.</summary>
-    public void TakeDamage(float amount) => SetHealth(currentHealth - amount);
+        maxHealth = Mathf.Max(1f, maxHealth);
+        currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
 
-    /// <summary>Restores health. Stops at maxHealth.</summary>
-    public void Heal(float amount) => SetHealth(currentHealth + amount);
+        float normalizedHealth = currentHealth / maxHealth;
 
-    /// <summary>Sets current health. Values outside 0..maxHealth are clamped.</summary>
-    public void SetHealth(float health)
-    {
-        currentHealth = Mathf.Clamp(health, 0f, maxHealth);
+        if (fill != null)
+        {
+            fill.style.width = Length.Percent(normalizedHealth * 100f);
+        }
 
-        fill.style.width = Length.Percent(currentHealth / maxHealth * 100f);
-        healthText.text = $"Life: {Mathf.CeilToInt(currentHealth)}/{Mathf.CeilToInt(maxHealth)}";
+        if (healthText != null)
+        {
+            healthText.text = $"Life: {Mathf.CeilToInt(currentHealth)}/{Mathf.CeilToInt(maxHealth)}";
+        }
+
+        Debug.Log("Health UI updated: " + currentHealth + "/" + maxHealth);
     }
 }
