@@ -79,6 +79,23 @@ public class AudioManager : MonoBehaviour
             sfxSource.PlayOneShot(clip, volumeScale);
     }
 
+    /// <summary>
+    /// Plays one clip picked at random from the set — for sounds that repeat a
+    /// lot, like footsteps or pickaxe hits, so they don't sound identical.
+    /// </summary>
+    public void PlayRandomOneShot(AudioClip[] clips, float volumeScale = 1f)
+    {
+        if (clips == null || clips.Length == 0) return;
+
+        // Qualified because this file also uses System, which has its own Random.
+        PlayOneShot(clips[UnityEngine.Random.Range(0, clips.Length)], volumeScale);
+    }
+
+    public void PlayRandomOneShot(AudioClip[] clips, float minVol = 0.7f, float maxVol  = 1f, float minPitch = 0.9f, float maxPitch = 1.0f)
+    {
+        // play random sound at random pitch and volume from collection
+    }
+
     public void PlayMusic(AudioClip clip) => PlayLooping(musicSource, clip);
 
     public void PlayAmbient(AudioClip clip) => PlayLooping(ambientSource, clip);
