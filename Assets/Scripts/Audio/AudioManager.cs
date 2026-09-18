@@ -22,6 +22,9 @@ public class AudioManager : MonoBehaviour
 {
     const float MutedDecibels = -80f;
 
+    /// <summary>How many varied sounds can overlap before the oldest is cut off.</summary>
+    const int SfxVoiceCount = 8;
+
     static AudioManager _instance;
 
     public static AudioManager Instance
@@ -42,6 +45,8 @@ public class AudioManager : MonoBehaviour
     AudioSource musicSource;
     AudioSource ambientSource;
     AudioSource sfxSource;
+    AudioSource[] sfxVoices;
+    int nextVoice;
 
     readonly Dictionary<AudioChannel, float> volumes = new();
     readonly Dictionary<AudioChannel, bool> mutes = new();
@@ -63,6 +68,10 @@ public class AudioManager : MonoBehaviour
         ambientSource = CreateSource(AudioChannel.Ambient, loop: true);
         sfxSource = CreateSource(AudioChannel.SFX, loop: false);
 
+        sfxVoices = new AudioSource[SfxVoiceCount];
+        for (int i = 0; i < sfxVoices.Length; i++)
+            sfxVoices[i] = CreateSource(AudioChannel.SFX, loop: false);
+
         foreach (AudioChannel channel in Enum.GetValues(typeof(AudioChannel)))
         {
             volumes[channel] = PlayerPrefs.GetFloat(VolumeKey(channel), 1f);
@@ -80,20 +89,30 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Plays one clip picked at random from the set — for sounds that repeat a
-    /// lot, like footsteps or pickaxe hits, so they don't sound identical.
+    /// Plays one clip picked at random from the set, at a slightly random
+    /// volume and pitch — for sounds that repeat a lot, like footsteps or
+    /// pickaxe hits, so they don't sound identical. Pass equal min and max
+    /// values to turn that variation off.
     /// </summary>
-    public void PlayRandomOneShot(AudioClip[] clips, float volumeScale = 1f)
+    public void PlayRandomOneShot(AudioClip[] clips, float minVolume = 0.8f, float maxVolume = 1f,
+        float minPitch = 0.9f, float maxPitch = 1.1f)
     {
         if (clips == null || clips.Length == 0) return;
 
         // Qualified because this file also uses System, which has its own Random.
-        PlayOneShot(clips[UnityEngine.Random.Range(0, clips.Length)], volumeScale);
-    }
+        var clip = clips[UnityEngine.Random.Range(0, clips.Length)];
+        if (clip == null) return;
 
-    public void PlayRandomOneShot(AudioClip[] clips, float minVol = 0.7f, float maxVol  = 1f, float minPitch = 0.9f, float maxPitch = 1.0f)
-    {
-        // play random sound at random pitch and volume from collection
+        // Pitch belongs to the AudioSource, not to PlayOneShot, so each varied
+        // sound needs its own source. Taking them in turn means that when all
+        // are busy, the one that started longest ago gets reused.
+        var voice = sfxVoices[nextVoice];
+        nextVoice = (nextVoice + 1) % sfxVoices.Length;
+
+        voice.clip = clip;
+        voice.volume = UnityEngine.Random.Range(minVolume, maxVolume);
+        voice.pitch = UnityEngine.Random.Range(minPitch, maxPitch);
+        voice.Play();
     }
 
     public void PlayMusic(AudioClip clip) => PlayLooping(musicSource, clip);
