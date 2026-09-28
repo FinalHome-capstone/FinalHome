@@ -2,7 +2,10 @@
     <Style src="MainMenu.uss" />
     <Style src="../Shared/VolumeControls.uss"/>
     <ui:VisualElement name="menu-root" class="menu-root" style="background-color: rgba(0, 0, 0, 0);">
-        <ui:Label text="Final Home" name="title-label" class="title-label" style="background-image: url(&quot;project://database/Assets/2DAssets/Art/Backgrounds/TitleImage.png?fileID=2800000&amp;guid=e8eaece74ed9a5f4a955a6860117d405&amp;type=3#TitleImage&quot;); color: rgba(255, 255, 255, 0);"/>
+        <ui:VisualElement name="title" class="title" picking-mode="Ignore">
+            <ui:Label text="FINAL" class="title-line title-final" />
+            <ui:Label text="HOME" class="title-line title-home" />
+        </ui:VisualElement>
         <ui:VisualElement name="button-column" class="button-column">
             <ui:Button text="Play" name="play-button" class="state-button"/>
             <ui:Button text="Settings" name="settings-button" class="state-button"/>

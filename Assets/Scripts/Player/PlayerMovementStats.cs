@@ -21,21 +21,22 @@ public class PlayerMovemenStats : ScriptableObject
     public float HeadDetectionRayLength = 0.08f;
     [Range(0f, 1f)] public float HeadWidth = 0.75f;
 
+    // fixing player jump
     [Header("Jump")]
-    public float JumpHeight = 6.5f;
+    public float JumpHeight = 6f;
     [Range(1f, 1.1f)] public float JumpHeightCompensationFactor = 1.054f;
-    public float TimeTillJumpApex = 0.35f;
-    [Range(1f, 5f)] public float FallGravityMultiplier = 1.8f;
+    public float TimeTillJumpApex = 0.5f;
+    [Range(1f, 5f)] public float FallGravityMultiplier = 1.3f;
     [Range(0.01f, 5f)] public float GravityOnReleaseMultiplier = 2f;
-    public float MaxFallSpeed = 26f;
+    public float MaxFallSpeed = 22f;
     [Range(1, 5)] public int NumberOfJumpsAllowed = 2;
 
     [Header("Jump Cut")]
-    [Range(0.01f, 0.2f)] public float TimeForUpwardsCancel = 0.027f;
+    [Range(0.01f, 0.2f)] public float TimeForUpwardsCancel = 0.05f;
 
     [Header("Jump Apex")]
     [Range(0f, 1f)] public float ApexThreshold = 0.97f;
-    [Range(0.01f, 1f)] public float ApexHangTime = 0.075f;
+    [Range(0.01f, 1f)] public float ApexHangTime = 0.1f;
 
     [Header("Jump Buffer")]
     [Range(0f, 1f)] public float JumpBufferTime = 0.125f;

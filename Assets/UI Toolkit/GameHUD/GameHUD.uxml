@@ -4,38 +4,34 @@
     <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
         <ui:Label text="0:00:00.000" name="timer-label" class="timer-label" />
 
-        <ui:VisualElement name="health-bar" class="health-bar">
-            <ui:VisualElement name="health-fill" class="health-fill" />
-            <ui:Label text="Life: 100/100" name="health-text" class="health-text" />
-        </ui:VisualElement>
+        <ui:VisualElement name="health-hearts" class="health-hearts" picking-mode="Ignore" />
 
         <ui:VisualElement name="hotbar" class="hotbar" />
 
-        <ui:VisualElement name="inventory-overlay" class="centered-overlay" style="display: none;">
+        <ui:VisualElement name="inventory-overlay" class="centered-overlay" picking-mode="Ignore" style="display: none;">
             <ui:VisualElement name="inventory-panel" class="inventory-panel">
+                <ui:ScrollView name="inventory-scroll" class="inventory-scroll">
+                    <ui:VisualElement name="inventory-grid" class="inventory-grid" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
 
-                <ui:VisualElement name="tab-bar" class="tab-bar">
-                    <ui:Button text="Inventory" name="inventory-tab" class="tab-button selected" />
-                    <ui:Button text="Crafting" name="crafting-tab" class="tab-button" />
+        <ui:Label text="Press E to craft" name="interact-hint" class="interact-hint" picking-mode="Ignore" style="display: none;" />
+
+        <ui:VisualElement name="crafting-overlay" class="centered-overlay" picking-mode="Ignore" style="display: none;">
+            <ui:VisualElement name="crafting-screen" class="crafting-screen" picking-mode="Ignore">
+                <ui:VisualElement class="crafting-left" picking-mode="Ignore">
+                    <ui:VisualElement name="craft-tabs" class="craft-tabs" picking-mode="Ignore" />
+                    <ui:ScrollView name="recipe-list" class="craft-box recipe-list" />
                 </ui:VisualElement>
 
-                <ui:ScrollView name="inventory-scroll" class="inventory-scroll">
-                    <ui:VisualElement name="inventory-view">
-                        <ui:VisualElement name="inventory-grid" class="inventory-grid" />
-                    </ui:VisualElement>
-
-                    <ui:VisualElement name="crafting-view" class="crafting-view" style="display: none;">
-                        <ui:VisualElement class="craft-row">
-                            <ui:VisualElement name="craft-input-a" class="slot" />
-                            <ui:Label text="+" class="craft-symbol" />
-                            <ui:VisualElement name="craft-input-b" class="slot" />
-                            <ui:Label text="=" class="craft-symbol" />
-                            <ui:VisualElement name="craft-output" class="slot" />
-                        </ui:VisualElement>
-                        <ui:Button text="Craft" name="craft-button" class="craft-button" />
-                    </ui:VisualElement>
-                </ui:ScrollView>
-
+                <ui:VisualElement name="recipe-detail" class="craft-box recipe-detail">
+                    <ui:Label name="recipe-name" class="detail-header" />
+                    <ui:VisualElement name="recipe-icon" class="detail-icon" />
+                    <ui:Label text="Resources Needed" class="detail-header" />
+                    <ui:VisualElement name="ingredient-list" class="ingredient-list" />
+                    <ui:Button text="CRAFT" name="craft-button" class="craft-button" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
 

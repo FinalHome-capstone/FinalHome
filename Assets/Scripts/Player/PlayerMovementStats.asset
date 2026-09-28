@@ -26,14 +26,14 @@ MonoBehaviour:
   HeadWidth: 0.75
   JumpHeight: 6
   JumpHeightCompensationFactor: 1.054
-  TimeTillJumpApex: 0.35
-  FallGravityMultiplier: 1.8
-  GravityOnReleaseMultiplier: 3
-  MaxFallSpeed: 35
+  TimeTillJumpApex: 0.5
+  FallGravityMultiplier: 1.3
+  GravityOnReleaseMultiplier: 2
+  MaxFallSpeed: 22
   NumberOfJumpsAllowed: 2
-  TimeForUpwardsCancel: 0.2
-  ApexThreshold: 0.98
-  ApexHangTime: 0.025
+  TimeForUpwardsCancel: 0.05
+  ApexThreshold: 0.97
+  ApexHangTime: 0.1
   JumpBufferTime: 0.125
   JumpCoyoteTime: 0.1
   DebugShowIsGroundedBox: 1

@@ -41,7 +41,7 @@ public class PlayerRaycastMining : MonoBehaviour
             return;
         }
 
-        if (Mouse.current.leftButton.wasPressedThisFrame && !isMining)
+        if (Mouse.current.leftButton.wasPressedThisFrame && !isMining && !UIPointer.IsOverUI)
         {
             StartCoroutine(Mine());
         }

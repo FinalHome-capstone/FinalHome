@@ -38,7 +38,7 @@ public class PlayerShooting : MonoBehaviour
             return;
         }
 
-        if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextShootTime)
+        if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextShootTime && !UIPointer.IsOverUI)
         {
             Shoot();
         }

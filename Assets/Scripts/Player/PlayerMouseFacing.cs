@@ -32,18 +32,31 @@ public class PlayerMouseFacing : MonoBehaviour
 
     }
 
+    // fixing player direction
     private void Update()
     {
-        FaceMouse();
+        if (Mouse.current != null && Mouse.current.leftButton.isPressed)
+        {
+            FaceMouse();
+        }
+        else if (InputManager.Movement.x != 0f)
+        {
+            FaceSide(InputManager.Movement.x < 0f);
+        }
     }
-    
+
     private void FaceMouse()
     {
         if (playerSpriteRenderer == null || Mouse.current == null) return;
 
         Vector3 mouseWorld = GetMouseWorldPosition();
 
-        bool shouldFaceLeft = mouseWorld.x < transform.position.x;
+        FaceSide(mouseWorld.x < transform.position.x);
+    }
+
+    private void FaceSide(bool shouldFaceLeft)
+    {
+        if (playerSpriteRenderer == null) return;
 
         playerSpriteRenderer.flipX = shouldFaceLeft;
 

@@ -1,57 +1,63 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(UIDocument))]
 public class HealthBarDisplay : MonoBehaviour
 {
-    private VisualElement fill;
-    private Label healthText;
+    const int MaxHearts = 20;
+    const string EmptyClass = "empty";
+
+    [SerializeField, Min(1)] private int healthPerHeart = 1;
+
+    private readonly List<VisualElement> hearts = new();
 
     private void OnEnable()
     {
-        CacheUIElements();
+        BuildHearts();
     }
 
-    private void CacheUIElements()
+    private void BuildHearts()
     {
-        var root = GetComponent<UIDocument>().rootVisualElement;
+        hearts.Clear();
 
-        fill = root.Q("health-fill");
-        healthText = root.Q<Label>("health-text");
-
-        if (fill == null)
+        var container = GetComponent<UIDocument>().rootVisualElement.Q("health-hearts");
+        if (container == null)
         {
-            Debug.LogWarning("health-fill was not found in GameHUD.uxml");
+            Debug.LogWarning("health-hearts was not found in GameHUD.uxml");
+            return;
         }
 
-        if (healthText == null)
+        container.Clear();
+
+        for (int i = 0; i < MaxHearts; i++)
         {
-            Debug.LogWarning("health-text was not found in GameHUD.uxml");
+            var heart = new VisualElement { pickingMode = PickingMode.Ignore };
+            heart.AddToClassList("heart");
+            heart.style.display = DisplayStyle.None;
+
+            container.Add(heart);
+            hearts.Add(heart);
         }
     }
 
     public void SetHealth(float currentHealth, float maxHealth)
     {
-        if (fill == null || healthText == null)
+        if (hearts.Count == 0)
         {
-            CacheUIElements();
+            BuildHearts();
         }
 
         maxHealth = Mathf.Max(1f, maxHealth);
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
 
-        float normalizedHealth = currentHealth / maxHealth;
+        int heartCount = Mathf.Clamp(Mathf.CeilToInt(maxHealth / healthPerHeart), 1, MaxHearts);
+        int fullHearts = Mathf.CeilToInt(currentHealth / healthPerHeart);
 
-        if (fill != null)
+        for (int i = 0; i < hearts.Count; i++)
         {
-            fill.style.width = Length.Percent(normalizedHealth * 100f);
+            hearts[i].style.display = i < heartCount ? DisplayStyle.Flex : DisplayStyle.None;
+            hearts[i].EnableInClassList(EmptyClass, i >= fullHearts);
         }
-
-        if (healthText != null)
-        {
-            healthText.text = $"Life: {Mathf.CeilToInt(currentHealth)}/{Mathf.CeilToInt(maxHealth)}";
-        }
-
-        Debug.Log("Health UI updated: " + currentHealth + "/" + maxHealth);
     }
 }

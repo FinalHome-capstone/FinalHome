@@ -7,44 +7,40 @@ public class InventoryOverlay : MonoBehaviour
     [SerializeField] int slotCount = 20;
 
     public SlotSelection Slots { get; private set; }
+    public bool IsOpen { get; private set; }
 
     VisualElement inventoryOverlay;
-    VisualElement inventoryView;
-    VisualElement craftingView;
-    Button inventoryTab;
-    Button craftingTab;
-    bool isOpen;
+    CraftingPanel crafting;
 
     void OnEnable()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
 
         inventoryOverlay = root.Q("inventory-overlay");
-        inventoryView = root.Q("inventory-view");
-        craftingView = root.Q("crafting-view");
-        inventoryTab = root.Q<Button>("inventory-tab");
-        craftingTab = root.Q<Button>("crafting-tab");
+        crafting = GetComponent<CraftingPanel>();
 
         Slots = new SlotSelection(root.Q("inventory-grid"), slotCount);
-
-        inventoryTab.clicked += () => ShowCraftingTab(false);
-        craftingTab.clicked += () => ShowCraftingTab(true);
     }
 
     void Update()
     {
         if (!Input.GetKeyDown(KeyCode.Tab)) return;
 
-        isOpen = !isOpen;
-        inventoryOverlay.style.display = isOpen ? DisplayStyle.Flex : DisplayStyle.None;
+        if (IsOpen) Close();
+        else Open();
     }
 
-    void ShowCraftingTab(bool crafting)
+    public void Open()
     {
-        inventoryView.style.display = crafting ? DisplayStyle.None : DisplayStyle.Flex;
-        craftingView.style.display = crafting ? DisplayStyle.Flex : DisplayStyle.None;
+        IsOpen = true;
+        if (crafting != null) crafting.Close();
 
-        inventoryTab.EnableInClassList("selected", !crafting);
-        craftingTab.EnableInClassList("selected", crafting);
+        inventoryOverlay.style.display = DisplayStyle.Flex;
+    }
+
+    public void Close()
+    {
+        IsOpen = false;
+        inventoryOverlay.style.display = DisplayStyle.None;
     }
 }
