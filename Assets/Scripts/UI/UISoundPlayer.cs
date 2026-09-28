@@ -1,13 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// Plays UI feedback sounds for a whole UIDocument at once.
-///
-/// Callbacks are registered on the root rather than on each control, so
-/// elements built at runtime (slots, volume rows) are covered automatically.
-/// Add one of these next to each UIDocument.
-/// </summary>
 [RequireComponent(typeof(UIDocument))]
 public class UISoundPlayer : MonoBehaviour
 {
@@ -26,7 +19,6 @@ public class UISoundPlayer : MonoBehaviour
     {
         root = GetComponent<UIDocument>().rootVisualElement;
 
-        // TrickleDown so the root sees events aimed at its descendants.
         root.RegisterCallback<PointerEnterEvent>(OnHover, TrickleDown.TrickleDown);
         root.RegisterCallback<ClickEvent>(OnClick, TrickleDown.TrickleDown);
         root.RegisterCallback<NavigationMoveEvent>(OnNavigate);
@@ -51,10 +43,6 @@ public class UISoundPlayer : MonoBehaviour
 
     void OnNavigate(NavigationMoveEvent evt) => Play(uiSelect);
 
-    /// <summary>
-    /// Buttons, sliders and toggles are focusable; plain layout containers are
-    /// not, which keeps these sounds off backgrounds and panels.
-    /// </summary>
     static bool IsControl(IEventHandler target) => target is Focusable f && f.focusable;
 
     static void Play(AudioClip clip)

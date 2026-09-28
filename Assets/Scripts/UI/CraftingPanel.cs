@@ -2,10 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// Hooks for the crafting tab. Nothing crafts yet — put item visuals into the
-/// slots with InputA.Add(...) / Output.Add(...) and act on OnCraftRequested.
-/// </summary>
 [RequireComponent(typeof(UIDocument))]
 public class CraftingPanel : MonoBehaviour
 {

@@ -29,7 +29,6 @@ public class FitBackgroundToCamera : MonoBehaviour
 
         transform.localScale = new Vector3(scale, scale, 1);
 
-        // Center background with camera
         transform.position = new Vector3(
             cam.transform.position.x,
             cam.transform.position.y,

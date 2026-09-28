@@ -2,13 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// Fills a container with empty slots and tracks which one is selected,
-/// keeping the "selected" USS class in sync. Slots are also clickable.
-///
-/// To hook up gameplay, subscribe to OnSelectionChanged, or read SelectedIndex.
-/// To put something in a slot, use Slot(i) and add your own child elements.
-/// </summary>
 public class SlotSelection
 {
     const string SelectedClass = "selected";
@@ -39,7 +32,6 @@ public class SlotSelection
             slots[0].AddToClassList(SelectedClass);
     }
 
-    /// <summary>Selects a slot. Out-of-range values wrap around.</summary>
     public void Select(int index)
     {
         if (slots.Count == 0) return;
@@ -54,6 +46,5 @@ public class SlotSelection
         OnSelectionChanged?.Invoke(SelectedIndex);
     }
 
-    /// <summary>Moves the selection by delta, wrapping at either end.</summary>
     public void Step(int delta) => Select(SelectedIndex + delta);
 }

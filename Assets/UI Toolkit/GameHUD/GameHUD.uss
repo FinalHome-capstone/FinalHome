@@ -15,9 +15,6 @@
     -unity-font-style: bold;
 }
 
-/* --- Health bar --- */
-
-/* The top inset leaves room for the label that sits above the bar. */
 .health-bar {
     position: absolute;
     top: 40px;
@@ -37,8 +34,6 @@
     background-color: rgb(200, 60, 60);
 }
 
-/* bottom: 100% puts the label's bottom edge at the bar's top edge, so it sits
-   just above it. Spanning left/right keeps it centred on the bar. */
 .health-text {
     position: absolute;
     left: 0;
@@ -50,8 +45,6 @@
     color: white;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
-
-/* --- Slots: shared by the hotbar, inventory grid and crafting row --- */
 
 .slot {
     width: 44px;
@@ -67,7 +60,6 @@
     border-color: rgb(255, 210, 60);
 }
 
-/* Centred, sized by its slots, wraps rather than overflowing the screen. */
 .hotbar {
     position: absolute;
     bottom: 16px;
@@ -78,9 +70,6 @@
     justify-content: center;
 }
 
-/* --- Inventory panel --- */
-
-/* Full-screen centring layer, so the panel below can size to its content. */
 .centered-overlay {
     position: absolute;
     top: 0;
@@ -91,7 +80,6 @@
     justify-content: center;
 }
 
-/* No fixed size: grows with its contents, capped so it always fits on screen. */
 .inventory-panel {
     max-width: 80%;
     max-height: 80%;
@@ -100,12 +88,9 @@
     border-radius: 8px;
 }
 
-/* flex-shrink lets the scroll view give up space once max-height is hit. */
 .inventory-scroll {
     flex-shrink: 1;
 }
-
-/* --- Tabs --- */
 
 .tab-bar {
     flex-direction: row;
@@ -129,15 +114,11 @@
     color: white;
 }
 
-/* --- Inventory tab --- */
-
 .inventory-grid {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
 }
-
-/* --- Crafting tab --- */
 
 .crafting-view {
     align-items: center;
@@ -161,8 +142,6 @@
     padding: 6px 20px;
     font-size: 14px;
 }
-
-/* --- Overlays --- */
 
 .overlay-panel {
     position: absolute;

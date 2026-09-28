@@ -17,11 +17,11 @@ public class HotbarController : MonoBehaviour
     [SerializeField]
     PlayerToolMode[] slotModes =
     {
-        PlayerToolMode.Mine,   // Slot 1
-        PlayerToolMode.Shoot,  // Slot 2
-        PlayerToolMode.Empty,  // Slot 3
-        PlayerToolMode.Empty,  // Slot 4
-        PlayerToolMode.Empty   // Slot 5
+        PlayerToolMode.Mine,
+        PlayerToolMode.Shoot,
+        PlayerToolMode.Empty,
+        PlayerToolMode.Empty,
+        PlayerToolMode.Empty
     };
 
     public SlotSelection Slots { get; private set; }
@@ -38,10 +38,8 @@ public class HotbarController : MonoBehaviour
         SetSlotIcon(0, pickaxeIcon);
         SetSlotIcon(1, gunIcon);
 
-        //change the actual tool
         Slots.OnSelectionChanged += HandleSlotSelectionChanged;
 
-        // When the actual tool changes update the hotbar
         PlayerToolModeController.OnModeChanged += HandleToolModeChanged;
 
         if (TryFindToolModeController())
@@ -75,7 +73,6 @@ public class HotbarController : MonoBehaviour
         }
     }
 
-    // Hotbar -> actual player tool
     void HandleSlotSelectionChanged(int slotIndex)
     {
         if (syncingFromToolMode)
@@ -94,7 +91,6 @@ public class HotbarController : MonoBehaviour
         );
     }
 
-    // Actual player tool -> hotbar
     void HandleToolModeChanged(PlayerToolMode mode)
     {
         if (Slots == null || Slots.Count == 0)

@@ -6,7 +6,6 @@ public class InventoryOverlay : MonoBehaviour
 {
     [SerializeField] int slotCount = 20;
 
-    /// <summary>Which inventory slot is selected. Subscribe to Slots.OnSelectionChanged.</summary>
     public SlotSelection Slots { get; private set; }
 
     VisualElement inventoryOverlay;

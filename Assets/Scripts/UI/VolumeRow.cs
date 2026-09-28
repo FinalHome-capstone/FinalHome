@@ -1,11 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// One "Master [-] ====slider==== [+] 100% [Mute]" row bound to an audio channel.
-/// Reads and writes AudioManager directly, so every row that exists anywhere
-/// shows the same values.
-/// </summary>
 public class VolumeRow
 {
     const float StepSize = 0.1f;
@@ -70,7 +65,6 @@ public class VolumeRow
         float volume = AudioManager.Instance.GetVolume(channel);
         bool muted = AudioManager.Instance.IsMuted(channel);
 
-        // Without-notify, otherwise setting the slider re-enters SetVolume.
         slider.SetValueWithoutNotify(volume);
         valueLabel.text = $"{Mathf.RoundToInt(volume * 100f)}%";
         muteButton.text = muted ? "Unmute" : "Mute";

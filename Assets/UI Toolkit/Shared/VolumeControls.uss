@@ -1,6 +1,3 @@
-/* Shared by MainMenu.uxml and GameHUD.uxml — edit once, both settings
-   windows follow. Rows themselves are built by VolumeRow.cs. */
-
 .volume-controls {
     width: 420px;
     margin-bottom: 16px;
