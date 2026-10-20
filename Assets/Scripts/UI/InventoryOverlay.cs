@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(UIDocument))]
 public class InventoryOverlay : MonoBehaviour
 {
+    // logic - slots are empty and nothing adds items yet - mining pickups and crafting need to add them here
     [SerializeField] int slotCount = 20;
 
     public SlotSelection Slots { get; private set; }
@@ -24,7 +26,7 @@ public class InventoryOverlay : MonoBehaviour
 
     void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Tab)) return;
+        if (Keyboard.current == null || !Keyboard.current.tabKey.wasPressedThisFrame) return;
 
         if (IsOpen) Close();
         else Open();
@@ -35,12 +37,12 @@ public class InventoryOverlay : MonoBehaviour
         IsOpen = true;
         if (crafting != null) crafting.Close();
 
-        inventoryOverlay.style.display = DisplayStyle.Flex;
+        PanelTransition.Show(inventoryOverlay);
     }
 
     public void Close()
     {
         IsOpen = false;
-        inventoryOverlay.style.display = DisplayStyle.None;
+        PanelTransition.Hide(inventoryOverlay);
     }
 }

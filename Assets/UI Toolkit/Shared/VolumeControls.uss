@@ -12,6 +12,7 @@
 .volume-name {
     width: 76px;
     font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/aseprite.otf?fileID=12800000&guid=76061e010192f864b950b8606361faf1&type=3#aseprite");
     color: white;
 }
 
@@ -21,30 +22,80 @@
 }
 
 .volume-step {
-    width: 26px;
-    height: 22px;
-    padding: 0;
+    width: 36px;
+    height: 32px;
     margin: 0 2px;
-    font-size: 16px;
-    -unity-font-style: bold;
+    padding: 5px 0 13px 0;
+    font-size: 18px;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/aseprite.otf?fileID=12800000&guid=76061e010192f864b950b8606361faf1&type=3#aseprite");
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/button.png?fileID=21300000&guid=77242021d35b4eb7aa7e362b8ecb8c6f&type=3#button");
+    border-width: 0;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-slice-scale: 2px;
+}
+
+.volume-step:hover, .volume-mute:hover {
+    -unity-background-image-tint-color: rgb(225, 225, 225);
+}
+
+.volume-step:active, .volume-mute:active {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonPressed.png?fileID=21300000&guid=3d700014f65c40cda1e8766fc91dc7bc&type=3#buttonPressed");
+    padding: 8px 0 10px 0;
 }
 
 .volume-value {
     width: 42px;
     font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/aseprite.otf?fileID=12800000&guid=76061e010192f864b950b8606361faf1&type=3#aseprite");
     color: rgb(215, 215, 215);
     -unity-text-align: middle-right;
 }
 
 .volume-mute {
-    width: 68px;
-    height: 22px;
-    padding: 0;
+    width: 88px;
+    height: 32px;
     margin-left: 10px;
-    font-size: 12px;
+    padding: 5px 0 13px 0;
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/aseprite.otf?fileID=12800000&guid=76061e010192f864b950b8606361faf1&type=3#aseprite");
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/button.png?fileID=21300000&guid=77242021d35b4eb7aa7e362b8ecb8c6f&type=3#button");
+    border-width: 0;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-slice-scale: 2px;
 }
 
-.volume-mute.muted {
-    background-color: rgb(150, 50, 50);
-    color: white;
+.volume-row .volume-slider .unity-base-slider__tracker {
+    background-color: rgba(8, 6, 30, 0.92);
+    border-width: 2px;
+    border-color: rgb(110, 110, 120);
+    border-radius: 0;
+}
+
+.volume-row .volume-slider .unity-base-slider__dragger-border {
+    display: none;
+}
+
+.volume-row .volume-slider .unity-base-slider__dragger {
+    width: 12px;
+    background-color: rgb(70, 72, 92);
+    border-width: 2px;
+    border-color: rgb(180, 180, 180);
+    border-radius: 0;
+}
+
+.volume-row .volume-slider .unity-base-slider__dragger:hover {
+    background-color: rgb(85, 88, 110);
+    border-color: rgb(255, 255, 255);
 }

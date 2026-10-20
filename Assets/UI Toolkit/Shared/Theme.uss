@@ -1,0 +1,39 @@
+:root {
+    --panel-bg: rgba(8, 6, 30, 0.92);
+    --panel-border: rgb(180, 180, 180);
+    --panel-border-dim: rgb(110, 110, 120);
+    --header-bg: rgba(60, 62, 82, 0.95);
+    --row-bg: rgba(70, 72, 92, 0.9);
+    --row-hover: rgba(85, 88, 110, 0.95);
+    --row-selected: rgb(200, 200, 200);
+    --text: rgb(255, 255, 255);
+    --text-soft: rgb(220, 220, 225);
+    --text-muted: rgb(120, 120, 135);
+    --shadow: rgba(0, 0, 0, 0.9);
+    --oxygen: rgb(120, 190, 235);
+    --oxygen-pulse: rgb(190, 225, 250);
+    --poison: rgb(95, 190, 80);
+    --danger: rgb(230, 90, 90);
+    --danger-pulse: rgb(255, 150, 150);
+    --warning: rgb(235, 190, 70);
+}
+
+.panel-anim {
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+}
+
+.panel-anim.panel-hidden {
+    opacity: 0;
+}
+
+.panel-anim.slide-left.panel-hidden {
+    translate: -32px 0;
+}
+
+.panel-anim.slide-up.panel-hidden {
+    translate: 0 28px;
+}

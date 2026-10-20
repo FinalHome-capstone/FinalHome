@@ -12,11 +12,15 @@ GameObject:
   - component: {fileID: 5173141566849046418}
   - component: {fileID: 9005447042011007642}
   - component: {fileID: 4392896292454930220}
-  - component: {fileID: 8363723887712092882}
   - component: {fileID: 1686496280751151065}
   - component: {fileID: 7678261354477380692}
   - component: {fileID: 7272541742660226869}
   - component: {fileID: 7978071336943586650}
+  - component: {fileID: 4100000000000000001}
+  - component: {fileID: 4100000000000000002}
+  - component: {fileID: 4100000000000000003}
+  - component: {fileID: 4100000000000000004}
+  - component: {fileID: 4100000000000000005}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -87,18 +91,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryOverlay
   slotCount: 20
---- !u!114 &8363723887712092882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6732478245275994801}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa6d2352ddd973949942354da691eb95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TimerDisplay
 --- !u!114 &1686496280751151065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148,3 +140,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4607c7231de70d54ba46badd9300c178, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeSettingsPanel
+--- !u!114 &4100000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f1a9c6e2b7d4e508a1c5d9f0b2e7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalHud
+--- !u!114 &4100000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c4d2e1f6a9b4370b5e8d1c3f7a2096b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StormTimeline
+--- !u!114 &4100000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b27e5a0d9c1f4863a4d7e2b8c6f10d35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipPlanPanel
+--- !u!114 &4100000000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19f7c3b5e2a48d6926b0a4e8c1d7f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipDamageScreen
+--- !u!114 &4100000000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a3c9e1d4b7f4258a0e5d2c8f19b3a74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameCursor

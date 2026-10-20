@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" editor-extension-mode="False">
     <Style src="MainMenu.uss" />
     <Style src="../Shared/VolumeControls.uss"/>
+    <Style src="../Shared/ButtonColors.uss"/>
     <ui:VisualElement name="menu-root" class="menu-root" style="background-color: rgba(0, 0, 0, 0);">
         <ui:VisualElement name="title" class="title" picking-mode="Ignore">
             <ui:Label text="FINAL" class="title-line title-final" />
@@ -9,7 +10,7 @@
         <ui:VisualElement name="button-column" class="button-column">
             <ui:Button text="Play" name="play-button" class="state-button"/>
             <ui:Button text="Settings" name="settings-button" class="state-button"/>
-            <ui:Button text="Quit" name="quit-button" class="state-button"/>
+            <ui:Button text="Quit" name="quit-button" class="state-button button-red"/>
         </ui:VisualElement>
         <ui:VisualElement name="settings-panel" class="overlay-panel" style="display: none;">
             <ui:Label text="Settings" class="overlay-title"/>

@@ -11,6 +11,7 @@ public class CraftingPanel : MonoBehaviour
     public class CategoryTab
     {
         public ItemCategory category;
+        // art - tab icons for weapons tools and consumables - shows the name as text without them
         public Sprite icon;
     }
 
@@ -26,12 +27,15 @@ public class CraftingPanel : MonoBehaviour
         new CategoryTab { category = ItemCategory.Consumables }
     };
 
+    // logic - recipes list is empty so the screen says no recipes - make recipe and item assets and drag them in here
     [SerializeField] List<CraftingRecipe> recipes = new();
 
+    // logic - set CanCraft and CountOf from the inventory so the craft button and the have over need numbers work
     public Func<CraftingRecipe, bool> CanCraft { get; set; }
     public Func<ItemDefinition, int> CountOf { get; set; }
     public bool IsOpen { get; private set; }
 
+    // logic - nothing listens to this yet - take the ingredients and give the item here
     public event Action<CraftingRecipe> OnCraftRequested;
 
     readonly List<Button> tabButtons = new();
@@ -45,6 +49,7 @@ public class CraftingPanel : MonoBehaviour
     Button craftButton;
     Label interactHint;
     InventoryOverlay inventory;
+    GameManager gameManager;
 
     ItemCategory currentCategory;
     CraftingRecipe selectedRecipe;
@@ -70,16 +75,17 @@ public class CraftingPanel : MonoBehaviour
         if (categories.Count > 0)
             ShowCategory(categories[0].category);
 
-        GameManager.Instance.OnStateChanged += HandleStateChanged;
+        gameManager = GameManager.Instance;
+        gameManager.OnStateChanged += HandleStateChanged;
     }
 
     void OnDisable()
     {
         if (craftButton != null) craftButton.clicked -= RequestCraft;
-        GameManager.Instance.OnStateChanged -= HandleStateChanged;
+        if (gameManager != null) gameManager.OnStateChanged -= HandleStateChanged;
     }
 
-    // testing
+    // testing - C opens this for now - remove once benches are placed in the world
     void Update()
     {
         if (Keyboard.current == null || !Keyboard.current.cKey.wasPressedThisFrame) return;
@@ -95,7 +101,7 @@ public class CraftingPanel : MonoBehaviour
         IsOpen = true;
         if (inventory != null) inventory.Close();
 
-        overlay.style.display = DisplayStyle.Flex;
+        PanelTransition.Show(overlay);
         UpdateHint();
         Refresh();
     }
@@ -105,7 +111,7 @@ public class CraftingPanel : MonoBehaviour
         if (!IsOpen) return;
 
         IsOpen = false;
-        overlay.style.display = DisplayStyle.None;
+        PanelTransition.Hide(overlay);
         UpdateHint();
     }
 
@@ -208,7 +214,7 @@ public class CraftingPanel : MonoBehaviour
         selectedRecipe = recipe;
 
         foreach (var row in recipeList.contentContainer.Children())
-            row.EnableInClassList(SelectedClass, row.userData == recipe);
+            row.EnableInClassList(SelectedClass, row.userData == (object)recipe);
 
         bool hasRecipe = recipe != null;
 

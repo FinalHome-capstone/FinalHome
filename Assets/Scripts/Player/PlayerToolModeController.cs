@@ -12,7 +12,6 @@ public class PlayerToolModeController : MonoBehaviour
 {
     public static PlayerToolMode CurrentMode { get; private set; }
 
-    // Lets the hotbar know when the tool changes
     public static event System.Action<PlayerToolMode> OnModeChanged;
 
     [Header("References")]
@@ -52,7 +51,6 @@ public class PlayerToolModeController : MonoBehaviour
         }
     }
 
-    // Changed from private to public so the hotbar can call it
     public void SetMode(PlayerToolMode newMode)
     {
         CurrentMode = newMode;
@@ -83,7 +81,6 @@ public class PlayerToolModeController : MonoBehaviour
             }
         }
 
-        // Tell the UI that the tool changed
         OnModeChanged?.Invoke(CurrentMode);
 
         Debug.Log("Tool mode: " + CurrentMode);

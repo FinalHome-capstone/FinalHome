@@ -14,7 +14,7 @@ public class CraftingStation : MonoBehaviour
 
     void Start()
     {
-        panel = FindFirstObjectByType<CraftingPanel>();
+        panel = FindAnyObjectByType<CraftingPanel>();
         if (panel == null) Debug.LogWarning("CraftingStation could not find a CraftingPanel.");
     }
 

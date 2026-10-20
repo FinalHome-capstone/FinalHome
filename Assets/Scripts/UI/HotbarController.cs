@@ -15,6 +15,7 @@ public class HotbarController : MonoBehaviour
     [SerializeField] private Sprite gunIcon;
 
     [SerializeField]
+    // logic - slots 3 to 5 are empty - hook them up to inventory items once those exist
     PlayerToolMode[] slotModes =
     {
         PlayerToolMode.Mine,
@@ -27,6 +28,7 @@ public class HotbarController : MonoBehaviour
     public SlotSelection Slots { get; private set; }
 
     bool syncingFromToolMode;
+    Label toolLabel;
 
     void OnEnable()
     {
@@ -37,6 +39,16 @@ public class HotbarController : MonoBehaviour
 
         SetSlotIcon(0, pickaxeIcon);
         SetSlotIcon(1, gunIcon);
+
+        for (int i = 0; i < Slots.Count; i++)
+        {
+            var key = new Label((i + 1).ToString()) { pickingMode = PickingMode.Ignore };
+            key.AddToClassList("slot-key");
+            Slots.Slot(i).Add(key);
+        }
+
+        toolLabel = GetComponent<UIDocument>().rootVisualElement.Q<Label>("hotbar-label");
+        UpdateToolLabel();
 
         Slots.OnSelectionChanged += HandleSlotSelectionChanged;
 
@@ -69,12 +81,29 @@ public class HotbarController : MonoBehaviour
 
         if (scroll != 0f)
         {
-            Slots.Step(scroll > 0f ? -1 : 1);
+            StepToFilledSlot(scroll > 0f ? -1 : 1);
+        }
+    }
+
+    void StepToFilledSlot(int direction)
+    {
+        for (int i = 1; i <= Slots.Count; i++)
+        {
+            int candidate = Slots.SelectedIndex + direction * i;
+            int wrapped = ((candidate % Slots.Count) + Slots.Count) % Slots.Count;
+
+            if (GetModeForSlot(wrapped) == PlayerToolMode.Empty)
+                continue;
+
+            Slots.Select(wrapped);
+            return;
         }
     }
 
     void HandleSlotSelectionChanged(int slotIndex)
     {
+        UpdateToolLabel();
+
         if (syncingFromToolMode)
             return;
 
@@ -129,6 +158,18 @@ public class HotbarController : MonoBehaviour
         Slots.Slot(slotIndex).Add(icon);
     }
 
+    void UpdateToolLabel()
+    {
+        if (toolLabel == null || Slots == null) return;
+
+        toolLabel.text = GetModeForSlot(Slots.SelectedIndex) switch
+        {
+            PlayerToolMode.Mine => "Pickaxe",
+            PlayerToolMode.Shoot => "Gun",
+            _ => string.Empty
+        };
+    }
+
     PlayerToolMode GetModeForSlot(int slotIndex)
     {
         if (slotModes != null &&
@@ -153,7 +194,7 @@ public class HotbarController : MonoBehaviour
             return true;
 
         toolModeController =
-            FindFirstObjectByType<PlayerToolModeController>();
+            FindAnyObjectByType<PlayerToolModeController>();
 
         return toolModeController != null;
     }

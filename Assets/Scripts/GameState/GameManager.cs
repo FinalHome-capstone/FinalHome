@@ -6,7 +6,8 @@ public enum GameState
     Menu,
     Playing,
     Paused,
-    Death
+    Death,
+    Win
 }
 
 public class GameManager : MonoBehaviour
@@ -49,7 +50,10 @@ public class GameManager : MonoBehaviour
         if (newState == CurrentState) return;
 
         CurrentState = newState;
-        Time.timeScale = newState == GameState.Paused ? 0f : 1f;
+        bool freeze = newState == GameState.Paused
+            || newState == GameState.Death
+            || newState == GameState.Win;
+        Time.timeScale = freeze ? 0f : 1f;
         OnStateChanged?.Invoke(newState);
     }
 }

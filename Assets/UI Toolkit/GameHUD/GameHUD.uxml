@@ -1,14 +1,65 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" editor-extension-mode="False">
+    <Style src="../Shared/Theme.uss" />
     <Style src="GameHUD.uss" />
     <Style src="../Shared/VolumeControls.uss" />
+    <Style src="../Shared/ButtonColors.uss" />
     <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
-        <ui:Label text="0:00:00.000" name="timer-label" class="timer-label" />
+        <ui:VisualElement name="vignette" class="vignette" picking-mode="Ignore" />
+        <ui:VisualElement name="damage-flash" class="damage-flash" picking-mode="Ignore" />
 
         <ui:VisualElement name="health-hearts" class="health-hearts" picking-mode="Ignore" />
 
+        <ui:VisualElement name="storm-timeline" class="storm-timeline" picking-mode="Ignore">
+            <ui:Label text="Upcoming Storms" class="storm-title" picking-mode="Ignore" />
+            <ui:VisualElement class="storm-track" picking-mode="Ignore">
+                <ui:VisualElement name="storm-segments" class="storm-segments" picking-mode="Ignore" />
+                <ui:VisualElement name="storm-marker" class="storm-marker" picking-mode="Ignore" />
+                <ui:VisualElement name="storm-labels" class="storm-labels" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="storm-status" class="storm-status" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="survival-meters" class="survival-meters" picking-mode="Ignore">
+            <ui:VisualElement class="meter" picking-mode="Ignore">
+                <ui:VisualElement name="oxygen-icon" class="meter-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="oxygen-track" class="meter-track" picking-mode="Ignore">
+                    <ui:VisualElement name="oxygen-fill" class="meter-fill meter-oxygen" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label text="O2" class="meter-label" picking-mode="Ignore" />
+                <ui:Label name="oxygen-value" class="meter-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="meter" picking-mode="Ignore">
+                <ui:VisualElement name="poison-icon" class="meter-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="poison-track" class="meter-track" picking-mode="Ignore">
+                    <ui:VisualElement name="poison-fill" class="meter-fill meter-poison" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label text="Poison" class="meter-label" picking-mode="Ignore" />
+                <ui:Label name="poison-value" class="meter-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Label text="CO2 detected! Tether invalid! Requires CO2 to O2 converter!" name="co2-warning" class="co2-warning" picking-mode="Ignore" style="display: none;" />
+
+        <ui:VisualElement name="plan-panel" class="plan-panel panel-anim slide-left panel-hidden" picking-mode="Ignore" style="display: none;">
+            <ui:VisualElement class="craft-box plan-list-box">
+                <ui:Label text="Plans" class="detail-header" />
+                <ui:ScrollView name="plan-list" class="plan-list" />
+            </ui:VisualElement>
+            <ui:VisualElement name="plan-detail" class="craft-box plan-detail">
+                <ui:Label name="plan-name" class="detail-header" />
+                <ui:Label text="Requirements" class="detail-header" />
+                <ui:VisualElement name="plan-requirements" class="plan-requirements" />
+                <ui:Button text="PLACE" name="place-button" class="craft-button plan-place" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Label name="hotbar-label" class="hotbar-label" picking-mode="Ignore" />
+
         <ui:VisualElement name="hotbar" class="hotbar" />
 
-        <ui:VisualElement name="inventory-overlay" class="centered-overlay" picking-mode="Ignore" style="display: none;">
+        <ui:Button text="Build" name="build-toggle" class="build-toggle" />
+
+        <ui:VisualElement name="inventory-overlay" class="centered-overlay panel-anim slide-up panel-hidden" picking-mode="Ignore" style="display: none;">
             <ui:VisualElement name="inventory-panel" class="inventory-panel">
                 <ui:ScrollView name="inventory-scroll" class="inventory-scroll">
                     <ui:VisualElement name="inventory-grid" class="inventory-grid" />
@@ -18,7 +69,7 @@
 
         <ui:Label text="Press E to craft" name="interact-hint" class="interact-hint" picking-mode="Ignore" style="display: none;" />
 
-        <ui:VisualElement name="crafting-overlay" class="centered-overlay" picking-mode="Ignore" style="display: none;">
+        <ui:VisualElement name="crafting-overlay" class="centered-overlay panel-anim slide-up panel-hidden" picking-mode="Ignore" style="display: none;">
             <ui:VisualElement name="crafting-screen" class="crafting-screen" picking-mode="Ignore">
                 <ui:VisualElement class="crafting-left" picking-mode="Ignore">
                     <ui:VisualElement name="craft-tabs" class="craft-tabs" picking-mode="Ignore" />
@@ -35,11 +86,30 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
+        <ui:VisualElement name="damage-overlay" class="overlay-panel panel-anim panel-hidden" style="display: none;">
+            <ui:Label text="Ship Damage" class="overlay-title" />
+            <ui:Label text="Percent of each room damaged" class="overlay-subtitle" />
+            <ui:VisualElement name="damage-map" class="damage-map" />
+            <ui:Button text="Close" name="damage-close-button" class="state-button damage-close" />
+        </ui:VisualElement>
+
         <ui:VisualElement name="pause-panel" class="overlay-panel" style="display: none;">
             <ui:Label text="Paused" class="overlay-title" />
             <ui:Button text="Resume" name="resume-button" class="state-button" />
             <ui:Button text="Settings" name="pause-settings-button" class="state-button" />
-            <ui:Button text="Quit" name="pause-quit-button" class="state-button" />
+            <ui:Button text="Quit" name="pause-quit-button" class="state-button button-red" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="win-panel" class="overlay-panel" style="display: none;">
+            <ui:Label text="You Win!" class="overlay-title title-win" />
+            <ui:Label text="You made it." class="overlay-subtitle" />
+            <ui:Button text="Main Menu" name="win-menu-button" class="state-button button-red" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="lose-panel" class="overlay-panel" style="display: none;">
+            <ui:Label text="Game Over" class="overlay-title title-lose" />
+            <ui:Label text="You didn't make it." class="overlay-subtitle" />
+            <ui:Button text="Main Menu" name="lose-menu-button" class="state-button button-red" />
         </ui:VisualElement>
 
         <ui:VisualElement name="settings-panel" class="overlay-panel" style="display: none;">

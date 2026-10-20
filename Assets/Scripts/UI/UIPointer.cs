@@ -13,7 +13,7 @@ public static class UIPointer
             Vector2 mouse = Mouse.current.position.ReadValue();
             var screenPosition = new Vector2(mouse.x, Screen.height - mouse.y);
 
-            foreach (var document in Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
+            foreach (var document in Object.FindObjectsByType<UIDocument>())
             {
                 var root = document.rootVisualElement;
                 var panel = root?.panel;

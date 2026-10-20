@@ -10,6 +10,7 @@ public class PauseMenuController : MonoBehaviour
 
     private VisualElement pausePanel;
     private VisualElement settingsPanel;
+    private GameManager gameManager;
 
     private void OnEnable()
     {
@@ -37,8 +38,9 @@ public class PauseMenuController : MonoBehaviour
 
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.OnStateChanged += OnStateChanged;
-            OnStateChanged(GameManager.Instance.CurrentState);
+            gameManager = GameManager.Instance;
+            gameManager.OnStateChanged += OnStateChanged;
+            OnStateChanged(gameManager.CurrentState);
         }
         else
         {
@@ -48,9 +50,9 @@ public class PauseMenuController : MonoBehaviour
 
     private void OnDisable()
     {
-        if (GameManager.Instance != null)
+        if (gameManager != null)
         {
-            GameManager.Instance.OnStateChanged -= OnStateChanged;
+            gameManager.OnStateChanged -= OnStateChanged;
         }
     }
 
@@ -64,8 +66,6 @@ public class PauseMenuController : MonoBehaviour
             Debug.LogWarning("Cannot pause because GameManager is missing.");
             return;
         }
-
-        Debug.Log("Escape pressed. Current state: " + GameManager.Instance.CurrentState);
 
         if (GameManager.Instance.CurrentState == GameState.Playing)
         {

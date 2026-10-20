@@ -1,0 +1,25 @@
+.state-button,
+.craft-button,
+.build-toggle,
+.volume-step,
+.volume-mute {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonBlue.png?fileID=21300000&guid=17ca8eaaf564472a8c7f4b6601e82db6&type=3#buttonBlue");
+}
+
+.state-button:active,
+.craft-button:active,
+.build-toggle:active,
+.volume-step:active,
+.volume-mute:active {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonPressedBlue.png?fileID=21300000&guid=87accceee5c9452194250926c4e4dfb9&type=3#buttonPressedBlue");
+}
+
+.button-red,
+.volume-mute.muted {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonRed.png?fileID=21300000&guid=35e6a5eca5454ec6800969e5a8a7607f&type=3#buttonRed");
+}
+
+.button-red:active,
+.volume-mute.muted:active {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonPressedRed.png?fileID=21300000&guid=4c28c2bef54640328c725a1fc216a8b0&type=3#buttonPressedRed");
+}
