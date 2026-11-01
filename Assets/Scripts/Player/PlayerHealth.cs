@@ -10,6 +10,11 @@ public class PlayerHealth : MonoBehaviour
     [Header("UI")]
     [SerializeField] private HealthBarDisplay healthBarDisplay;
 
+    private static readonly string[] damageSounds =
+    {
+        "PlayerDamage1", "PlayerDamage2", "PlayerDamage3", "PlayerDamage4"
+    };
+
     private int currentHealth;
     private PlayerMovement playerMovement;
     private float nextTimeCanTakeDamage;
@@ -48,6 +53,8 @@ public class PlayerHealth : MonoBehaviour
         }
 
         nextTimeCanTakeDamage = Time.time + damageInvincibilityTime;
+
+        AudioManager.Instance.PlayRandomSfx(damageSounds);
 
         currentHealth -= damange;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);

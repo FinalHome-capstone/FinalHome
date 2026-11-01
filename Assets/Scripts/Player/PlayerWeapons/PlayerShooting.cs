@@ -47,6 +47,7 @@ public class PlayerShooting : MonoBehaviour
     private void Shoot()
     {
         nextShootTime = Time.time + shootCooldown;
+        AudioManager.Instance.PlaySfx("Pew");
 
         Vector3 mouseWorld = GetMouseWorldPosition();
         Vector2 direction = ((Vector2)mouseWorld - (Vector2)firePoint.position).normalized;

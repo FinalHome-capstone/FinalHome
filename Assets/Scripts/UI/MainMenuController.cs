@@ -29,6 +29,7 @@ public class MainMenuController : MonoBehaviour
         root.Q<Button>("settings-back-button").clicked += () => settingsPanel.style.display = DisplayStyle.None;
         root.Q<Button>("quit-button").clicked += Application.Quit;
 
+        AudioManager.Instance.PlayMusicSfx("Music");
         PlayIntro(root);
     }
 

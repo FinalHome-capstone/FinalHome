@@ -37,11 +37,15 @@ public class InventoryOverlay : MonoBehaviour
         IsOpen = true;
         if (crafting != null) crafting.Close();
 
+        AudioManager.Instance.PlaySfx("ZipperOpen");
+
         PanelTransition.Show(inventoryOverlay);
     }
 
     public void Close()
     {
+        if (IsOpen) AudioManager.Instance.PlaySfx("ZipperClose");
+
         IsOpen = false;
         PanelTransition.Hide(inventoryOverlay);
     }

@@ -28,6 +28,9 @@ public class PlayerMovement : MonoBehaviour
     private bool _isGrounded;
     private bool _bumpedHead;
     private bool _hasCheckedGround;
+    private float _airTime;
+
+    private const float LandSoundMinAirTime = 0.12f;
 
     //jump vars
     public float VerticalVelocity { get; private set; }
@@ -99,6 +102,7 @@ public class PlayerMovement : MonoBehaviour
         {   
             //Mouse facing handles turning for now
             //TurnCheck(moveInput);
+
             Vector2 targetVelcotiy = Vector2.zero;
 
             if (InputManager.RunIsHeld)
@@ -207,8 +211,22 @@ public class PlayerMovement : MonoBehaviour
 
     private void CollissionChecks()
     {
+        bool wasGrounded = _isGrounded;
+
         IsGrounded();
         BumpedHead();
+
+        if (_isGrounded)
+        {
+            if (!wasGrounded && _airTime >= LandSoundMinAirTime)
+                AudioManager.Instance.PlaySfx("PlayerLand");
+
+            _airTime = 0f;
+        }
+        else
+        {
+            _airTime += Time.fixedDeltaTime;
+        }
 
         _hasCheckedGround = true;
     }
@@ -294,6 +312,8 @@ public class PlayerMovement : MonoBehaviour
         _numberOfJumpsUsed++;
 
         VerticalVelocity = MoveStats.InitialJumpVelocity;
+
+        AudioManager.Instance.PlaySfx("PlayerJump");
     }
 
     private void TryJumpCut()

@@ -101,6 +101,8 @@ public class CraftingPanel : MonoBehaviour
         IsOpen = true;
         if (inventory != null) inventory.Close();
 
+        AudioManager.Instance.PlaySfx("ToolsOpen");
+
         PanelTransition.Show(overlay);
         UpdateHint();
         Refresh();
@@ -111,6 +113,7 @@ public class CraftingPanel : MonoBehaviour
         if (!IsOpen) return;
 
         IsOpen = false;
+        AudioManager.Instance.PlaySfx("ToolsClose");
         PanelTransition.Hide(overlay);
         UpdateHint();
     }
@@ -258,6 +261,7 @@ public class CraftingPanel : MonoBehaviour
     {
         if (selectedRecipe == null || !IsCraftable(selectedRecipe)) return;
 
+        AudioManager.Instance.PlaySfx("Building");
         OnCraftRequested?.Invoke(selectedRecipe);
         Refresh();
     }

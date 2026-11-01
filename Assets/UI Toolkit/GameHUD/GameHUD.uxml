@@ -4,6 +4,7 @@
     <Style src="../Shared/VolumeControls.uss" />
     <Style src="../Shared/ButtonColors.uss" />
     <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
+        <ui:VisualElement name="fog-overlay" class="fog-overlay" picking-mode="Ignore" />
         <ui:VisualElement name="vignette" class="vignette" picking-mode="Ignore" />
         <ui:VisualElement name="damage-flash" class="damage-flash" picking-mode="Ignore" />
 

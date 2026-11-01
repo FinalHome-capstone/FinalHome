@@ -215,9 +215,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa09721c132c0f844bbd5da2373f6e12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISoundPlayer
-  uiHover: {fileID: 8300000, guid: 28d4a80330e3bc1448d2e5c6e8b716d4, type: 3}
   uiSelect: {fileID: 8300000, guid: 6880b07c87309464e895362c2400203f, type: 3}
-  uiClick: {fileID: 8300000, guid: fcad5e2713a4a8d4881bd27d025ce35e, type: 3}
+  uiMousePress: {fileID: 8300000, guid: d15a1e7c93b4f4d28a6c000000001efc, type: 3}
+  uiMouseRelease: {fileID: 8300000, guid: d25a1e7c93b4f4d28a6c000000003deb, type: 3}
+  uiKeyPress:
+  - {fileID: 8300000, guid: e15a1e7c93b4f4d28a6c000000000065, type: 3}
+  uiKeyRelease:
+  - {fileID: 8300000, guid: e25a1e7c93b4f4d28a6c000000000066, type: 3}
 --- !u!114 &187290658
 MonoBehaviour:
   m_ObjectHideFlags: 0

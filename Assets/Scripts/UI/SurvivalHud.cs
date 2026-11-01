@@ -48,8 +48,8 @@ public class SurvivalHud : MonoBehaviour
         "............"
     };
 
-    static readonly Color OxygenVignette = new Color(0.9f, 0.15f, 0.15f);
-    static readonly Color PoisonVignette = new Color(0.3f, 0.8f, 0.25f);
+    static readonly Color OxygenVignette = new Color(0.6f, 0.62f, 0.65f);
+    static readonly Color PoisonVignette = new Color(0.1f, 0.35f, 0.12f);
 
     // testing - fake values you can change in the inspector while playing
     [SerializeField, Range(0f, 1f)] float oxygen = 1f;

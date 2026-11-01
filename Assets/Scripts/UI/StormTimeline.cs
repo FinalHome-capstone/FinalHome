@@ -19,6 +19,9 @@ public class StormTimeline : MonoBehaviour
 {
     const string AlertClass = "alert";
     const float PulseSpeed = 2.5f;
+    const string FogName = "Fog";
+    const float FogOpacity = 0.28f;
+    const float FogFadeSeconds = 2f;
 
     [SerializeField]
     List<StormEntry> storms = new()
@@ -35,6 +38,8 @@ public class StormTimeline : MonoBehaviour
     VisualElement segments;
     VisualElement labels;
     VisualElement marker;
+    VisualElement fogOverlay;
+    float fogCurrent;
     Label status;
     float progress;
     bool externallyDriven;
@@ -51,6 +56,7 @@ public class StormTimeline : MonoBehaviour
         segments = root.Q("storm-segments");
         labels = root.Q("storm-labels");
         marker = root.Q("storm-marker");
+        fogOverlay = root.Q("fog-overlay");
         status = root.Q<Label>("storm-status");
 
         BuildSegments();
@@ -63,6 +69,18 @@ public class StormTimeline : MonoBehaviour
             progress = Mathf.Repeat(progress + Time.deltaTime / cycleSeconds, 1f);
 
         Refresh();
+        UpdateFog();
+    }
+
+    void UpdateFog()
+    {
+        if (fogOverlay == null) return;
+
+        float target = shownActive != null && shownActive.name == FogName ? FogOpacity : 0f;
+        float step = FogOpacity * Time.unscaledDeltaTime / FogFadeSeconds;
+
+        fogCurrent = Mathf.MoveTowards(fogCurrent, target, step);
+        fogOverlay.style.opacity = fogCurrent;
     }
 
     // logic - runs on a fake timer and fake storms - call SetProgress with the real time and SetStorms with the real schedule
@@ -151,6 +169,8 @@ public class StormTimeline : MonoBehaviour
 
         if (active != shownActive || next != shownNext || (active == null && seconds != shownSeconds))
         {
+            if (active != shownActive) AudioManager.Instance.SetWeather(active?.name);
+
             shownActive = active;
             shownNext = next;
             shownSeconds = seconds;

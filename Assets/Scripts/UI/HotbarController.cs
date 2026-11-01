@@ -96,6 +96,7 @@ public class HotbarController : MonoBehaviour
                 continue;
 
             Slots.Select(wrapped);
+            AudioManager.Instance.PlaySfx("HotbarSwitch");
             return;
         }
     }

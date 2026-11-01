@@ -116,6 +116,7 @@ public class ShipDamageScreen : MonoBehaviour
         map.style.height = rows * CellSize;
 
         IsOpen = true;
+        AudioManager.Instance.PlaySfx("ShipImpact");
         PanelTransition.Show(overlay);
     }
 

@@ -31,6 +31,11 @@ public class EnemySlime : MonoBehaviour
     [SerializeField] private float deathDestroyDelay = 0.6f;
 
 
+    private static readonly string[] hitSounds = { "EnemyHit1", "EnemyHit2", "EnemyHit3" };
+
+    private const float StepInterval = 0.45f;
+
+    private float nextStepTime;
     private int currentHealth;
     private float nextAttackTime;
     private bool isHitStunned;
@@ -92,6 +97,12 @@ public class EnemySlime : MonoBehaviour
 
         rb.linearVelocity = new Vector2(directionX * moveSpeed, rb.linearVelocity.y);
 
+        if (Mathf.Abs(rb.linearVelocity.y) < 0.1f && Time.time >= nextStepTime)
+        {
+            nextStepTime = Time.time + StepInterval;
+            AudioManager.Instance.PlaySfx("Step");
+        }
+
         animator.SetBool("isMoving", true);
 
         if (directionX < 0)
@@ -143,6 +154,8 @@ public class EnemySlime : MonoBehaviour
         if (isDead) return;
 
         currentHealth -= damageAmount;
+
+        AudioManager.Instance.PlayRandomSfx(hitSounds);
 
         Debug.Log("Slime took damage. Health: " + currentHealth);
 

@@ -21,8 +21,14 @@ public class PlayerRaycastMining : MonoBehaviour
     [SerializeField] private float swingDuration = 0.2f;
     [SerializeField] private float swingAngle = 55f;
 
+    [Header("Sounds")]
+    [SerializeField] private string[] stoneTileNames = { "AllTiles-Sheet-2_10", "AllTiles-Sheet-2_2" };
+
     [Header("Enemy Damage")]
     [SerializeField] private int pickaxeDamage = 1;
+
+    private static readonly string[] dirtSounds = { "Dig1", "Dig2", "Dig3", "Dig4", "Dig5" };
+    private static readonly string[] stoneSounds = { "Stone1", "Stone2", "Stone3", "Stone4" };
 
     private bool isMining;
 
@@ -120,7 +126,9 @@ public class PlayerRaycastMining : MonoBehaviour
             yield break;
         }
 
+        bool isStone = System.Array.IndexOf(stoneTileNames, tile.name) >= 0;
         mineableTilemap.SetTile(cellPosition, null);
+        AudioManager.Instance.PlayRandomSfx(isStone ? stoneSounds : dirtSounds);
         Debug.Log("Mined tile at: " + cellPosition);
 
         if (pickaxeSpriteObject != null)

@@ -380,6 +380,16 @@
     -unity-background-scale-mode: stretch-to-fill;
 }
 
+.fog-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(235, 240, 245);
+    opacity: 0;
+}
+
 .storm-timeline {
     position: absolute;
     top: 12px;
