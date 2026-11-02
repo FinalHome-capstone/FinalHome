@@ -12,20 +12,22 @@ public class PlayerToolModeController : MonoBehaviour
 {
     public static PlayerToolMode CurrentMode { get; private set; }
 
+    // Lets the hotbar know when the tool changes
     public static event System.Action<PlayerToolMode> OnModeChanged;
 
     [Header("References")]
     [SerializeField] private GameObject pickaxeObject;
-    [SerializeField] private Animator playerAnimator;
+    //[SerializeField] private Animator playerAnimator;
+    [SerializeField] private PlayerAnimationHandler animator;
 
     [Header("Starting Mode")]
     [SerializeField] private PlayerToolMode startingMode = PlayerToolMode.Mine;
 
     private void Awake()
     {
-        if (playerAnimator == null)
+        if (animator == null)
         {
-            playerAnimator = GetComponent<Animator>();
+            animator = GetComponentInChildren<PlayerAnimationHandler>();
         }
 
         SetMode(startingMode);
@@ -51,6 +53,7 @@ public class PlayerToolModeController : MonoBehaviour
         }
     }
 
+    // Changed from private to public so the hotbar can call it
     public void SetMode(PlayerToolMode newMode)
     {
         CurrentMode = newMode;
@@ -60,27 +63,27 @@ public class PlayerToolModeController : MonoBehaviour
             pickaxeObject.SetActive(CurrentMode == PlayerToolMode.Mine);
         }
 
-        if (playerAnimator != null)
+        if (animator != null)
         {
-            playerAnimator.ResetTrigger("Shoot");
-            playerAnimator.ResetTrigger("Mine");
+            animator.ResetAllTriggers();
 
-            playerAnimator.SetInteger("ToolMode", (int)CurrentMode);
+            animator.SetToolMode((int)CurrentMode);
 
             if (CurrentMode == PlayerToolMode.Mine)
             {
-                playerAnimator.CrossFade("Idle", 0.05f);
+                animator.ChangeLibrary("Empty");
             }
             else if (CurrentMode == PlayerToolMode.Empty)
             {
-                playerAnimator.CrossFade("Idle", 0.05f);
+                animator.ChangeLibrary("Empty");
             }
             else if (CurrentMode == PlayerToolMode.Shoot)
             {
-                playerAnimator.CrossFade("GunIdle", 0.05f);
+                animator.ChangeLibrary("Gun");
             }
         }
 
+        // Tell the UI that the tool changed
         OnModeChanged?.Invoke(CurrentMode);
 
         Debug.Log("Tool mode: " + CurrentMode);

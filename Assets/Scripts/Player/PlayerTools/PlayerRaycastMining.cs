@@ -8,8 +8,8 @@ public class PlayerRaycastMining : MonoBehaviour
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Tilemap mineableTilemap;
     [SerializeField] private Transform miningOrigin; //pickaxe pivot
-    [SerializeField] private Animator playerAnimator;
-
+    //[SerializeField] private PlayerAnimationHandler playerAnimation;
+    private PlayerAnimationHandler playerAnimation;
     [Header("Pickaxe viusal")]
     [SerializeField] private Transform pickaxePivot;
     [SerializeField] private GameObject pickaxeSpriteObject;
@@ -21,14 +21,8 @@ public class PlayerRaycastMining : MonoBehaviour
     [SerializeField] private float swingDuration = 0.2f;
     [SerializeField] private float swingAngle = 55f;
 
-    [Header("Sounds")]
-    [SerializeField] private string[] stoneTileNames = { "AllTiles-Sheet-2_10", "AllTiles-Sheet-2_2" };
-
     [Header("Enemy Damage")]
     [SerializeField] private int pickaxeDamage = 1;
-
-    private static readonly string[] dirtSounds = { "Dig1", "Dig2", "Dig3", "Dig4", "Dig5" };
-    private static readonly string[] stoneSounds = { "Stone1", "Stone2", "Stone3", "Stone4" };
 
     private bool isMining;
 
@@ -37,7 +31,9 @@ public class PlayerRaycastMining : MonoBehaviour
         if (pickaxeSpriteObject != null)
         {
             //pickaxeSpriteObject.SetActive(false);
-        } 
+        }
+        playerAnimation = GetComponentInChildren<PlayerAnimationHandler>();
+        miningOrigin = transform;
     }
 
     private void Update()
@@ -73,9 +69,9 @@ public class PlayerRaycastMining : MonoBehaviour
 
         Debug.Log("Raycast hit: " + hit.collider.gameObject.name);
 
-        if (playerAnimator != null)
+        if (playerAnimation != null)
         {
-            playerAnimator.SetTrigger("Mine");
+            playerAnimation.PlayMine();
         }
 
         if (pickaxeSpriteObject != null)
@@ -126,9 +122,7 @@ public class PlayerRaycastMining : MonoBehaviour
             yield break;
         }
 
-        bool isStone = System.Array.IndexOf(stoneTileNames, tile.name) >= 0;
         mineableTilemap.SetTile(cellPosition, null);
-        AudioManager.Instance.PlayRandomSfx(isStone ? stoneSounds : dirtSounds);
         Debug.Log("Mined tile at: " + cellPosition);
 
         if (pickaxeSpriteObject != null)

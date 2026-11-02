@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
     private float _knockbackXVelocity;
 
     private Rigidbody2D _rb;
-    private Animator _animator;
+    private PlayerAnimationHandler _animation;
 
     //movement vars
     private Vector2 _moveVelocity;
@@ -28,9 +28,6 @@ public class PlayerMovement : MonoBehaviour
     private bool _isGrounded;
     private bool _bumpedHead;
     private bool _hasCheckedGround;
-    private float _airTime;
-
-    private const float LandSoundMinAirTime = 0.12f;
 
     //jump vars
     public float VerticalVelocity { get; private set; }
@@ -56,7 +53,7 @@ public class PlayerMovement : MonoBehaviour
         _isFacingRight = true;
 
         _rb = GetComponent<Rigidbody2D>();
-        _animator = GetComponent<Animator>();
+        _animation = GetComponentInChildren<PlayerAnimationHandler>();
     }
 
     private void FixedUpdate()
@@ -102,7 +99,6 @@ public class PlayerMovement : MonoBehaviour
         {   
             //Mouse facing handles turning for now
             //TurnCheck(moveInput);
-
             Vector2 targetVelcotiy = Vector2.zero;
 
             if (InputManager.RunIsHeld)
@@ -211,22 +207,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void CollissionChecks()
     {
-        bool wasGrounded = _isGrounded;
-
         IsGrounded();
         BumpedHead();
-
-        if (_isGrounded)
-        {
-            if (!wasGrounded && _airTime >= LandSoundMinAirTime)
-                AudioManager.Instance.PlaySfx("PlayerLand");
-
-            _airTime = 0f;
-        }
-        else
-        {
-            _airTime += Time.fixedDeltaTime;
-        }
 
         _hasCheckedGround = true;
     }
@@ -312,8 +294,6 @@ public class PlayerMovement : MonoBehaviour
         _numberOfJumpsUsed++;
 
         VerticalVelocity = MoveStats.InitialJumpVelocity;
-
-        AudioManager.Instance.PlaySfx("PlayerJump");
     }
 
     private void TryJumpCut()
@@ -474,16 +454,19 @@ public class PlayerMovement : MonoBehaviour
 
     private void UpdateAnimations()
     {
-        if (_animator == null)
+        if (_animation == null)
             return;
 
         bool isRunning = Mathf.Abs(_rb.linearVelocity.x) > 0.1f && _isGrounded;
         bool isJumping = !_isGrounded && _rb.linearVelocity.y > 0.1f;
         bool isFalling = !_isGrounded && _rb.linearVelocity.y < -0.1f;
 
-        _animator.SetBool("isRunning", isRunning);
-        _animator.SetBool("isJumping", isJumping);
-        _animator.SetBool("isFalling", isFalling);
+        //_animator.SetBool("isRunning", isRunning);
+        _animation.SetMoving(isRunning);
+        //_animator.SetBool("isJumping", isJumping);
+        _animation.SetJumping(isJumping);
+        //_animator.SetBool("isFalling", isFalling);
+        _animation.SetFalling(isFalling);
     }
 
     #endregion

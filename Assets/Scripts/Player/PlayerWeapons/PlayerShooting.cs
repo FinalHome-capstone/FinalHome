@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.U2D.Animation;
 
 public class PlayerShooting : MonoBehaviour
 {
@@ -8,7 +9,7 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject bulletPrefab;
-    [SerializeField] private Animator animator;
+    [SerializeField] private PlayerAnimationHandler animator;
 
     [Header("Shooting settings")]
     [SerializeField] private float shootCooldown = 0.3f;
@@ -16,7 +17,7 @@ public class PlayerShooting : MonoBehaviour
 
 
     private float nextShootTime;
-    private Coroutine shootAnimationCoroutine;
+    //private Coroutine shootAnimationCoroutine;
 
     private void Awake()
     {
@@ -27,7 +28,7 @@ public class PlayerShooting : MonoBehaviour
 
         if (animator == null)
         {
-            animator = GetComponent<Animator>();
+            animator = GetComponentInChildren<PlayerAnimationHandler>();
         }
     }
 
@@ -37,7 +38,10 @@ public class PlayerShooting : MonoBehaviour
         {
             return;
         }
-
+        if (PlayerToolModeController.CurrentMode == PlayerToolMode.Shoot)
+        {
+            animator.ChangeLibrary("Gun");
+        }
         if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextShootTime && !UIPointer.IsOverUI)
         {
             Shoot();
@@ -47,23 +51,22 @@ public class PlayerShooting : MonoBehaviour
     private void Shoot()
     {
         nextShootTime = Time.time + shootCooldown;
-        AudioManager.Instance.PlaySfx("Pew");
 
         Vector3 mouseWorld = GetMouseWorldPosition();
         Vector2 direction = ((Vector2)mouseWorld - (Vector2)firePoint.position).normalized;
 
-        if (animator != null)
-        {
-            animator.ResetTrigger("Shoot");
-            animator.SetTrigger("Shoot");
+        //if (animator != null)
+        //{
+        //    animator.ResetTrigger("Shoot");
+        //    animator.SetTrigger("Shoot");
 
-            if (shootAnimationCoroutine != null)
-            {
-                StopCoroutine(shootAnimationCoroutine);
-            }
+        //    //if (shootAnimationCoroutine != null)
+        //    //{
+        //    //    StopCoroutine(shootAnimationCoroutine);
+        //    //}
 
-            shootAnimationCoroutine = StartCoroutine(ReturnToGunIdleAfterShoot());
-        }
+        //    //shootAnimationCoroutine = StartCoroutine(ReturnToGunIdleAfterShoot());
+        //}
 
         GameObject bulletObject = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
 
@@ -78,15 +81,15 @@ public class PlayerShooting : MonoBehaviour
         bulletObject.transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
-    private IEnumerator ReturnToGunIdleAfterShoot()
-    {
-        yield return new WaitForSeconds(shootAnimationDuration);
+    //private IEnumerator ReturnToGunIdleAfterShoot()
+    //{
+    //    yield return new WaitForSeconds(shootAnimationDuration);
 
-        if (PlayerToolModeController.CurrentMode == PlayerToolMode.Shoot && animator != null)
-        {
-            animator.CrossFade("GunIdle", 0.05f);
-        }
-    }
+    //    if (PlayerToolModeController.CurrentMode == PlayerToolMode.Shoot && animator != null)
+    //    {
+    //        animator.CrossFade("GunIdle", 0.05f);
+    //    }
+    //}
 
 
     private Vector3 GetMouseWorldPosition()

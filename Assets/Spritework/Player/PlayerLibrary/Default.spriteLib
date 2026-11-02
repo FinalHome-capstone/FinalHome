@@ -104,13 +104,8 @@ MonoBehaviour:
       m_Sprite: {fileID: 4985076695885124954, guid: 18a61203ab146b240b77298a9fac9238, type: 3}
       m_FromMain: 0
       m_SpriteOverride: {fileID: 4985076695885124954, guid: 18a61203ab146b240b77298a9fac9238, type: 3}
-    - m_Name: 5
-      m_Hash: 78719918
-      m_Sprite: {fileID: -7443813482483665928, guid: 18a61203ab146b240b77298a9fac9238, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -7443813482483665928, guid: 18a61203ab146b240b77298a9fac9238, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 6
+    m_EntryOverrideCount: 5
   - m_Name: Jump
     m_Hash: 125937960
     m_CategoryList: []
@@ -144,5 +139,5 @@ MonoBehaviour:
     m_FromMain: 0
     m_EntryOverrideCount: 2
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639263715369742895
+  m_ModificationHash: 639292260246374041
   m_Version: 1

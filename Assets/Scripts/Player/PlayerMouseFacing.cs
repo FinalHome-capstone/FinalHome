@@ -6,7 +6,8 @@ public class PlayerMouseFacing : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Camera mainCamera;
-    [SerializeField] private SpriteRenderer playerSpriteRenderer;
+    //[SerializeField] private SpriteRenderer playerSpriteRenderer;
+    [SerializeField] private PlayerAnimationHandler animator;
 
     [Header("Points that switch sides")]
     [SerializeField] private Transform[] sideSwitchPoints;
@@ -30,6 +31,11 @@ public class PlayerMouseFacing : MonoBehaviour
             }
         }
 
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<PlayerAnimationHandler>();
+        }
+
     }
 
     // fixing player direction
@@ -47,7 +53,7 @@ public class PlayerMouseFacing : MonoBehaviour
 
     private void FaceMouse()
     {
-        if (playerSpriteRenderer == null || Mouse.current == null) return;
+        if (animator == null || Mouse.current == null) return;
 
         Vector3 mouseWorld = GetMouseWorldPosition();
 
@@ -56,9 +62,10 @@ public class PlayerMouseFacing : MonoBehaviour
 
     private void FaceSide(bool shouldFaceLeft)
     {
-        if (playerSpriteRenderer == null) return;
+        if (animator == null) return;
 
-        playerSpriteRenderer.flipX = shouldFaceLeft;
+        //playerSpriteRenderer.flipX = shouldFaceLeft;
+        animator.TurnLeft(shouldFaceLeft);
 
         float sideMultiplier = shouldFaceLeft ? -1f : 1f;
 
