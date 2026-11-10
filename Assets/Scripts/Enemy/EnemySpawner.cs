@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private GameObject[] enemyPrefabs;
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private float spawnInterval = 4f;
     [SerializeField] private int maxEnemies = 5;
@@ -30,13 +30,13 @@ public class EnemySpawner : MonoBehaviour
 
     private void spawnEnemy()
     {
-        if (enemyPrefab == null || spawnPoints.Length == 0)
+        if (enemyPrefabs[0] == null || spawnPoints.Length == 0)
         {
             return;
         }
 
         int randomIndex = Random.Range(0, spawnPoints.Length);
 
-        Instantiate(enemyPrefab, spawnPoints[randomIndex].position, Quaternion.identity);
+        Instantiate(enemyPrefabs[0], spawnPoints[randomIndex].position, Quaternion.identity);
     }
 }
