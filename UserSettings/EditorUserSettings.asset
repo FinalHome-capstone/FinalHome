@@ -15,28 +15,37 @@ EditorUserSettings:
       value: 2550581500
       flags: 0
     RecentlyUsedSceneGuid-0:
-      value: 05040c5353035d5d585d5e7445705944414e497e2829743329781c62b1b06c3d
-      flags: 0
-    RecentlyUsedSceneGuid-1:
-      value: 0602045e51565a0f5f570d2143255b444f4f4072782d76637e7f4a65e7b5356f
-      flags: 0
-    RecentlyUsedSceneGuid-2:
-      value: 5252030453045b0f090a5a7113725944121540737d2b24602f7d4431e1b03268
-      flags: 0
-    RecentlyUsedSceneGuid-3:
-      value: 0553070054005c030b5d0d761472594447154a2b75297661287e1f63e0b1676a
-      flags: 0
-    RecentlyUsedSceneGuid-4:
       value: 5b0150555c0d0d5f5f5b5e711427094410161c737d7e7e34787f4d6ab0e66d6a
       flags: 0
-    RecentlyUsedSceneGuid-5:
+    RecentlyUsedSceneGuid-1:
       value: 53085152505351585c575a7b40705e444e4f4a29287e70617a70486bb2b1653c
       flags: 0
-    RecentlyUsedSceneGuid-6:
+    RecentlyUsedSceneGuid-2:
       value: 0205505754540d5d5d565f744922084445154b7d2a7d7f647e794b6bbab93769
       flags: 0
-    RecentlyUsedSceneGuid-7:
+    RecentlyUsedSceneGuid-3:
       value: 5706045107505d080c5f5d70127a5944174f1d7f797a7460747e1e61b2e3613a
+      flags: 0
+    RecentlyUsedSceneGuid-4:
+      value: 0653510054060c0e5d0b547241745b44154f1d2b2e7e27642c701961e1e1653a
+      flags: 0
+    RecentlyUsedSceneGuid-5:
+      value: 5357065e54530b090c0c5e7a13260c444e4e407f7a2a273178784862e4e16669
+      flags: 0
+    RecentlyUsedSceneGuid-6:
+      value: 0701550257050a095c0b082043210944474f4e2c7d7075637e7f4b60b4b2376b
+      flags: 0
+    RecentlyUsedSceneGuid-7:
+      value: 50020c04560c0b5d5b5c582346775b4413151b2e2f7877672e7e1c63e7b93060
+      flags: 0
+    RecentlyUsedSceneGuid-8:
+      value: 0505060052045b0f0c5f5b761620074445154d29287a766674704d60b6b2316c
+      flags: 0
+    RecentlyUsedSceneGuid-9:
+      value: 51000152575450035e585b23497b0d44454f1e7a74792368282f4e65b1e13560
+      flags: 0
+    UnityRemoteDevice:
+      value: 225f4d46245b0d4902070862342649191512
       flags: 0
     vcSharedLogLevel:
       value: 0d5e400f0650

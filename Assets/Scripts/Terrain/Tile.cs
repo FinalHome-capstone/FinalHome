@@ -16,10 +16,17 @@ public class Tile
     public enum TYPE
         {
             GRASS,
-            QUARTZ
+            DIRT,
+            STONE,
+            STEEL,
+            ALUMINUM,
+            ZINC,
+            COPPER,
+            IRON_ORE,
+            LITHIUM
         }
     
-       TYPE currType = TYPE.GRASS; 
+       public TYPE currType = TYPE.GRASS; 
     public Tile(int x, int y)
         {
             this.X = x;

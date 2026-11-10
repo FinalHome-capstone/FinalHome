@@ -137,6 +137,8 @@ Library\Bee\artifacts\mvdfrm\UnityEngine.VirtualTexturingModule.dll_8B69C25720E9
 Library\Bee\artifacts\mvdfrm\UnityEngine.WindModule.dll_CA292EF3C3FE71C5.mvfrm
 Library\Bee\artifacts\mvdfrm\UnityEngine.XRModule.dll_46E18A1F130992E7.mvfrm
 Library\Bee\artifacts\mvdfrm\UnityEngine.dll_0F9C2C30160BD779.mvfrm
-Library\Bee\artifacts\mvdfrm\UnityEditor.WebGL.Extensions.dll_AF3926F9AEA6140F.mvfrm
+Library\Bee\artifacts\mvdfrm\UnityEditor.LinuxStandalone.Extensions.dll_0489DCAA8475E6EF.mvfrm
+Library\Bee\artifacts\mvdfrm\UnityEditor.OSXStandalone.Extensions.dll_8B90DEEBE0DB6BAA.mvfrm
+Library\Bee\artifacts\mvdfrm\UnityEditor.iOS.Extensions.Xcode.dll_8C69C979A6B14C7D.mvfrm
 Library\Bee\artifacts\mvdfrm\UnityEditor.WindowsStandalone.Extensions.dll_7042F6622A22957F.mvfrm
 Library\Bee\artifacts\mvdfrm\Unity.Collections.LowLevel.ILSupport.dll_F9903A097DFF7012.mvfrm
