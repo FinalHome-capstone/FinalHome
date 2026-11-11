@@ -527,6 +527,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Tileset_19
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 496
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90c48475d87975549bc032074338e3c2
+      internalID: 1494791833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -556,6 +578,7 @@ TextureImporter:
       Tileset_16: -509301604
       Tileset_17: 1853391665
       Tileset_18: 843119588
+      Tileset_19: 1494791833
       Tileset_2: 110026698
       Tileset_3: -1597399189
       Tileset_4: -2123019090
