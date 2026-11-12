@@ -3,7 +3,7 @@ using NoiseAdditions;
 using Tile;
 using Chunk;
 using UnityEngine.Tilemaps;
-
+using System;
 
 namespace TerrainGeneration
 {
@@ -12,7 +12,60 @@ public class TerrainGenerator : MonoBehaviour
 
     public Tilemap tilemap;
 
-    public TileBase grassTile;
+    [SerializeField]
+    private TileBase grassTile;
+
+    [SerializeField]
+    private TileBase dirtTile;
+
+    [SerializeField]
+    private TileBase stoneTile;
+
+    [SerializeField]
+    private TileBase steelTile;
+
+    [SerializeField]
+    private TileBase aluminumTile;
+
+    [SerializeField]
+    private TileBase zincTile;
+
+    [SerializeField]
+    private TileBase copperTile;
+
+    [SerializeField]
+    private TileBase ironTile;
+
+    [SerializeField]
+    private TileBase sandTile;
+
+    [SerializeField]
+    private TileBase mushroomTile;
+
+    [SerializeField]
+    private TileBase treeLeaveTile;
+    
+    [SerializeField]
+    private TileBase treeBarkTile;
+
+    [SerializeField]
+    private TileBase flowerTile1;
+
+    [SerializeField]
+    private TileBase flowerTile2;
+
+    [SerializeField]
+    private TileBase silliconTile;
+
+    [SerializeField]
+    private TileBase lithiumTile;
+
+    [SerializeField]
+    private TileBase goldTile;
+
+    [SerializeField]
+    private TileBase leadTile;
+
 
     private Tile.Tile[][] sourceTiles; //Going to be a byte file in the future with RLE(Run Length Encoding)
 
@@ -22,9 +75,9 @@ public class TerrainGenerator : MonoBehaviour
     PerlinNoiseAdditions perlinNoiseAdditions;
     Noise.PerlinNoise perlinNoise;
 
-    const int MAX_HEIGHT = 500;
+    const int MAX_HEIGHT = 600;
 
-    const int MAPSIZE_X = 900;
+    const int MAPSIZE_X = 600;
     const int MAPSIZE_Y = MAX_HEIGHT+50;
 
 
@@ -39,11 +92,16 @@ public class TerrainGenerator : MonoBehaviour
 
         private Chunk.Chunk primaryChunk; //Right now we are using 1 chunk. Later on, we will use a 4x4 array of chunks.
 
+
+        const int MAX_IRON_WIDTH = 10;
+        const int MAX_IRON_HEIGHT = 10;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
-           generateTerrain();
+           GenerateTerrain();
 
             if(tilemap != null)
                 ShowChunk();
@@ -56,7 +114,7 @@ public class TerrainGenerator : MonoBehaviour
         }
 
 
-    public void generateTerrain()
+    public void GenerateTerrain()
         {
         perlinNoiseAdditions = new PerlinNoiseAdditions();
         perlinNoise 
@@ -71,6 +129,8 @@ public class TerrainGenerator : MonoBehaviour
         }
 
         GenerateHeightTerrain();
+        GenerateOresAndOtherTilesRandomScatter();
+        CellularAutomateTheRandomlyScatteredOresAndTiles();
         GenerateCaveEmptyTiles(50);
         CarveWormFlood(50000,200,15,150);
         GenerateChunk();
@@ -107,11 +167,15 @@ public class TerrainGenerator : MonoBehaviour
 
                 for (int atHeight = 0; atHeight < heightValues[x]; atHeight++)
                 {
-                     if(atHeight < 40)
-                        {
-                            //sourceTiles[atHeight][x] = new Tile.Tile(...,...)
-                        }
+
                     sourceTiles[atHeight][x] = new Tile.Tile(x*32,atHeight*32); 
+                    
+
+                     if(atHeight < MAX_HEIGHT*0.99f)
+                        {
+                            sourceTiles[atHeight][x].currType = Tile.Tile.TYPE.DIRT;
+                        }
+
                 }
 
             }
@@ -119,7 +183,170 @@ public class TerrainGenerator : MonoBehaviour
 
     }
 
-    void CarveWormFlood(int worm_length,int iterations,int step,int y_limit)
+
+    void GenerateOresAndOtherTilesRandomScatter()
+        {
+           //Use cellular automaton for all the tiles 
+            
+            for (uint y = 0; y < MAPSIZE_Y; y++)
+            {
+                for (uint x = 0; x < MAPSIZE_X; x++)
+                {
+
+                    if(y < MAX_HEIGHT * 0.98)
+                    {
+                    uint hash = Hash(x, y, (uint)SEED);
+                    float max_val = hash / (float)uint.MaxValue;
+
+                    if(max_val < 0.2f)
+                    {
+                            //Generate stone
+                          if (sourceTiles[y][x] != null)
+                            sourceTiles[y][x].currType = Tile.Tile.TYPE.STONE;
+
+                    }
+                    
+                    if(y < MAX_HEIGHT * 0.95f)
+                        {
+                            if(max_val < 0.05f)
+                            {
+                            //Generate IRON
+                            if (sourceTiles[y][x] != null)
+                                sourceTiles[y][x].currType = Tile.Tile.TYPE.IRON_ORE;
+
+                            }
+
+                            if(max_val < 0.02f)
+                            {
+                                //Generate copper
+                            if (sourceTiles[y][x] != null)
+                                sourceTiles[y][x].currType = Tile.Tile.TYPE.COPPER;
+                            }
+
+
+                            if(y < MAX_HEIGHT * 0.90f)
+                            {
+                                 //Generate alluminum
+
+                                if(max_val < 0.019f)
+                                {
+                                if (sourceTiles[y][x] != null)
+                                    sourceTiles[y][x].currType = Tile.Tile.TYPE.ALUMINUM;
+                                }
+
+                                //Generate Zinc
+                                if(max_val < 0.018f)
+                                {
+                                if (sourceTiles[y][x] != null)
+                                    sourceTiles[y][x].currType = Tile.Tile.TYPE.ZINC;
+                                
+                                }
+
+
+                                //Generate Lithium
+                                if(max_val < 0.015f)
+                                {
+                                if (sourceTiles[y][x] != null)
+                                    sourceTiles[y][x].currType = Tile.Tile.TYPE.LITHIUM;
+                                }
+
+                                 
+                            }
+
+
+                        }
+
+                    }
+
+                }
+            }
+
+        }
+
+
+    void CellularAutomateTheRandomlyScatteredOresAndTiles()
+        {
+            for (int y = 0; y < MAPSIZE_Y; y++)
+            {
+                for(int x = 0; x < MAPSIZE_X; x++)
+                {
+
+                    //Stone 
+                    if(y <  MAX_HEIGHT*0.95)
+                    {
+                    if(CountNeighbors(x,y,Tile.Tile.TYPE.STONE) >= 4)
+                    {
+
+                        if(sourceTiles[y][x] != null)
+                            sourceTiles[y][x].currType = Tile.Tile.TYPE.STONE;
+                    }
+                    } 
+
+                    //Iron ore
+                    if (CountNeighbors(x, y, Tile.Tile.TYPE.IRON_ORE) >= 3)
+                    {
+
+                        if (sourceTiles[y][x] != null)
+                            sourceTiles[y][x].currType = Tile.Tile.TYPE.IRON_ORE;
+                    }
+
+
+                    //Copper ore
+                    if (CountNeighbors(x, y, Tile.Tile.TYPE.COPPER) >= 3)
+                    {
+
+                        if (sourceTiles[y][x] != null)
+                            sourceTiles[y][x].currType = Tile.Tile.TYPE.COPPER;
+                    }
+                
+                    
+                    //Alluminum 
+                    if (CountNeighbors(x, y, Tile.Tile.TYPE.ALUMINUM) >= 3)
+                    {
+
+                        if (sourceTiles[y][x] != null)
+                            sourceTiles[y][x].currType = Tile.Tile.TYPE.ALUMINUM;
+                    }
+
+                    
+                    //Zinc
+                    if (CountNeighbors(x, y, Tile.Tile.TYPE.ZINC) >= 3)
+                    {
+
+                        if (sourceTiles[y][x] != null)
+                            sourceTiles[y][x].currType = Tile.Tile.TYPE.ZINC;
+                    }
+
+
+                    //Lithium
+                    if (CountNeighbors(x, y, Tile.Tile.TYPE.LITHIUM) >= 3)
+                    {
+
+                        if (sourceTiles[y][x] != null)
+                            sourceTiles[y][x].currType = Tile.Tile.TYPE.LITHIUM;
+                    }
+
+                }
+            }
+        }
+
+
+        static uint Hash(uint x, uint y, uint seed)
+        {
+            uint h = seed;
+
+            h ^= x * 0x9E3779B9u;
+            h = (h ^ (h >> 16)) * 0x85EBCA6Bu;
+
+            h ^= y * 0xC2B2AE35u;
+            h = (h ^ (h >> 13)) * 0x85EBCA6Bu;
+
+            h ^= h >> 16;
+
+            return h;
+        }
+
+        void CarveWormFlood(int worm_length,int iterations,int step,int y_limit)
         {
             for(int y = 0; y < iterations; y+=step)
             {
@@ -139,6 +366,40 @@ public class TerrainGenerator : MonoBehaviour
 
                 }
             }
+        }
+
+
+
+    int CountNeighbors(int x, int y, Tile.Tile.TYPE tileType)
+        {
+            int count = 0; 
+
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (dx == 0 && dy == 0)
+                    {
+                        continue;
+                    }
+                    
+                    if(dy+y >= 0 && dy+y < MAPSIZE_Y && dx+x >= 0 && dx+x < MAPSIZE_X)
+                    {
+                    if (sourceTiles[dy + y][x + dx] != null)
+                    {
+                            if (sourceTiles[dy + y][dx + x].currType == tileType)
+                            {
+                                count++;
+                            }
+
+                    }
+                    }
+
+
+                }
+            }
+
+            return count;
         }
 
         //TODO: Fix worming
@@ -223,8 +484,6 @@ public class TerrainGenerator : MonoBehaviour
                     {
                         if (y < MAPSIZE_Y && x < MAPSIZE_X && x >= 0 && y >= 0)
                         {
-                            //Debug.Log("X:"+x);
-                            //Debug.Log("Y:"+y);
                             sourceTiles[y][x] = null; 
                         }
 
@@ -265,6 +524,12 @@ public class TerrainGenerator : MonoBehaviour
             }
         }        
 
+    public void SetSortingOrder(int n)
+        {
+            TilemapRenderer tilemapRenderer = tilemap.GetComponent<TilemapRenderer>();
+            tilemapRenderer.sortingOrder = n;
+        }
+
     void ShowChunk()
         {
 
@@ -274,7 +539,7 @@ public class TerrainGenerator : MonoBehaviour
                 print("Chunk is null! Cant show it in 'ShowChunk()'!");
             }
 
-        Vector3Int grassTilemapPos = new Vector3Int(0, 0, 0);
+        //Vector3Int grassTilemapPos = new Vector3Int(0, 0, 0);
         for(int y = 0; y < primaryChunk.getChunkSizeY(); y++)
         {
            for(int x = 0; x < primaryChunk.getChunkSizeX(); x++)
@@ -283,7 +548,55 @@ public class TerrainGenerator : MonoBehaviour
                     {
                         //print(sourceTiles[y][x]);
                         //print("Tile Found");
-                       tilemap.SetTile(new Vector3Int(x, y, 0), grassTile);
+
+
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.DIRT)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), dirtTile);
+                        }
+
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.STONE)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), stoneTile);
+                        }
+
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.GRASS)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), grassTile);
+                        }
+
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.STEEL)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), steelTile);
+                        }
+
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.COPPER)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), copperTile);
+                        }
+
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.ZINC)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), zincTile);
+                        }
+
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.IRON_ORE)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), ironTile);
+                        }
+
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.ALUMINUM)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), aluminumTile);
+                        }
+                    
+                        /*
+                        if (sourceTiles[y][x].currType == Tile.Tile.TYPE.LITHIUM)
+                        {
+                            tilemap.SetTile(new Vector3Int(x, y, 0), lithiumTile);
+                        }
+                        */
+
                     }
 
            }
