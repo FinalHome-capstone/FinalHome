@@ -12,7 +12,7 @@ public class TerrainTests
 
     private GameObject terrainGen = Resources.Load<GameObject>("TerrainGen");
     private GameObject tileMiningAnimatedSquare = Resources.Load<GameObject>("TileMiningAnimationOverlay");
-    private GameObject cam = Resources.Load<GameObject>("Camera");
+    //private GameObject cam = Resources.Load<GameObject>("Camera");
 
 
     //TODO: Change tests from instatiating to using the camera,terrain,etc already included in the scene

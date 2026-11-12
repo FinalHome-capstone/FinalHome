@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Game.unity
     guid: ff473bb164ac84d4d8226bf2a95bbf85
+  - enabled: 1
+    path: Assets/Scenes/Terrain.unity
+    guid: 4707be43a112b9f4a8e5522097c20c5b
   m_configObjects: {}
