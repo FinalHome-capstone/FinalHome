@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bc9a3f123827384eb4f10325ff1e3d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainGenerator
-  tilemap: {fileID: 5999745933963653756, guid: 5f2934394d445874287eae851ca52003, type: 3}
+  tilemap: {fileID: 0}
   grassTile: {fileID: 11400000, guid: 02fd9e5e93601ad4395fa64c89274abb, type: 2}
   dirtTile: {fileID: 11400000, guid: ffa81ff81dad1cc4cb63984bcb681138, type: 2}
   stoneTile: {fileID: 11400000, guid: 8bb289552f524a644810ea0a6f83e059, type: 2}
