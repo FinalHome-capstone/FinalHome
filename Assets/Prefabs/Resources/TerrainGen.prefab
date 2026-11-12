@@ -46,3 +46,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TerrainGenerator
   tilemap: {fileID: 0}
   grassTile: {fileID: 11400000, guid: 02fd9e5e93601ad4395fa64c89274abb, type: 2}
+  dirtTile: {fileID: 11400000, guid: ffa81ff81dad1cc4cb63984bcb681138, type: 2}
+  stoneTile: {fileID: 11400000, guid: 8bb289552f524a644810ea0a6f83e059, type: 2}
+  steelTile: {fileID: 11400000, guid: a78c5ffe87e6d5248aa3779842ed732e, type: 2}
+  aluminumTile: {fileID: 11400000, guid: ab05ee65617298945b4d4261bec16b1c, type: 2}
+  zincTile: {fileID: 11400000, guid: aada4fa904194d04c9199e45a795c561, type: 2}
+  copperTile: {fileID: 11400000, guid: 59205869a815e774a84603be5694994c, type: 2}
+  ironTile: {fileID: 11400000, guid: 9ad66eeb0bda58c42b6c57356046a3c3, type: 2}
+  sandTile: {fileID: 11400000, guid: fe7ae36a24050c24eb254d74f6099187, type: 2}
+  mushroomTile: {fileID: 11400000, guid: 666a93515fdcbf2479c380b42c510c6a, type: 2}
+  treeLeaveTile: {fileID: 11400000, guid: 05708c5dcd9fede4598460f1a0aa3618, type: 2}
+  treeBarkTile: {fileID: 11400000, guid: a2e72bba55847bc44b8699d4a174fa4e, type: 2}
+  flowerTile1: {fileID: 11400000, guid: 16b06769447725f4db19134e29127e18, type: 2}
+  flowerTile2: {fileID: 11400000, guid: 571963fd693684f419fefe544a2a8d95, type: 2}
+  silliconTile: {fileID: 11400000, guid: f016a8ae22e6b6241b885674e25df5b0, type: 2}
+  lithiumTile: {fileID: 0}
+  goldTile: {fileID: 11400000, guid: fff2c2104fb83114e997ff299fdf33bd, type: 2}
+  leadTile: {fileID: 11400000, guid: 7a63e0a413927024db31da5d1775884c, type: 2}
