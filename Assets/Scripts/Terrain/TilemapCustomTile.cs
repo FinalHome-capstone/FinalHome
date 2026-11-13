@@ -15,6 +15,8 @@ public class TilemapCustomTile : TileBase
         base.GetTileData(position, tilemap, ref tileData);
 
         tileData.sprite = sprite;
+        //collider setup
+        tileData.colliderType = UnityEngine.Tilemaps.Tile.ColliderType.Grid;
     }
 
     public void highlight()

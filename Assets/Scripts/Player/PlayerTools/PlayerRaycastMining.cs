@@ -8,15 +8,14 @@ public class PlayerRaycastMining : MonoBehaviour
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Tilemap mineableTilemap;
     [SerializeField] private Transform miningOrigin; //pickaxe pivot
-    //[SerializeField] private PlayerAnimationHandler playerAnimation;
-    private PlayerAnimationHandler playerAnimation;
+    [SerializeField] private Vector2 originOffset = new Vector2(0f, 1f);
+    
     [Header("Pickaxe viusal")]
     [SerializeField] private Transform pickaxePivot;
-    [SerializeField] private GameObject pickaxeSpriteObject;
 
     [Header("Mining settings")]
     [SerializeField] private LayerMask mineableLayer;
-    [SerializeField] private float miningRange = 2.5f;
+    [SerializeField] private float miningRange = 2.5f; // 1.5f in tutorial 
     [SerializeField] private float miningCoolDown = 0.35f;
     [SerializeField] private float swingDuration = 0.2f;
     [SerializeField] private float swingAngle = 55f;
@@ -24,25 +23,21 @@ public class PlayerRaycastMining : MonoBehaviour
     [Header("Enemy Damage")]
     [SerializeField] private int pickaxeDamage = 1;
 
+    private PlayerAnimationHandler playerAnimation;
+
     private bool isMining;
 
     private void Start()
     {
-        if (pickaxeSpriteObject != null)
-        {
-            //pickaxeSpriteObject.SetActive(false);
-        }
         playerAnimation = GetComponentInChildren<PlayerAnimationHandler>();
-        miningOrigin = transform;
+        if (miningOrigin == null) miningOrigin = transform;
+        if (mainCamera == null) mainCamera = Camera.main;
     }
 
     private void Update()
     {
-        if (PlayerToolModeController.CurrentMode != PlayerToolMode.Mine)
-        {
-            return;
-        }
-
+        if (PlayerToolModeController.CurrentMode != PlayerToolMode.Mine) return;
+        if (Mouse.current == null) return;
         if (Mouse.current.leftButton.wasPressedThisFrame && !isMining && !UIPointer.IsOverUI)
         {
             StartCoroutine(Mine());
@@ -52,13 +47,27 @@ public class PlayerRaycastMining : MonoBehaviour
     private IEnumerator Mine()
     {
         isMining = true;
-
+        
         Vector3 mouseWorld = GetMouseWorldPosition();
 
-        Vector2 Origin = miningOrigin.position;
-        Vector2 direction = ((Vector2)mouseWorld - Origin).normalized;
-        
-        RaycastHit2D hit = Physics2D.Raycast(Origin, direction, miningRange, mineableLayer);
+        float cellSize = mineableTilemap.layoutGrid.cellSize.x;
+        Vector2 origin = (Vector2)miningOrigin.position + originOffset;
+        Vector2 toMouse = (Vector2)GetMouseWorldPosition() - origin;
+        float distance = toMouse.magnitude;
+
+        // If too far away do nothing. Half a tile of slack so a tile whose edge is in range still counts.
+        if (distance > miningRange + cellSize * 0.5f)
+        {
+            isMining = false;
+            yield break;
+        }
+
+        // The ray stops at the cursor, so nothing behind the cursor gets mined.
+        // It hits the FIRST thing on the way: the clicked tile, or whatever blocks it (no mining through walls).
+
+
+        Vector2 direction = toMouse.normalized;
+        RaycastHit2D hit = Physics2D.Raycast(origin, direction, miningRange, mineableLayer);
 
         if (hit.collider == null)
         {
@@ -74,11 +83,6 @@ public class PlayerRaycastMining : MonoBehaviour
             playerAnimation.PlayMine();
         }
 
-        if (pickaxeSpriteObject != null)
-        {
-            //pickaxeSpriteObject.SetActive(true);
-        }
-
         yield return StartCoroutine(SwingPickaxe(direction));
 
         // Check enemy FIRST before trying tilemap
@@ -89,75 +93,80 @@ public class PlayerRaycastMining : MonoBehaviour
             enemy.TakeDamage(pickaxeDamage, transform.position);
             Debug.Log("Hit enemy with pickaxe");
 
-            if (pickaxeSpriteObject != null)
-            {
-                //pickaxeSpriteObject.SetActive(false);
-            }
-
             yield return new WaitForSeconds(miningCoolDown);
 
             isMining = false;
             yield break;
         }
-
-        //Gets the actual tiel instead of collider
-        //Without this offset unity may select air cell beside the block
-        Vector3 tileWorldPoint = hit.point - hit.normal * 0.05f;
-        Vector3Int cellPosition = mineableTilemap.WorldToCell(tileWorldPoint);
-
-        TileBase tile = mineableTilemap.GetTile(cellPosition);
-
-        if (tile == null)
+        else
         {
-            Debug.Log("Raycast hit collider but no tile found at cell");
+            // Step slightly into the surface we hit, so we get the tile and not the empty cell beside it
+            Vector3Int cell = mineableTilemap.WorldToCell(hit.point - hit.normal * cellSize * 0.2f);
 
-            if (pickaxeSpriteObject != null)
+            if (mineableTilemap.GetTile(cell) != null)
             {
-                //pickaxeSpriteObject.SetActive(false);
+                mineableTilemap.SetTile(cell, null);
             }
-
-            yield return new WaitForSeconds(miningCoolDown);
-
-            isMining = false;
-            yield break;
-        }
-
-        mineableTilemap.SetTile(cellPosition, null);
-        Debug.Log("Mined tile at: " + cellPosition);
-
-        if (pickaxeSpriteObject != null)
-        {
-            //pickaxeSpriteObject.SetActive(false);
         }
 
         yield return new WaitForSeconds(miningCoolDown);
-
         isMining = false;
+
+        ////Gets the actual tiel instead of collider
+        ////Without this offset unity may select air cell beside the block
+        //Vector3 tileWorldPoint = hit.point - hit.normal * 0.05f;
+        //Vector3Int cellPosition = mineableTilemap.WorldToCell(tileWorldPoint);
+        //Vector2 cellCenter = mineableTilemap.GetCellCenterWorld(cellPosition);
+        //Vector2 toTarget = cellCenter - Origin;
+
+        //TileBase tile = mineableTilemap.GetTile(cellPosition);
+
+        //if (tile == null)
+        //{
+        //    Debug.Log("Raycast hit collider but no tile found at cell");
+
+        //    if (pickaxeSpriteObject != null)
+        //    {
+        //        //pickaxeSpriteObject.SetActive(false);
+        //    }
+
+        //    yield return new WaitForSeconds(miningCoolDown);
+
+        //    isMining = false;
+        //    yield break;
+        //}
+
+        //mineableTilemap.SetTile(cellPosition, null);
+        //Debug.Log("Mined tile at: " + cellPosition);
+
+        //if (pickaxeSpriteObject != null)
+        //{
+        //    //pickaxeSpriteObject.SetActive(false);
+        //}
+
+        //yield return new WaitForSeconds(miningCoolDown);
+
+        //isMining = false;
     }
 
     private IEnumerator SwingPickaxe(Vector2 direction)
     {
         if (pickaxePivot == null)
         {
+            yield return new WaitForSeconds(swingDuration);
             yield break;
         }
 
+        Quaternion originalRotation = pickaxePivot.rotation;
         float aimAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
         float startAngle = aimAngle + swingAngle;
         float endAngle = aimAngle - swingAngle;
 
-        float timer = 0f;
-
-        while (timer < swingDuration)
+        for (float timer = 0f; timer < swingDuration; timer += Time.deltaTime)
         {
-            timer += Time.deltaTime;
-
             float t = timer / swingDuration;
             float currentAngle = Mathf.Lerp(startAngle, endAngle, t);
-
             pickaxePivot.rotation = Quaternion.Euler(0f, 0f, currentAngle);
-
             yield return null;
         }
     }
