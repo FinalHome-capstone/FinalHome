@@ -23,13 +23,13 @@ public class PlayerMovemenStats : ScriptableObject
 
     // fixing player jump
     [Header("Jump")]
-    public float JumpHeight = 6f;
+    public float JumpHeight = 2f;
     [Range(1f, 1.1f)] public float JumpHeightCompensationFactor = 1.054f;
     public float TimeTillJumpApex = 0.5f;
     [Range(1f, 5f)] public float FallGravityMultiplier = 1.3f;
     [Range(0.01f, 5f)] public float GravityOnReleaseMultiplier = 2f;
     public float MaxFallSpeed = 22f;
-    [Range(1, 5)] public int NumberOfJumpsAllowed = 2;
+    [Range(1, 5)] public int NumberOfJumpsAllowed = 1;
 
     [Header("Jump Cut")]
     [Range(0.01f, 0.2f)] public float TimeForUpwardsCancel = 0.05f;
