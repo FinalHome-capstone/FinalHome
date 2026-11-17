@@ -24,7 +24,7 @@ namespace MiningAnimation
 
             if (showWorking)
             {
-                Mine(testMineValue);
+                SetMiningAnimationScaleY(testMineValue);
             }
         }
 
@@ -43,11 +43,19 @@ namespace MiningAnimation
 
         //}
 
+        /*
         public void Mine(int mineStrength)
         {
             minedPercentage += mineStrength * 0.01f;
             transform.localScale = new Vector2(initialSize.x, Mathf.Min(initialSize.y + minedPercentage, 1f));
             UpdatePosition();
+        }
+        */
+
+        public void SetMiningAnimationScaleY(float y)
+        {
+            if(y <= 1)
+                transform.localScale = new Vector2(initialSize.x, y);
         }
 
         public int GetX() { return tileX; }

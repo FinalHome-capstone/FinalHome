@@ -140,7 +140,7 @@ public class TerrainGenerator : MonoBehaviour
 
     public bool IsTileNull(int x, int y)
         {
-            if (sourceTiles[y][x] == null)
+            if (primaryChunk.getTileAtChunk(x,y) == null)
             {
                 return true;
             } else

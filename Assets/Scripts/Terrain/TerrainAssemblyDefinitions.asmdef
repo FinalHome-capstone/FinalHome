@@ -2,7 +2,8 @@
     "name": "TerrainAssemblyDefinitions",
     "rootNamespace": "",
     "references": [
-        "GUID:e5e9a6e1af812bd4f84ab734032a7da3"
+        "GUID:e5e9a6e1af812bd4f84ab734032a7da3",
+        "GUID:7eea97be3ece038409e3150a44a70fca"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
