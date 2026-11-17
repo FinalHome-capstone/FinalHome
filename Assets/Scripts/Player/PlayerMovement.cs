@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
@@ -269,8 +270,8 @@ public class PlayerMovement : MonoBehaviour
         {
             return true;
         }
-
         return false;
+
     }
 
     private void InitiateJump()
