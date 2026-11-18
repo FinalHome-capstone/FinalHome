@@ -54,7 +54,7 @@ public class PlayerRaycastMining : MonoBehaviour
         Vector2 origin = (Vector2)miningOrigin.position + originOffset;
         Vector2 toMouse = (Vector2)GetMouseWorldPosition() - origin;
         float distance = toMouse.magnitude;
-
+        
         // If too far away do nothing. Half a tile of slack so a tile whose edge is in range still counts.
         if (distance > miningRange + cellSize * 0.5f)
         {
@@ -68,7 +68,6 @@ public class PlayerRaycastMining : MonoBehaviour
 
         Vector2 direction = toMouse.normalized;
         RaycastHit2D hit = Physics2D.Raycast(origin, direction, miningRange, mineableLayer);
-
         if (hit.collider == null)
         {
             Debug.Log("Raycast did not hit anything mineable or damageable");
