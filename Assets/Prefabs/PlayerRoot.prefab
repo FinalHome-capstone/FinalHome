@@ -370,7 +370,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerToolModeController
   pickaxeObject: {fileID: 9122967647635848417}
   animator: {fileID: 0}
-  startingMode: 2
+  startingMode: 1
 --- !u!1 &7585222537892719011
 GameObject:
   m_ObjectHideFlags: 0

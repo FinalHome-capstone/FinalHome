@@ -212,6 +212,10 @@ PrefabInstance:
       propertyPath: miningAnimation
       value: 
       objectReference: {fileID: 1123232703}
+    - target: {fileID: 3288650724087317087, guid: 3583ca7e5dd962c47ab082e717cc9527, type: 3}
+      propertyPath: startingMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3409011359723743299, guid: 3583ca7e5dd962c47ab082e717cc9527, type: 3}
       propertyPath: m_Name
       value: PlayerRoot
