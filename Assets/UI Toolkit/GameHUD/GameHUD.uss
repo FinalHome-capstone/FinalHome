@@ -28,7 +28,7 @@
     width: 32px;
     height: 26px;
     margin: 1px;
-    background-image: url("../../2DAssets/Art/UI/HeartFull.png");
+    background-image: url("project://database/Assets/Art/UI/HeartFull.png?fileID=2800000&guid=7d58f88b7a176914b937fa9f4f255f6b&type=3#HeartFull");
     -unity-background-scale-mode: scale-to-fit;
     transition-property: scale;
     transition-duration: 0.2s;
@@ -39,7 +39,7 @@
 }
 
 .heart.empty {
-    background-image: url("../../2DAssets/Art/UI/HeartEmpty.png");
+    background-image: url("project://database/Assets/Art/UI/HeartEmpty.png?fileID=2800000&guid=1b076d33aca4b0244a1a24a903bb091f&type=3#HeartEmpty");
 }
 
 .slot {
@@ -76,22 +76,22 @@
 }
 
 .inventory-panel {
-    max-width: 80%;
-    max-height: 80%;
-    padding: 8px;
-    background-color: var(--panel-bg);
-    border-width: 4px;
-    border-color: var(--panel-border);
+    flex-shrink: 0;
+    margin-top: 44px;
+    margin-right: 16px;
+    padding-bottom: 8px;
 }
 
 .inventory-scroll {
+    flex-grow: 1;
     flex-shrink: 1;
+    padding: 0 6px;
 }
 
 .inventory-grid {
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
 }
 
 .interact-hint {
@@ -107,8 +107,8 @@
 
 .crafting-screen {
     flex-direction: row;
-    width: 80%;
-    max-width: 860px;
+    width: 92%;
+    max-width: 1120px;
     height: 70%;
     max-height: 520px;
 }
@@ -197,8 +197,18 @@
 }
 
 .recipe-row-name {
+    flex-grow: 1;
+    flex-shrink: 1;
     font-size: 18px;
     color: rgb(220, 220, 225);
+}
+
+.recipe-row-owned {
+    margin: 0 6px 0 8px;
+    padding: 0;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--text-soft);
 }
 
 .recipe-row.unavailable .recipe-row-name {
@@ -258,11 +268,22 @@
 }
 
 .ingredient-amount {
+    margin: 0;
+    padding: 0;
     font-size: 12px;
     color: white;
 }
 
-.ingredient.missing .ingredient-amount {
+.ingredient-owned {
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    white-space: nowrap;
+    color: var(--text-soft);
+}
+
+.ingredient.missing .ingredient-amount,
+.ingredient.missing .ingredient-owned {
     color: rgb(230, 90, 90);
 }
 
@@ -563,106 +584,8 @@
     -unity-text-align: middle-center;
     font-size: 20px;
     color: var(--danger);
-    -unity-font-style: bold;
     -unity-text-outline-width: 1px;
     -unity-text-outline-color: var(--shadow);
-}
-
-.build-toggle {
-    position: absolute;
-    bottom: 16px;
-    left: 16px;
-    width: 130px;
-    height: 52px;
-    padding: 8px 12px 22px 12px;
-    font-size: 20px;
-    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/aseprite.otf?fileID=12800000&guid=76061e010192f864b950b8606361faf1&type=3#aseprite");
-    color: rgb(255, 255, 255);
-    -unity-text-outline-width: 2px;
-    -unity-text-outline-color: rgb(215, 215, 215);
-    -unity-text-align: middle-center;
-    background-color: rgba(0, 0, 0, 0);
-    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/button.png?fileID=21300000&guid=77242021d35b4eb7aa7e362b8ecb8c6f&type=3#button");
-    border-width: 0;
-    -unity-slice-left: 4;
-    -unity-slice-right: 4;
-    -unity-slice-top: 5;
-    -unity-slice-bottom: 5;
-    -unity-slice-scale: 5px;
-}
-
-.build-toggle:hover {
-    -unity-background-image-tint-color: rgb(225, 225, 225);
-}
-
-.build-toggle:active {
-    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonPressed.png?fileID=21300000&guid=3d700014f65c40cda1e8766fc91dc7bc&type=3#buttonPressed");
-    -unity-background-image-tint-color: rgb(255, 255, 255);
-    padding: 14px 12px 16px 12px;
-}
-
-.plan-panel {
-    position: absolute;
-    bottom: 80px;
-    left: 16px;
-    max-height: 65%;
-    flex-direction: row;
-    align-items: flex-end;
-}
-
-.plan-list-box {
-    width: 200px;
-    max-height: 100%;
-    padding-bottom: 6px;
-}
-
-.plan-list {
-    flex-shrink: 1;
-    padding: 0 6px;
-}
-
-.plan-row {
-    flex-direction: row;
-    align-items: center;
-    padding: 6px 8px;
-    margin-bottom: 4px;
-    background-color: var(--row-bg);
-    border-width: 2px;
-    border-color: rgba(0, 0, 0, 0);
-}
-
-.plan-row:hover {
-    background-color: var(--row-hover);
-}
-
-.plan-row.selected {
-    border-color: var(--row-selected);
-}
-
-.plan-row-icon {
-    width: 28px;
-    height: 28px;
-    margin-right: 8px;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-.plan-row-name {
-    font-size: 16px;
-    color: var(--text-soft);
-}
-
-.plan-row.unavailable .plan-row-name {
-    color: var(--text-muted);
-}
-
-.plan-detail {
-    width: 250px;
-    margin-left: 12px;
-    padding-bottom: 8px;
-}
-
-.plan-requirements {
-    padding: 0 10px;
 }
 
 .requirement-row {
@@ -687,14 +610,6 @@
 
 .requirement-row.missing .requirement-value {
     color: var(--danger);
-}
-
-.plan-place {
-    margin-top: 12px;
-}
-
-.damage-map {
-    margin-bottom: 20px;
 }
 
 .room {
@@ -795,13 +710,6 @@
     -unity-text-outline-color: var(--shadow);
 }
 
-.damage-close {
-    position: absolute;
-    right: 24px;
-    bottom: 24px;
-    margin: 0;
-}
-
 .hud-root .unity-scroller--vertical {
     width: 14px;
     margin-left: 4px;
@@ -828,4 +736,629 @@
 .hud-root .unity-scroller .unity-base-slider__dragger:hover {
     background-color: var(--row-hover);
     border-color: var(--panel-border);
+}
+
+.ingredient-name {
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+.ship-screen {
+    flex-direction: row;
+    align-items: flex-start;
+    padding-right: 312px;
+}
+
+.ship-board {
+    padding-bottom: 12px;
+    align-items: center;
+}
+
+.ship-board > .detail-header {
+    align-self: stretch;
+}
+
+.ship-map {
+    position: relative;
+    margin: 4px 24px 14px 24px;
+}
+
+.ship-slot:hover {
+    border-color: var(--row-selected);
+}
+
+.ship-slot.selected {
+    border-color: var(--warning);
+}
+
+.ship-slot {
+    padding: 0;
+}
+
+.ship-slot-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+.ship-slot .room-name,
+.ship-slot .room-percent,
+.ship-slot-plus {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+}
+
+.ship-slot.empty {
+    border-width: 0;
+    background-color: rgba(8, 6, 30, 0.35);
+    color: rgb(150, 150, 165);
+}
+
+.ship-slot.empty:hover {
+    background-color: var(--row-bg);
+}
+
+.ship-slot.empty.selected {
+    color: var(--warning);
+}
+
+.ship-slot.empty .room-name {
+    color: var(--text-soft);
+    -unity-text-outline-width: 0;
+}
+
+.ship-slot-plus {
+    font-size: 30px;
+    color: var(--text);
+}
+
+.ship-slot.compact .ship-slot-plus {
+    font-size: 16px;
+}
+
+.ship-slot .room-name {
+    font-size: 15px;
+    white-space: normal;
+    -unity-text-outline-width: 0;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+}
+
+.ship-slot .room-percent {
+    font-size: 13px;
+    -unity-text-outline-width: 0;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+}
+
+.ship-slot.compact .room-name,
+.ship-slot.compact .room-percent {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ship-slot.empty .room-name {
+    font-size: 13px;
+    text-shadow: none;
+}
+
+.ship-slot.empty.compact .room-name {
+    font-size: 10px;
+}
+
+.ship-tooltip {
+    position: absolute;
+    padding: 8px;
+    background-color: rgb(14, 12, 38);
+    border-width: 3px;
+    border-color: var(--warning);
+}
+
+.ship-tooltip-name {
+    font-size: 14px;
+    color: var(--text);
+    -unity-text-align: middle-center;
+}
+
+.ship-tooltip-durability {
+    margin: 2px 0 6px 0;
+    font-size: 18px;
+    color: var(--text);
+    -unity-text-align: middle-center;
+}
+
+.ship-tooltip-durability.heavy {
+    color: var(--danger);
+}
+
+.ship-cost-header {
+    margin-bottom: 2px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.ship-tooltip .requirement-row,
+.ship-build-costs .requirement-row {
+    padding: 1px 0;
+}
+
+.ship-tooltip .requirement-name,
+.ship-tooltip .requirement-value,
+.ship-build-costs .requirement-name,
+.ship-build-costs .requirement-value {
+    font-size: 12px;
+}
+
+.ship-muted {
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: var(--text-muted);
+}
+
+.ship-board-hint {
+    margin-bottom: 6px;
+}
+
+.ship-build-hint {
+    padding: 8px 12px;
+}
+
+.ship-resources {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 700px;
+    min-height: 44px;
+    padding: 0 12px;
+}
+
+.ship-resource {
+    flex-direction: row;
+    align-items: center;
+    margin: 2px 6px;
+}
+
+.ship-resource-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ship-resource-label {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.ship-build-menu {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 300px;
+    padding-bottom: 10px;
+}
+
+.ship-build-list {
+    flex-grow: 1;
+    flex-shrink: 1;
+    padding: 0 8px;
+}
+
+.ship-build-row {
+    margin-bottom: 6px;
+    padding: 8px;
+    background-color: var(--row-bg);
+}
+
+.ship-build-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ship-build-name {
+    font-size: 16px;
+    color: var(--text);
+}
+
+.ship-build-row.unavailable .ship-build-name {
+    color: var(--text-muted);
+}
+
+.ship-build-costs {
+    margin-top: 4px;
+}
+
+.ship-button {
+    height: 34px;
+    margin: 0;
+    padding: 4px 12px 14px 12px;
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/aseprite.otf?fileID=12800000&guid=76061e010192f864b950b8606361faf1&type=3#aseprite");
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(215, 215, 215);
+    -unity-text-align: middle-center;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/button.png?fileID=21300000&guid=77242021d35b4eb7aa7e362b8ecb8c6f&type=3#button");
+    border-width: 0;
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-slice-scale: 3px;
+}
+
+.ship-button:hover {
+    -unity-background-image-tint-color: rgb(225, 225, 225);
+}
+
+.ship-button:active {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonPressed.png?fileID=21300000&guid=3d700014f65c40cda1e8766fc91dc7bc&type=3#buttonPressed");
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    padding: 9px 12px 9px 12px;
+}
+
+.ship-button:disabled {
+    color: rgb(110, 110, 120);
+    -unity-background-image-tint-color: rgb(120, 120, 120);
+}
+
+.ship-tooltip .ship-button {
+    align-self: center;
+    margin-top: 6px;
+}
+
+.ship-close {
+    align-self: center;
+    margin-top: 8px;
+}
+
+.inventory-grid .slot {
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.slot-item-label {
+    position: absolute;
+    bottom: 100%;
+    left: -4px;
+    right: -4px;
+    margin: 0 0 1px 0;
+    padding: 0;
+    font-size: 8px;
+    white-space: normal;
+    -unity-text-align: lower-center;
+    color: var(--text-soft);
+}
+
+.item-tooltip {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 10px;
+    background-color: rgb(14, 12, 38);
+    border-width: 2px;
+    border-color: var(--panel-border);
+}
+
+.item-tooltip-icon {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.item-tooltip-name {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    white-space: nowrap;
+    color: var(--text);
+}
+
+.item-tooltip-count {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.slot-item-icon {
+    width: 28px;
+    height: 28px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.slot-item-name {
+    font-size: 9px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: var(--text-soft);
+}
+
+.slot-item-count {
+    position: absolute;
+    right: 2px;
+    bottom: 0;
+    font-size: 11px;
+    color: var(--text);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--shadow);
+}
+
+.pickup-layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.pickup-popup {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    translate: -50% -100%;
+}
+
+.pickup-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.pickup-text {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/aseprite.otf?fileID=12800000&guid=76061e010192f864b950b8606361faf1&type=3#aseprite");
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--shadow);
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+}
+
+.debug-panel {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 400px;
+    max-height: 80%;
+    padding-bottom: 8px;
+    background-color: rgb(14, 12, 38);
+    border-width: 3px;
+    border-color: var(--warning);
+}
+
+.debug-item-list {
+    flex-shrink: 1;
+    padding: 0 8px;
+}
+
+.debug-row {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    margin-bottom: 2px;
+    padding: 0 4px;
+    background-color: var(--row-bg);
+}
+
+.debug-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.debug-name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    color: var(--text);
+}
+
+.debug-count {
+    width: 32px;
+    margin: 0 6px 0 0;
+    padding: 0;
+    font-size: 12px;
+    -unity-text-align: middle-right;
+    color: var(--text-soft);
+}
+
+.debug-button {
+    width: 36px;
+    height: 22px;
+    margin: 0 0 0 3px;
+    padding: 0;
+    font-size: 11px;
+    color: var(--text);
+    background-color: var(--header-bg);
+    border-width: 1px;
+    border-color: var(--panel-border-dim);
+    border-radius: 0;
+}
+
+.debug-button:hover {
+    background-color: var(--row-hover);
+}
+
+.debug-button:active {
+    background-color: var(--warning);
+    color: rgb(20, 20, 30);
+}
+
+.debug-section {
+    margin: 8px 0 4px 0;
+    padding: 2px 4px;
+    font-size: 13px;
+    color: var(--warning);
+}
+
+.ship-hint {
+    position: absolute;
+    translate: -50% -50%;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    color: white;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(20, 18, 32);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
+}
+
+.debug-wrap-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0 4px 4px 4px;
+}
+
+.debug-button.wide {
+    width: auto;
+    min-width: 56px;
+    margin: 2px 4px 2px 0;
+    padding: 0 8px;
+}
+
+.craft-flyer {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ship-status {
+    flex-direction: row;
+    align-items: center;
+    align-self: stretch;
+    margin: -6px 24px 4px 24px;
+}
+
+.ship-status-label {
+    margin: 0 8px 0 0;
+    padding: 0;
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+.ship-repair-meter {
+    flex-grow: 1;
+    height: 12px;
+    background-color: rgb(30, 28, 50);
+    border-width: 2px;
+    border-color: var(--panel-border-dim);
+}
+
+.ship-repair-fill {
+    width: 0;
+    height: 100%;
+    background-color: var(--warning);
+}
+
+.ship-repair-fill.complete {
+    background-color: var(--poison);
+}
+
+.ship-repair-value {
+    width: 48px;
+    margin: 0 0 0 8px;
+    padding: 0;
+    font-size: 14px;
+    -unity-text-align: middle-right;
+    color: var(--text);
+}
+
+.ship-launch-area {
+    align-self: stretch;
+    height: 70px;
+    margin: 0 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+.ship-launch-warning {
+    padding: 6px 12px;
+    font-size: 13px;
+    -unity-text-align: middle-center;
+    color: var(--danger);
+    background-color: rgba(230, 90, 90, 0.12);
+    border-width: 1px;
+    border-color: rgba(230, 90, 90, 0.5);
+}
+
+.ship-launch-button {
+    width: 300px;
+    height: 64px;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: none;
+    border-width: 0;
+}
+
+.ship-launch-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonRed.png?fileID=21300000&guid=35e6a5eca5454ec6800969e5a8a7607f&type=3#buttonRed");
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-slice-scale: 5px;
+}
+
+.ship-launch-face {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonRedTop.png?fileID=21300000&guid=2df31e05239a4f30a186eb2b8e712f89&type=3#buttonRedTop");
+}
+
+.ship-launch-button:hover .ship-launch-bg {
+    -unity-background-image-tint-color: rgb(225, 225, 225);
+}
+
+.ship-launch-button:active .ship-launch-bg {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonPressedRed.png?fileID=21300000&guid=4c28c2bef54640328c725a1fc216a8b0&type=3#buttonPressedRed");
+}
+
+.ship-launch-button:active .ship-launch-face {
+    background-image: url("project://database/Assets/UI%20Toolkit/MainMenu/buttonPressedRedTop.png?fileID=21300000&guid=50e57bcc582445f2924c9ded4b1703c7&type=3#buttonPressedRedTop");
+}
+
+.ship-launch-text {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 18px;
+    left: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 26px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/aseprite.otf?fileID=12800000&guid=76061e010192f864b950b8606361faf1&type=3#aseprite");
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(70, 0, 0);
+}
+
+.ship-launch-button:active .ship-launch-text {
+    top: 8px;
+    bottom: 10px;
 }

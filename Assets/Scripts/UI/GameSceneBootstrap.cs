@@ -5,8 +5,8 @@ public class GameSceneBootstrap : MonoBehaviour
     void Start()
     {
         GameManager.Instance.SetState(GameState.Playing);
-        AudioManager.Instance.PlayMusicSfx("Music");
-        AudioManager.Instance.PlayAmbientSfx("Ambience");
+        AudioManager.PlayMusic(Sound.Music);
+        AudioManager.PlayAmbient(Sound.Ambience);
     }
 
     void OnDestroy()

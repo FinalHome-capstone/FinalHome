@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(UIDocument))]
-public class CraftingPanel : MonoBehaviour
+public class CraftingPanel : MonoBehaviour, IGameMenu
 {
     [Serializable]
     public class CategoryTab
@@ -24,18 +24,17 @@ public class CraftingPanel : MonoBehaviour
     {
         new CategoryTab { category = ItemCategory.Weapons },
         new CategoryTab { category = ItemCategory.Tools },
-        new CategoryTab { category = ItemCategory.Consumables }
+        new CategoryTab { category = ItemCategory.Consumables },
+        new CategoryTab { category = ItemCategory.Materials }
     };
 
-    // logic - recipes list is empty so the screen says no recipes - make recipe and item assets and drag them in here
     [SerializeField] List<CraftingRecipe> recipes = new();
 
-    // logic - set CanCraft and CountOf from the inventory so the craft button and the have over need numbers work
     public Func<CraftingRecipe, bool> CanCraft { get; set; }
     public Func<ItemDefinition, int> CountOf { get; set; }
     public bool IsOpen { get; private set; }
+    public VisualElement ResultIcon => recipeIcon;
 
-    // logic - nothing listens to this yet - take the ingredients and give the item here
     public event Action<CraftingRecipe> OnCraftRequested;
 
     readonly List<Button> tabButtons = new();
@@ -77,18 +76,19 @@ public class CraftingPanel : MonoBehaviour
 
         gameManager = GameManager.Instance;
         gameManager.OnStateChanged += HandleStateChanged;
+        GameMenus.Register(this);
     }
 
     void OnDisable()
     {
+        GameMenus.Unregister(this);
         if (craftButton != null) craftButton.clicked -= RequestCraft;
         if (gameManager != null) gameManager.OnStateChanged -= HandleStateChanged;
     }
 
-    // testing - C opens this for now - remove once benches are placed in the world
     void Update()
     {
-        if (Keyboard.current == null || !Keyboard.current.cKey.wasPressedThisFrame) return;
+        if (Keyboard.current == null || !Keyboard.current.tabKey.wasPressedThisFrame) return;
 
         Toggle();
     }
@@ -99,9 +99,9 @@ public class CraftingPanel : MonoBehaviour
         if (GameManager.Instance.CurrentState != GameState.Playing) return;
 
         IsOpen = true;
-        if (inventory != null) inventory.Close();
+        GameMenus.CloseOthers(this);
 
-        AudioManager.Instance.PlaySfx("ToolsOpen");
+        AudioManager.Play(Sound.ToolsOpen);
 
         PanelTransition.Show(overlay);
         UpdateHint();
@@ -113,7 +113,8 @@ public class CraftingPanel : MonoBehaviour
         if (!IsOpen) return;
 
         IsOpen = false;
-        AudioManager.Instance.PlaySfx("ToolsClose");
+        if (inventory != null) inventory.HideTooltip();
+        AudioManager.Play(Sound.ToolsClose);
         PanelTransition.Hide(overlay);
         UpdateHint();
     }
@@ -205,8 +206,13 @@ public class CraftingPanel : MonoBehaviour
         var label = new Label(recipe.DisplayName);
         label.AddToClassList("recipe-row-name");
 
+        int owned = CountOf?.Invoke(recipe.Result) ?? 0;
+        var ownedLabel = new Label($"(x{owned} in inventory)");
+        ownedLabel.AddToClassList("recipe-row-owned");
+
         row.Add(icon);
         row.Add(label);
+        row.Add(ownedLabel);
         row.RegisterCallback<ClickEvent>(_ => Select(recipe));
 
         return row;
@@ -221,7 +227,9 @@ public class CraftingPanel : MonoBehaviour
 
         bool hasRecipe = recipe != null;
 
-        recipeName.text = hasRecipe ? recipe.DisplayName : "No recipes";
+        recipeName.text = !hasRecipe ? "No recipes"
+            : recipe.ResultAmount > 1 ? $"{recipe.DisplayName} x{recipe.ResultAmount}"
+            : recipe.DisplayName;
         SetIcon(recipeIcon, hasRecipe ? recipe.Result : null);
 
         ingredientList.Clear();
@@ -246,11 +254,19 @@ public class CraftingPanel : MonoBehaviour
         icon.AddToClassList("ingredient-icon");
         SetIcon(icon, ingredient.item);
 
-        var amount = new Label($"{owned}/{ingredient.amount}");
+        var name = new Label(ingredient.item != null ? ingredient.item.DisplayName : "?");
+        name.AddToClassList("ingredient-name");
+
+        var amount = new Label($"x{ingredient.amount}");
         amount.AddToClassList("ingredient-amount");
 
+        var have = new Label($"(x{owned} in inventory)");
+        have.AddToClassList("ingredient-owned");
+
         entry.Add(icon);
+        entry.Add(name);
         entry.Add(amount);
+        entry.Add(have);
 
         return entry;
     }
@@ -261,7 +277,7 @@ public class CraftingPanel : MonoBehaviour
     {
         if (selectedRecipe == null || !IsCraftable(selectedRecipe)) return;
 
-        AudioManager.Instance.PlaySfx("Building");
+        AudioManager.Play(Sound.Building);
         OnCraftRequested?.Invoke(selectedRecipe);
         Refresh();
     }

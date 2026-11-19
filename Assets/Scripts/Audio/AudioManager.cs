@@ -11,15 +11,57 @@ public enum AudioChannel
     Ambient
 }
 
+public enum Sound
+{
+    Jump,
+    Land,
+    Footstep,
+    PlayerDamage,
+    Pew,
+    Dig,
+    Stone,
+    EnemyHit,
+    SlimeStep,
+    Building,
+    Error,
+    HotbarSwitch,
+    ToolsOpen,
+    ToolsClose,
+    ZipperOpen,
+    ZipperClose,
+    ShipImpact,
+    Thunder,
+    RainLoop,
+    RumbleLoop,
+    WindLoop,
+    Ambience,
+    Music,
+    Victory,
+    GameOver,
+    RoomBuilt,
+    RoomRepaired
+}
+
+[Serializable]
+public struct SoundEntry
+{
+    public string name;
+    public Sound sound;
+    public AudioClip[] clips;
+    [Range(0f, 1f)] public float minVolume;
+    [Range(0f, 1f)] public float maxVolume;
+    [Range(0.5f, 2f)] public float minPitch;
+    [Range(0.5f, 2f)] public float maxPitch;
+}
+
+[DefaultExecutionOrder(-1000)]
 public class AudioManager : MonoBehaviour
 {
     const float MutedDecibels = -80f;
-    const int SfxVoiceCount = 8;
     const float WeatherFadeSeconds = 1.5f;
     const float ThunderMinDelay = 6f;
     const float ThunderMaxDelay = 14f;
-
-    static readonly string[] thunderSounds = { "Thunder1", "Thunder2", "Thunder3", "Thunder4" };
+    const float SaveDelaySeconds = 0.5f;
 
     static AudioManager _instance;
 
@@ -39,22 +81,25 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    AudioMixer mixer;
+    [SerializeField] AudioMixer mixer;
+    [SerializeField, Min(1)] int voiceCount = 8;
+    [SerializeField] SoundEntry[] sounds;
+
+    AudioSource[] voices;
+    AudioSource oneShotSource;
     AudioSource musicSource;
     AudioSource ambientSource;
-    AudioSource sfxSource;
     AudioSource weatherSource;
-    AudioSource[] sfxVoices;
     int nextVoice;
     string weather;
-    string wantedWeatherLoop;
-    string playingWeatherLoop;
+    Sound? wantedWeatherLoop;
+    Sound? playingWeatherLoop;
     float nextThunderTime;
+    float saveAt = -1f;
 
     readonly Dictionary<AudioChannel, float> volumes = new();
     readonly Dictionary<AudioChannel, bool> mutes = new();
-    readonly Dictionary<string, SfxLibrary.Entry> sfxCache = new();
-    SfxLibrary sfxLibrary;
+    readonly Dictionary<Sound, int> lookup = new();
 
     void Awake()
     {
@@ -67,41 +112,161 @@ public class AudioManager : MonoBehaviour
         _instance = this;
         DontDestroyOnLoad(gameObject);
 
-        mixer = Resources.Load<AudioMixer>("AudioMixer");
-        sfxLibrary = Resources.Load<SfxLibrary>("SfxLibrary");
+        if (mixer == null)
+            mixer = Resources.Load<AudioMixer>("AudioMixer");
+
+        BuildLookup();
 
         musicSource = CreateSource(AudioChannel.Music, loop: true);
         ambientSource = CreateSource(AudioChannel.Ambient, loop: true);
-        sfxSource = CreateSource(AudioChannel.SFX, loop: false);
         weatherSource = CreateSource(AudioChannel.Ambient, loop: true);
+        oneShotSource = CreateSource(AudioChannel.SFX, loop: false);
 
-        sfxVoices = new AudioSource[SfxVoiceCount];
-        for (int i = 0; i < sfxVoices.Length; i++)
-            sfxVoices[i] = CreateSource(AudioChannel.SFX, loop: false);
+        voices = new AudioSource[Mathf.Max(1, voiceCount)];
+        for (int i = 0; i < voices.Length; i++)
+            voices[i] = CreateSource(AudioChannel.SFX, loop: false);
+
+        UserSettings.Load();
 
         foreach (AudioChannel channel in Enum.GetValues(typeof(AudioChannel)))
         {
-            volumes[channel] = PlayerPrefs.GetFloat(VolumeKey(channel), 1f);
-            mutes[channel] = PlayerPrefs.GetInt(MuteKey(channel), 0) == 1;
-            Apply(channel);
+            var saved = UserSettings.Audio(channel);
+            volumes[channel] = Mathf.Clamp01(saved.volume);
+            mutes[channel] = saved.muted;
         }
+
+        ApplyAll();
     }
 
-    public void PlayOneShot(AudioClip clip, float volumeScale = 1f)
+    void Start()
     {
-        if (clip != null)
-            sfxSource.PlayOneShot(clip, volumeScale);
+        ApplyAll();
+    }
+
+    void OnValidate()
+    {
+        if (sounds == null) return;
+
+        for (int i = 0; i < sounds.Length; i++)
+        {
+            var entry = sounds[i];
+            entry.name = entry.sound.ToString();
+
+            if (entry.maxPitch <= 0f)
+            {
+                entry.minVolume = 1f;
+                entry.maxVolume = 1f;
+                entry.minPitch = 1f;
+                entry.maxPitch = 1f;
+            }
+
+            sounds[i] = entry;
+        }
+
+        if (Application.isPlaying) RebuildIndex();
+    }
+
+    void OnApplicationQuit()
+    {
+        if (saveAt >= 0f) SaveSettings();
     }
 
     void Update()
     {
+        if (saveAt >= 0f && Time.unscaledTime >= saveAt) SaveSettings();
+
         UpdateWeatherLoop();
 
         if (weather == "Lightning" && Time.time >= nextThunderTime)
         {
             nextThunderTime = Time.time + UnityEngine.Random.Range(ThunderMinDelay, ThunderMaxDelay);
-            PlayRandomSfx(thunderSounds, 0.7f, 1f);
+            PlayEntry(Sound.Thunder, 1f);
         }
+    }
+
+    void RebuildIndex()
+    {
+        lookup.Clear();
+
+        if (sounds == null) return;
+
+        for (int i = 0; i < sounds.Length; i++)
+        {
+            if (lookup.ContainsKey(sounds[i].sound))
+                Debug.LogWarning($"AudioManager has more than one entry for {sounds[i].sound}. The first one is used.");
+            else
+                lookup[sounds[i].sound] = i;
+        }
+    }
+
+    void BuildLookup()
+    {
+        RebuildIndex();
+
+        var missing = new List<string>();
+        foreach (Sound sound in Enum.GetValues(typeof(Sound)))
+            if (!TryGetEntry(sound, out _)) missing.Add(sound.ToString());
+
+        if (missing.Count > 0)
+            Debug.LogWarning("AudioManager has no clips for: " + string.Join(", ", missing));
+    }
+
+    bool TryGetEntry(Sound sound, out SoundEntry entry)
+    {
+        entry = default;
+
+        if (!lookup.TryGetValue(sound, out int index) || sounds == null || index >= sounds.Length)
+            return false;
+
+        entry = sounds[index];
+        return entry.clips != null && entry.clips.Length > 0;
+    }
+
+    public static void Play(Sound sound, float volumeScale = 1f) => Instance.PlayEntry(sound, volumeScale);
+
+    public static void PlayMusic(Sound sound) => Instance.StartLoop(Instance.musicSource, sound);
+
+    public static void PlayAmbient(Sound sound) => Instance.StartLoop(Instance.ambientSource, sound);
+
+    public void StopMusic() => musicSource.Stop();
+
+    public void StopAmbient() => ambientSource.Stop();
+
+    public void PlayOneShot(AudioClip clip, float volumeScale = 1f)
+    {
+        if (clip != null)
+            oneShotSource.PlayOneShot(clip, volumeScale);
+    }
+
+    void PlayEntry(Sound sound, float volumeScale)
+    {
+        if (!TryGetEntry(sound, out var entry)) return;
+
+        var clip = entry.clips[UnityEngine.Random.Range(0, entry.clips.Length)];
+        if (clip == null) return;
+
+        var voice = voices[nextVoice];
+        nextVoice = (nextVoice + 1) % voices.Length;
+
+        voice.clip = clip;
+        voice.volume = Mathf.Clamp01(UnityEngine.Random.Range(entry.minVolume, entry.maxVolume) * volumeScale);
+        voice.pitch = UnityEngine.Random.Range(entry.minPitch, entry.maxPitch);
+        voice.Play();
+    }
+
+    void StartLoop(AudioSource source, Sound sound)
+    {
+        if (!TryGetEntry(sound, out var entry)) return;
+
+        var clip = entry.clips[0];
+        if (clip == null) return;
+
+        source.volume = entry.maxVolume;
+
+        if (source.clip == clip && source.isPlaying) return;
+
+        source.clip = clip;
+        source.Play();
     }
 
     public void SetWeather(string storm)
@@ -113,9 +278,9 @@ public class AudioManager : MonoBehaviour
 
         wantedWeatherLoop = storm switch
         {
-            "Lightning" => "RainLoop",
-            "Fog" => "RumbleLoop",
-            "Wind" => "WindLoop",
+            "Lightning" => Sound.RainLoop,
+            "Fog" => Sound.RumbleLoop,
+            "Wind" => Sound.WindLoop,
             _ => null
         };
     }
@@ -132,104 +297,18 @@ public class AudioManager : MonoBehaviour
             playingWeatherLoop = wantedWeatherLoop;
             weatherSource.Stop();
 
-            if (playingWeatherLoop != null)
+            if (playingWeatherLoop.HasValue && TryGetEntry(playingWeatherLoop.Value, out var entry))
             {
-                weatherSource.clip = Resolve(playingWeatherLoop).clip;
+                weatherSource.clip = entry.clips[0];
                 weatherSource.Play();
             }
         }
-        else if (playingWeatherLoop != null)
+        else if (playingWeatherLoop.HasValue && TryGetEntry(playingWeatherLoop.Value, out var entry))
         {
-            weatherSource.volume = Mathf.MoveTowards(weatherSource.volume, Resolve(playingWeatherLoop).volume, step);
+            weatherSource.volume = Mathf.MoveTowards(weatherSource.volume, entry.maxVolume, step);
         }
     }
 
-    public void PlayMusicSfx(string name)
-    {
-        var entry = Resolve(name);
-        musicSource.volume = entry.volume;
-        PlayMusic(entry.clip);
-    }
-
-    public void PlayAmbientSfx(string name)
-    {
-        var entry = Resolve(name);
-        ambientSource.volume = entry.volume;
-        PlayAmbient(entry.clip);
-    }
-
-    public void PlaySfx(string name, float volumeScale = 1f)
-    {
-        var entry = Resolve(name);
-        PlayOneShot(entry.clip, volumeScale * entry.volume);
-    }
-
-    public void PlayRandomSfx(string[] names, float minVolume = 0.8f, float maxVolume = 1f,
-        float minPitch = 0.95f, float maxPitch = 1.05f)
-    {
-        if (names == null || names.Length == 0) return;
-
-        var entry = Resolve(names[UnityEngine.Random.Range(0, names.Length)]);
-        if (entry.clip == null) return;
-
-        var voice = sfxVoices[nextVoice];
-        nextVoice = (nextVoice + 1) % sfxVoices.Length;
-
-        voice.clip = entry.clip;
-        voice.volume = UnityEngine.Random.Range(minVolume, maxVolume) * entry.volume;
-        voice.pitch = UnityEngine.Random.Range(minPitch, maxPitch);
-        voice.Play();
-    }
-
-    SfxLibrary.Entry Resolve(string name)
-    {
-        if (!sfxCache.TryGetValue(name, out var entry))
-        {
-            entry = sfxLibrary != null ? sfxLibrary.Find(name) : null;
-
-            if (entry == null)
-                entry = new SfxLibrary.Entry { name = name, clip = Resources.Load<AudioClip>("SFX/" + name) };
-            else if (entry.clip == null)
-                entry.clip = Resources.Load<AudioClip>("SFX/" + name);
-
-            sfxCache[name] = entry;
-        }
-
-        return entry;
-    }
-
-    public void PlayRandomOneShot(AudioClip[] clips, float minVolume = 0.8f, float maxVolume = 1f,
-        float minPitch = 0.9f, float maxPitch = 1.1f)
-    {
-        if (clips == null || clips.Length == 0) return;
-
-        var clip = clips[UnityEngine.Random.Range(0, clips.Length)];
-        if (clip == null) return;
-
-        var voice = sfxVoices[nextVoice];
-        nextVoice = (nextVoice + 1) % sfxVoices.Length;
-
-        voice.clip = clip;
-        voice.volume = UnityEngine.Random.Range(minVolume, maxVolume);
-        voice.pitch = UnityEngine.Random.Range(minPitch, maxPitch);
-        voice.Play();
-    }
-
-    public void PlayMusic(AudioClip clip) => PlayLooping(musicSource, clip);
-
-    public void PlayAmbient(AudioClip clip) => PlayLooping(ambientSource, clip);
-
-    public void StopMusic() => musicSource.Stop();
-
-    public void StopAmbient() => ambientSource.Stop();
-
-    static void PlayLooping(AudioSource source, AudioClip clip)
-    {
-        if (clip == null || (source.clip == clip && source.isPlaying)) return;
-
-        source.clip = clip;
-        source.Play();
-    }
     public float GetVolume(AudioChannel channel) => volumes[channel];
 
     public bool IsMuted(AudioChannel channel) => mutes[channel];
@@ -237,15 +316,31 @@ public class AudioManager : MonoBehaviour
     public void SetVolume(AudioChannel channel, float volume)
     {
         volumes[channel] = Mathf.Clamp01(volume);
-        PlayerPrefs.SetFloat(VolumeKey(channel), volumes[channel]);
+        UserSettings.Audio(channel).volume = volumes[channel];
         Apply(channel);
+        QueueSave();
     }
 
     public void SetMuted(AudioChannel channel, bool muted)
     {
         mutes[channel] = muted;
-        PlayerPrefs.SetInt(MuteKey(channel), muted ? 1 : 0);
+        UserSettings.Audio(channel).muted = muted;
         Apply(channel);
+        QueueSave();
+    }
+
+    void QueueSave() => saveAt = Time.unscaledTime + SaveDelaySeconds;
+
+    void SaveSettings()
+    {
+        saveAt = -1f;
+        UserSettings.Save();
+    }
+
+    void ApplyAll()
+    {
+        foreach (AudioChannel channel in Enum.GetValues(typeof(AudioChannel)))
+            Apply(channel);
     }
 
     void Apply(AudioChannel channel)
@@ -276,8 +371,4 @@ public class AudioManager : MonoBehaviour
 
         return source;
     }
-
-    static string VolumeKey(AudioChannel channel) => $"audio.{channel}.volume";
-
-    static string MuteKey(AudioChannel channel) => $"audio.{channel}.muted";
 }

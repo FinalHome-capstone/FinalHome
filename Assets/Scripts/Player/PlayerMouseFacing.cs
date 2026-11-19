@@ -41,7 +41,7 @@ public class PlayerMouseFacing : MonoBehaviour
     // fixing player direction
     private void Update()
     {
-        if (Mouse.current != null && Mouse.current.leftButton.isPressed)
+        if (Mouse.current != null && Mouse.current.leftButton.isPressed && !GameMenus.BlocksGameplay)
         {
             FaceMouse();
         }
@@ -76,7 +76,11 @@ public class PlayerMouseFacing : MonoBehaviour
             
             Vector3 localPos = sideSwitchPoints[i].localPosition;
             localPos.x = originalAbsXPositions[i] * sideMultiplier;
-            sideSwitchPoints[i].localPosition = localPos;            
+            sideSwitchPoints[i].localPosition = localPos;
+
+            Vector3 localScale = sideSwitchPoints[i].localScale;
+            localScale.x = Mathf.Abs(localScale.x) * sideMultiplier;
+            sideSwitchPoints[i].localScale = localScale;
         }
     }
 

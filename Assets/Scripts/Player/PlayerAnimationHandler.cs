@@ -72,6 +72,13 @@ public class PlayerAnimationHandler : MonoBehaviour
         animator.SetInteger("ToolMode", mode);
     }
 
+    public void Footstep()
+    {
+        if (InputManager.Movement.x == 0f || GameMenus.BlocksGameplay) return;
+
+        AudioManager.Play(Sound.Footstep);
+    }
+
     public void ResetAllTriggers()
     {
         animator.ResetTrigger("Shoot");

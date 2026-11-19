@@ -69,11 +69,16 @@ public class PauseMenuController : MonoBehaviour
 
         if (GameManager.Instance.CurrentState == GameState.Playing)
         {
+            if (GameMenus.CloseAll()) return;
+
             GameManager.Instance.SetState(GameState.Paused);
         }
         else if (GameManager.Instance.CurrentState == GameState.Paused)
         {
-            Resume();
+            if (settingsPanel != null && settingsPanel.resolvedStyle.display == DisplayStyle.Flex)
+                CloseSettings();
+            else
+                Resume();
         }
     }
 

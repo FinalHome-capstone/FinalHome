@@ -18,6 +18,8 @@ public class InputManager : MonoBehaviour
     private static bool _jumpReleaseQueued;
     private static float _lastJumpPressedTime = -999f;
 
+    private bool _blockedByMenu;
+
     private void Awake()
     {
         _playerInput = GetComponent<PlayerInput>();
@@ -30,6 +32,7 @@ public class InputManager : MonoBehaviour
 
     private void OnEnable()
     {
+        _blockedByMenu = false;
         _jumpAction.started += OnJumpPressed;
         _jumpAction.canceled += OnJumpReleased;
 
@@ -50,8 +53,33 @@ public class InputManager : MonoBehaviour
 
     private void Update()
     {
+        bool blocked = GameMenus.BlocksGameplay;
+        if (blocked != _blockedByMenu)
+        {
+            _blockedByMenu = blocked;
+            SetGameplayActionsEnabled(!blocked);
+        }
+
         Movement = _moveAction.ReadValue<Vector2>();
         RunIsHeld = _runAction.IsPressed();
+    }
+
+    private void SetGameplayActionsEnabled(bool enabled)
+    {
+        if (enabled)
+        {
+            _moveAction.Enable();
+            _jumpAction.Enable();
+            _runAction.Enable();
+            return;
+        }
+
+        _moveAction.Disable();
+        _jumpAction.Disable();
+        _runAction.Disable();
+
+        JumpIsHeld = false;
+        _jumpPressQueued = false;
     }
 
     private void OnJumpPressed(InputAction.CallbackContext context)

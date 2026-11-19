@@ -28,6 +28,7 @@ public class UISoundPlayer : MonoBehaviour
     [SerializeField, ClipDropdown] AudioClip[] uiKeyRelease;
 
     VisualElement root;
+    VisualElement pressedControl;
     bool pressedWasButton;
     int pressedVariant;
     int escapeVariant;
@@ -53,13 +54,15 @@ public class UISoundPlayer : MonoBehaviour
     {
         var control = FindControl(evt.target);
         if (control == null) return;
+        if (IsInHotbar(control)) return;
 
         if (!control.enabledInHierarchy)
         {
-            AudioManager.Instance.PlaySfx("Error");
+            AudioManager.Play(Sound.Error);
             return;
         }
 
+        pressedControl = control;
         pressedWasButton = IsBlueOrRed(control);
         releasePending = true;
 
@@ -81,11 +84,38 @@ public class UISoundPlayer : MonoBehaviour
         if (!releasePending) return;
 
         var mouse = Mouse.current;
-        if (mouse != null && !mouse.leftButton.isPressed)
+        if (mouse == null) return;
+
+        if (!mouse.leftButton.isPressed)
         {
             releasePending = false;
+            pressedControl = null;
             Play(pressedWasButton ? Variant(uiKeyRelease, pressedVariant) : uiMouseRelease);
         }
+        else if (!IsShown(pressedControl))
+        {
+            releasePending = false;
+            pressedControl = null;
+        }
+        else if (!IsPointerOver(pressedControl, mouse.position.ReadValue()))
+        {
+            releasePending = false;
+            pressedControl = null;
+            AudioManager.Play(Sound.Error);
+        }
+    }
+
+    static bool IsShown(VisualElement element)
+    {
+        return element != null && element.panel != null && element.visible
+            && element.resolvedStyle.display != DisplayStyle.None
+            && element.worldBound.width > 0f;
+    }
+
+    static bool IsPointerOver(VisualElement element, Vector2 mouse)
+    {
+        var screen = new Vector2(mouse.x, Screen.height - mouse.y);
+        return element.worldBound.Contains(RuntimePanelUtils.ScreenToPanel(element.panel, screen));
     }
 
     void PlayEscapeSounds()
@@ -112,7 +142,13 @@ public class UISoundPlayer : MonoBehaviour
         Play(IsBlueOrRed(control) ? Variant(uiKeyPress, RandomIndex(uiKeyPress)) : uiMousePress);
     }
 
-    void OnNavigate(NavigationMoveEvent evt) => Play(uiSelect);
+    void OnNavigate(NavigationMoveEvent evt)
+    {
+        if (GameManager.Instance.CurrentState == GameState.Playing) return;
+        if (evt.target is not VisualElement target || target.focusController?.focusedElement == null) return;
+
+        Play(uiSelect);
+    }
 
     static VisualElement FindControl(IEventHandler target)
     {
@@ -124,6 +160,14 @@ public class UISoundPlayer : MonoBehaviour
             element = element.parent;
         }
         return null;
+    }
+
+    static bool IsInHotbar(VisualElement element)
+    {
+        for (var e = element; e != null; e = e.parent)
+            if (e.name == "hotbar") return true;
+
+        return false;
     }
 
     static bool IsBlueOrRed(VisualElement element)

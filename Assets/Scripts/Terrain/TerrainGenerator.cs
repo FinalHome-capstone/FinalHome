@@ -77,6 +77,8 @@ public class TerrainGenerator : MonoBehaviour
 
     const int MAX_HEIGHT = 600;
 
+    const float PLAYER_SPAWN_Y = MAX_HEIGHT + 0.2f;
+
     const int MAPSIZE_X = 600;
     const int MAPSIZE_Y = MAX_HEIGHT+50;
 
@@ -104,9 +106,106 @@ public class TerrainGenerator : MonoBehaviour
            GenerateTerrain();
 
             if(tilemap != null)
+            {
                 ShowChunk();
+                PlacePlayerOnSurface();
+            }
 
     }
+
+    const float PLAYER_SPAWN_CLEARANCE = 0.05f;
+
+    void PlacePlayerOnSurface()
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+            if (player == null)
+                return;
+
+            RebuildGroundCollider();
+
+            Rigidbody2D body = player.GetComponent<Rigidbody2D>();
+
+            Vector3 position = new Vector3(player.transform.position.x, PLAYER_SPAWN_Y, player.transform.position.z);
+            MovePlayer(player, body, position);
+
+            if (TryGetPlayerFeet(player, out float feetBottom, out float feetLeft, out float feetRight)
+                && TryGetSurfaceY(feetLeft, feetRight, out float surfaceY))
+            {
+                position.y += surfaceY + PLAYER_SPAWN_CLEARANCE - feetBottom;
+                MovePlayer(player, body, position);
+            }
+        }
+
+    void RebuildGroundCollider()
+        {
+            TilemapCollider2D tilemapCollider = tilemap.GetComponent<TilemapCollider2D>();
+            if (tilemapCollider != null)
+                tilemapCollider.ProcessTilemapChanges();
+
+            CompositeCollider2D composite = tilemap.GetComponent<CompositeCollider2D>();
+            if (composite != null)
+                composite.GenerateGeometry();
+
+            Physics2D.SyncTransforms();
+        }
+
+    static void MovePlayer(GameObject player, Rigidbody2D body, Vector3 position)
+        {
+            player.transform.position = position;
+
+            if (body != null)
+            {
+                body.position = position;
+                body.linearVelocity = Vector2.zero;
+            }
+
+            Physics2D.SyncTransforms();
+        }
+
+    static bool TryGetPlayerFeet(GameObject player, out float bottom, out float left, out float right)
+        {
+            bottom = float.MaxValue;
+            left = float.MaxValue;
+            right = float.MinValue;
+
+            foreach (Collider2D collider in player.GetComponentsInChildren<Collider2D>())
+            {
+                if (!collider.enabled || collider.isTrigger)
+                    continue;
+
+                Bounds bounds = collider.bounds;
+                bottom = Mathf.Min(bottom, bounds.min.y);
+                left = Mathf.Min(left, bounds.min.x);
+                right = Mathf.Max(right, bounds.max.x);
+            }
+
+            return bottom != float.MaxValue;
+        }
+
+    bool TryGetSurfaceY(float left, float right, out float surfaceY)
+        {
+            surfaceY = float.MinValue;
+
+            int firstColumn = tilemap.WorldToCell(new Vector3(left, 0f, 0f)).x;
+            int lastColumn = tilemap.WorldToCell(new Vector3(right, 0f, 0f)).x;
+            BoundsInt cells = tilemap.cellBounds;
+
+            for (int x = firstColumn; x <= lastColumn; x++)
+            {
+                for (int y = cells.yMax - 1; y >= cells.yMin; y--)
+                {
+                    if (!tilemap.HasTile(new Vector3Int(x, y, 0)))
+                        continue;
+
+                    float top = tilemap.CellToWorld(new Vector3Int(x, y + 1, 0)).y;
+                    surfaceY = Mathf.Max(surfaceY, top);
+                    break;
+                }
+            }
+
+            return surfaceY != float.MinValue;
+        }
 
     public Chunk.Chunk getChunk()
         {

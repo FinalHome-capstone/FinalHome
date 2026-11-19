@@ -12,6 +12,7 @@ public class PlayerRaycastMining : MonoBehaviour
     
     [Header("Pickaxe viusal")]
     [SerializeField] private Transform pickaxePivot;
+    [SerializeField] private GameObject pickaxeSpriteObject;
 
     [Header("Mining settings")]
     [SerializeField] private LayerMask mineableLayer;
@@ -20,15 +21,23 @@ public class PlayerRaycastMining : MonoBehaviour
     [SerializeField] private float swingDuration = 0.2f;
     [SerializeField] private float swingAngle = 55f;
 
+    [Header("Sounds")]
+    [SerializeField] private string[] stoneTileNames = { "StoneTile", "CopperTile", "IronOreTile" };
+
     [Header("Enemy Damage")]
     [SerializeField] private int pickaxeDamage = 1;
 
     private PlayerAnimationHandler playerAnimation;
 
     private bool isMining;
+    private Quaternion pickaxeRestRotation = Quaternion.identity;
 
     private void Start()
     {
+        if (pickaxePivot != null)
+        {
+            pickaxeRestRotation = pickaxePivot.localRotation;
+        }
         playerAnimation = GetComponentInChildren<PlayerAnimationHandler>();
         if (miningOrigin == null) miningOrigin = transform;
         if (mainCamera == null) mainCamera = Camera.main;
@@ -38,7 +47,7 @@ public class PlayerRaycastMining : MonoBehaviour
     {
         if (PlayerToolModeController.CurrentMode != PlayerToolMode.Mine) return;
         if (Mouse.current == null) return;
-        if (Mouse.current.leftButton.wasPressedThisFrame && !isMining && !UIPointer.IsOverUI)
+        if (Mouse.current.leftButton.wasPressedThisFrame && !isMining && !UIPointer.IsOverUI && !GameMenus.BlocksGameplay)
         {
             StartCoroutine(Mine());
         }
@@ -82,6 +91,11 @@ public class PlayerRaycastMining : MonoBehaviour
             playerAnimation.PlayMine();
         }
 
+        if (pickaxeSpriteObject != null)
+        {
+            pickaxeSpriteObject.SetActive(false);
+        }
+
         yield return StartCoroutine(SwingPickaxe(direction));
 
         // Check enemy FIRST before trying tilemap
@@ -94,6 +108,7 @@ public class PlayerRaycastMining : MonoBehaviour
 
             yield return new WaitForSeconds(miningCoolDown);
 
+            RestPickaxe();
             isMining = false;
             yield break;
         }
@@ -102,13 +117,21 @@ public class PlayerRaycastMining : MonoBehaviour
             // Step slightly into the surface we hit, so we get the tile and not the empty cell beside it
             Vector3Int cell = mineableTilemap.WorldToCell(hit.point - hit.normal * cellSize * 0.2f);
 
-            if (mineableTilemap.GetTile(cell) != null)
+            TileBase tile = mineableTilemap.GetTile(cell);
+            if (tile != null)
             {
+                bool isStone = System.Array.IndexOf(stoneTileNames, tile.name) >= 0;
                 mineableTilemap.SetTile(cell, null);
+                AudioManager.Play(isStone ? Sound.Stone : Sound.Dig);
+
+                if (PlayerInventory.Instance != null)
+                    PlayerInventory.Instance.CollectTile(tile.name);
             }
         }
 
         yield return new WaitForSeconds(miningCoolDown);
+
+        RestPickaxe();
         isMining = false;
 
         ////Gets the actual tiel instead of collider
@@ -146,6 +169,19 @@ public class PlayerRaycastMining : MonoBehaviour
         //yield return new WaitForSeconds(miningCoolDown);
 
         //isMining = false;
+    }
+
+    private void RestPickaxe()
+    {
+        if (pickaxePivot != null)
+        {
+            pickaxePivot.localRotation = pickaxeRestRotation;
+        }
+
+        if (pickaxeSpriteObject != null)
+        {
+            pickaxeSpriteObject.SetActive(PlayerToolModeController.CurrentMode == PlayerToolMode.Mine);
+        }
     }
 
     private IEnumerator SwingPickaxe(Vector2 direction)

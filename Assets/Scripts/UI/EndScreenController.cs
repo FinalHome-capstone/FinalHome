@@ -72,6 +72,15 @@ public class EndScreenController : MonoBehaviour
 
     private void OnStateChanged(GameState state)
     {
+        if (state == GameState.Win)
+        {
+            AudioManager.Play(Sound.Victory);
+        }
+        else if (state == GameState.Death)
+        {
+            AudioManager.Play(Sound.GameOver);
+        }
+
         if (winPanel != null)
         {
             winPanel.style.display = state == GameState.Win ? DisplayStyle.Flex : DisplayStyle.None;

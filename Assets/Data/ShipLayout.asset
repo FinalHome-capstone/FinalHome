@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80dedcb2de3f4bb396066f50725a3c7d, type: 3}
+  m_Name: ShipLayout
+  m_EditorClassIdentifier:
+  slots:
+  - id: turret_l
+    label: Turret Bay
+    kind: 2
+    position: {x: 4, y: 0}
+    size: {x: 2, y: 1}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+  - id: turret_r
+    label: Turret Bay
+    kind: 2
+    position: {x: 8, y: 0}
+    size: {x: 2, y: 1}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+  - id: antenna
+    label: Antenna
+    kind: 3
+    position: {x: 1, y: 0}
+    size: {x: 2, y: 1}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+  - id: command
+    label: Command Deck
+    kind: 0
+    position: {x: 4, y: 1}
+    size: {x: 6, y: 1}
+    startingRoom: {fileID: 11400000, guid: 17090f048b0342b4ba4edad89f970f9a, type: 2}
+    startingDamage: 0
+  - id: battery
+    label: Battery
+    kind: 4
+    position: {x: 11, y: 0}
+    size: {x: 2, y: 1}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+  - id: room_l
+    label: Add Room
+    kind: 1
+    position: {x: 0, y: 1}
+    size: {x: 3, y: 3}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+  - id: main
+    label: Main Deck
+    kind: 0
+    position: {x: 4, y: 2}
+    size: {x: 6, y: 3}
+    startingRoom: {fileID: 11400000, guid: 80b86c52b9684f0aa9d02d82318cbfdc, type: 2}
+    startingDamage: 0.45
+  - id: room_r
+    label: Add Room
+    kind: 1
+    position: {x: 11, y: 1}
+    size: {x: 3, y: 3}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+  - id: thruster_l
+    label: L Thruster
+    kind: 5
+    position: {x: 1, y: 7}
+    size: {x: 2, y: 1}
+    startingRoom: {fileID: 11400000, guid: d85cd7ac64004b8c99a97cac6579215d, type: 2}
+    startingDamage: 0
+  - id: thruster_r
+    label: R Thruster
+    kind: 5
+    position: {x: 11, y: 7}
+    size: {x: 2, y: 1}
+    startingRoom: {fileID: 11400000, guid: d85cd7ac64004b8c99a97cac6579215d, type: 2}
+    startingDamage: 0.3
+  - id: room_l2
+    label: Add Room
+    kind: 1
+    position: {x: 0, y: 4}
+    size: {x: 3, y: 3}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+    requires: []
+  - id: room_r2
+    label: Add Room
+    kind: 1
+    position: {x: 11, y: 4}
+    size: {x: 3, y: 3}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+    requires: []
+  - id: room_lower
+    label: Add Room
+    kind: 1
+    position: {x: 4, y: 5}
+    size: {x: 6, y: 2}
+    startingRoom: {fileID: 0}
+    startingDamage: 0
+    requires: []
+  buildableRooms:
+  - {fileID: 11400000, guid: 3efa813b1e2b4207bcaa1343f0354569, type: 2}
+  - {fileID: 11400000, guid: 38ab757945cb46ccbe757f7ee1245523, type: 2}
+  - {fileID: 11400000, guid: f377db58e0e241628bce662908ffe5d1, type: 2}
+  - {fileID: 11400000, guid: 2439fd4630ef471e8a81551eccfbdaf6, type: 2}
+  - {fileID: 11400000, guid: c6e7ed4015bd407191c37385fdf4f79c, type: 2}
+  - {fileID: 11400000, guid: 780df194acb447c0b6fca109f0e1a22a, type: 2}
+  - {fileID: 11400000, guid: 5b9e793dc9db4e4489758ae021af94d7, type: 2}
+  - {fileID: 11400000, guid: 11313e937def431fa501b2b05689c953, type: 2}

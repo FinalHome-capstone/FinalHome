@@ -7,7 +7,7 @@ public class EnemySlime : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Rigidbody2D rb;
-    [SerializeField] private Collider2D slimeCollider;
+    private Collider2D slimeCollider;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2f;
@@ -31,8 +31,6 @@ public class EnemySlime : MonoBehaviour
     [SerializeField] private float deathDestroyDelay = 0.6f;
 
 
-    private static readonly string[] hitSounds = { "EnemyHit1", "EnemyHit2", "EnemyHit3" };
-
     private const float StepInterval = 0.45f;
 
     private float nextStepTime;
@@ -42,6 +40,7 @@ public class EnemySlime : MonoBehaviour
     private bool isDead;
 
     private Coroutine knockbackCoroutine;
+    private Collider2D[] playerColliders;
 
     private void Awake()
     {
@@ -75,8 +74,9 @@ public class EnemySlime : MonoBehaviour
         }
 
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+        float edgeDistance = EdgeDistanceToPlayer(distanceToPlayer);
 
-        if (distanceToPlayer <= detectionRange && distanceToPlayer > stopDistance)
+        if (distanceToPlayer <= detectionRange && edgeDistance > stopDistance)
         {
             MoveTowardPlayer();
         }
@@ -85,10 +85,37 @@ public class EnemySlime : MonoBehaviour
             StopMoving();
         }
 
-        if (distanceToPlayer <= attackRange &&  Time.time >= nextAttackTime)
+        if (edgeDistance <= attackRange && Time.time >= nextAttackTime)
         {
             AttackPlayer();
-        }   
+        }
+    }
+
+    private float EdgeDistanceToPlayer(float centerDistance)
+    {
+        if (slimeCollider == null)
+        {
+            return centerDistance;
+        }
+
+        if (playerColliders == null)
+        {
+            playerColliders = player.GetComponentsInChildren<Collider2D>();
+        }
+
+        float closest = float.MaxValue;
+
+        foreach (Collider2D playerCollider in playerColliders)
+        {
+            if (playerCollider == null || !playerCollider.enabled || playerCollider.isTrigger)
+            {
+                continue;
+            }
+
+            closest = Mathf.Min(closest, slimeCollider.Distance(playerCollider).distance);
+        }
+
+        return closest == float.MaxValue ? centerDistance : closest;
     }
 
     private void MoveTowardPlayer()
@@ -100,7 +127,7 @@ public class EnemySlime : MonoBehaviour
         if (Mathf.Abs(rb.linearVelocity.y) < 0.1f && Time.time >= nextStepTime)
         {
             nextStepTime = Time.time + StepInterval;
-            AudioManager.Instance.PlaySfx("Step");
+            AudioManager.Play(Sound.SlimeStep);
         }
 
         animator.SetBool("isMoving", true);
@@ -155,7 +182,7 @@ public class EnemySlime : MonoBehaviour
 
         currentHealth -= damageAmount;
 
-        AudioManager.Instance.PlayRandomSfx(hitSounds);
+        AudioManager.Play(Sound.EnemyHit);
 
         Debug.Log("Slime took damage. Health: " + currentHealth);
 

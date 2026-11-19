@@ -29,15 +29,12 @@ public class PlayerHealth : MonoBehaviour
 
     // fixing player endless fall issue
     [SerializeField] private float fallLimitY = -20f;
-    [SerializeField] private string menuSceneName = "Menu";
 
     private void Update()
     {
         if (isDead || transform.position.y >= fallLimitY) return;
 
-        isDead = true;
-        GameManager.Instance.SetState(GameState.Menu);
-        UnityEngine.SceneManagement.SceneManager.LoadScene(menuSceneName);
+        Die();
     }
 
     public void TakeDamage(int damange, Vector2 attackerPosition)
@@ -51,6 +48,8 @@ public class PlayerHealth : MonoBehaviour
         }
 
         nextTimeCanTakeDamage = Time.time + damageInvincibilityTime;
+
+        AudioManager.Play(Sound.PlayerDamage);
 
         currentHealth -= damange;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
@@ -92,6 +91,7 @@ public class PlayerHealth : MonoBehaviour
     {
         isDead = true;
         Debug.Log("Player Died");
+        GameManager.Instance.SetState(GameState.Death);
         Destroy(gameObject);
     }
 }

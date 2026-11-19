@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6100000000000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6100000000000000002}
+  - component: {fileID: 6100000000000000003}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6100000000000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6100000000000000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6100000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6100000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca96b67f867af8d49839056c80261e0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  mixer: {fileID: 24100000, guid: 94fb6584e1d56d94f86d7c365ab6e585, type: 2}
+  voiceCount: 8
+  sounds:
+  - name: Jump
+    sound: 0
+    clips:
+    - {fileID: 8300000, guid: e35a1e7c93b4f4d28a6c000000000067, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: Land
+    sound: 1
+    clips:
+    - {fileID: 8300000, guid: e45a1e7c93b4f4d28a6c000000000068, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: Footstep
+    sound: 2
+    clips:
+    - {fileID: 8300000, guid: 0d44cf5187960bb499345df2aa8838d9, type: 3}
+    - {fileID: 8300000, guid: 1b1279e0610c19d46a2506c2e5859d17, type: 3}
+    - {fileID: 8300000, guid: 58f1dbf1dcc84b74187ece68a9d1eda3, type: 3}
+    - {fileID: 8300000, guid: e3cdb82c1a561844e89ac907412f7a0e, type: 3}
+    - {fileID: 8300000, guid: e484f02364407dc4eadaf67c2a8699d4, type: 3}
+    - {fileID: 8300000, guid: 1db950d4b289f094f94421794c5dbb8f, type: 3}
+    - {fileID: 8300000, guid: 6fd92a3f9482d7a45ac383b783f67e94, type: 3}
+    - {fileID: 8300000, guid: 1c5b35ff1a5015a428595a83965e9226, type: 3}
+    minVolume: 0.35
+    maxVolume: 0.5
+    minPitch: 0.9
+    maxPitch: 1.369
+  - name: PlayerDamage
+    sound: 3
+    clips:
+    - {fileID: 8300000, guid: f15a1e7c93b4f4d28a6c0000000000c9, type: 3}
+    - {fileID: 8300000, guid: f25a1e7c93b4f4d28a6c0000000000ca, type: 3}
+    - {fileID: 8300000, guid: f35a1e7c93b4f4d28a6c0000000000cb, type: 3}
+    - {fileID: 8300000, guid: f45a1e7c93b4f4d28a6c0000000000cc, type: 3}
+    minVolume: 0.8
+    maxVolume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+  - name: Pew
+    sound: 4
+    clips:
+    - {fileID: 8300000, guid: b75a1e7c93b4f4d28a6c0000000001fb, type: 3}
+    minVolume: 0.487
+    maxVolume: 0.697
+    minPitch: 1
+    maxPitch: 1
+  - name: Dig
+    sound: 5
+    clips:
+    - {fileID: 8300000, guid: b25a1e7c93b4f4d28a6c0000000001f6, type: 3}
+    - {fileID: 8300000, guid: b35a1e7c93b4f4d28a6c0000000001f7, type: 3}
+    - {fileID: 8300000, guid: b45a1e7c93b4f4d28a6c0000000001f8, type: 3}
+    - {fileID: 8300000, guid: b55a1e7c93b4f4d28a6c0000000001f9, type: 3}
+    - {fileID: 8300000, guid: b65a1e7c93b4f4d28a6c0000000001fa, type: 3}
+    minVolume: 0.8
+    maxVolume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+  - name: Stone
+    sound: 6
+    clips:
+    - {fileID: 8300000, guid: b45a1e7c93b4f4d28a6c000000000202, type: 3}
+    - {fileID: 8300000, guid: b55a1e7c93b4f4d28a6c000000000203, type: 3}
+    - {fileID: 8300000, guid: b65a1e7c93b4f4d28a6c000000000204, type: 3}
+    - {fileID: 8300000, guid: b75a1e7c93b4f4d28a6c000000000205, type: 3}
+    minVolume: 0.8
+    maxVolume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+  - name: EnemyHit
+    sound: 7
+    clips:
+    - {fileID: 8300000, guid: a25a1e7c93b4f4d28a6c00000000012e, type: 3}
+    - {fileID: 8300000, guid: a35a1e7c93b4f4d28a6c00000000012f, type: 3}
+    - {fileID: 8300000, guid: a45a1e7c93b4f4d28a6c000000000130, type: 3}
+    minVolume: 0.8
+    maxVolume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+  - name: SlimeStep
+    sound: 8
+    clips:
+    - {fileID: 8300000, guid: f6edc3e8b40092547ae287a27f8838aa, type: 3}
+    minVolume: 0.231
+    maxVolume: 0.4
+    minPitch: 0.885
+    maxPitch: 1.946
+  - name: Building
+    sound: 9
+    clips:
+    - {fileID: 8300000, guid: a15a1e7c93b4f4d28a6c00000000012d, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: Error
+    sound: 10
+    clips:
+    - {fileID: 8300000, guid: a55a1e7c93b4f4d28a6c000000000131, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: HotbarSwitch
+    sound: 11
+    clips:
+    - {fileID: 8300000, guid: 6880b07c87309464e895362c2400203f, type: 3}
+    minVolume: 0.785
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1.592
+  - name: ToolsOpen
+    sound: 12
+    clips:
+    - {fileID: 8300000, guid: a85a1e7c93b4f4d28a6c000000000134, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: ToolsClose
+    sound: 13
+    clips:
+    - {fileID: 8300000, guid: a75a1e7c93b4f4d28a6c000000000133, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: ZipperOpen
+    sound: 14
+    clips:
+    - {fileID: 8300000, guid: a05a1e7c93b4f4d28a6c000000000136, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: ZipperClose
+    sound: 15
+    clips:
+    - {fileID: 8300000, guid: a95a1e7c93b4f4d28a6c000000000135, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: ShipImpact
+    sound: 16
+    clips:
+    - {fileID: 8300000, guid: c25a1e7c93b4f4d28a6c000000000702, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: Thunder
+    sound: 17
+    clips:
+    - {fileID: 8300000, guid: b85a1e7c93b4f4d28a6c000000000206, type: 3}
+    - {fileID: 8300000, guid: b95a1e7c93b4f4d28a6c000000000207, type: 3}
+    - {fileID: 8300000, guid: b05a1e7c93b4f4d28a6c000000000208, type: 3}
+    - {fileID: 8300000, guid: b15a1e7c93b4f4d28a6c000000000209, type: 3}
+    minVolume: 0.7
+    maxVolume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+  - name: RainLoop
+    sound: 18
+    clips:
+    - {fileID: 8300000, guid: b25a1e7c93b4f4d28a6c000000000200, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: RumbleLoop
+    sound: 19
+    clips:
+    - {fileID: 8300000, guid: b35a1e7c93b4f4d28a6c000000000201, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: WindLoop
+    sound: 20
+    clips:
+    - {fileID: 8300000, guid: b25a1e7c93b4f4d28a6c00000000020a, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: Ambience
+    sound: 21
+    clips:
+    - {fileID: 8300000, guid: b15a1e7c93b4f4d28a6c0000000001f5, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: Music
+    sound: 22
+    clips:
+    - {fileID: 8300000, guid: c15a1e7c93b4f4d28a6c000000000701, type: 3}
+    minVolume: 0.5
+    maxVolume: 0.5
+    minPitch: 1
+    maxPitch: 1
+  - name: Victory
+    sound: 23
+    clips:
+    - {fileID: 8300000, guid: b75a1e7c93b4f4d28a6c0000000001fb, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: GameOver
+    sound: 24
+    clips:
+    - {fileID: 8300000, guid: f15a1e7c93b4f4d28a6c0000000000c9, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: RoomBuilt
+    sound: 25
+    clips:
+    - {fileID: 8300000, guid: a15a1e7c93b4f4d28a6c00000000012d, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1
+    maxPitch: 1
+  - name: RoomRepaired
+    sound: 26
+    clips:
+    - {fileID: 8300000, guid: a15a1e7c93b4f4d28a6c00000000012d, type: 3}
+    minVolume: 1
+    maxVolume: 1
+    minPitch: 1.1
+    maxPitch: 1.2

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public enum PlayerToolMode
 {
@@ -21,7 +20,7 @@ public class PlayerToolModeController : MonoBehaviour
     [SerializeField] private PlayerAnimationHandler animator;
 
     [Header("Starting Mode")]
-    [SerializeField] private PlayerToolMode startingMode = PlayerToolMode.Mine;
+    [SerializeField] private PlayerToolMode startingMode = PlayerToolMode.Shoot;
 
     private void Awake()
     {
@@ -29,28 +28,11 @@ public class PlayerToolModeController : MonoBehaviour
         {
             animator = GetComponentInChildren<PlayerAnimationHandler>();
         }
-
-        SetMode(startingMode);
     }
 
-    private void Update()
+    private void Start()
     {
-        if (Keyboard.current == null) return;
-
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
-        {
-            SetMode(PlayerToolMode.Mine);
-        }
-
-        if (Keyboard.current.digit2Key.wasPressedThisFrame)
-        {
-            SetMode(PlayerToolMode.Shoot);
-        }
-
-        if (Keyboard.current.digit3Key.wasPressedThisFrame)
-        {
-            SetMode(PlayerToolMode.Empty);
-        }
+        SetMode(startingMode);
     }
 
     // Changed from private to public so the hotbar can call it

@@ -19,8 +19,14 @@ GameObject:
   - component: {fileID: 4100000000000000001}
   - component: {fileID: 4100000000000000002}
   - component: {fileID: 4100000000000000003}
-  - component: {fileID: 4100000000000000004}
   - component: {fileID: 4100000000000000005}
+  - component: {fileID: 4100000000000000006}
+  - component: {fileID: 4100000000000000007}
+  - component: {fileID: 4100000000000000008}
+  - component: {fileID: 4100000000000000009}
+  - component: {fileID: 4100000000000000010}
+  - component: {fileID: 4100000000000000011}
+  - component: {fileID: 4100000000000000012}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -128,6 +134,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d1d6c4e0f151ec4aab461d646238865, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CraftingPanel
+  recipes:
+  - {fileID: 11400000, guid: e38b650275194010ba4479d35f95e586, type: 2}
+  - {fileID: 11400000, guid: 4bb095e2eef847b5b55f8593265a8387, type: 2}
+  - {fileID: 11400000, guid: b07bea9b2a5c4017aed021560fd015b6, type: 2}
+  - {fileID: 11400000, guid: 7b18c380455e4482b8348ab56f0845ec, type: 2}
+  - {fileID: 11400000, guid: 7fc18596d3c84783a93e0e906f2fc170, type: 2}
+  - {fileID: 11400000, guid: 454474489ff34e18856c60a2989c6d19, type: 2}
+  - {fileID: 11400000, guid: e9cbafe637a54e4483facd297b4e236e, type: 2}
+  - {fileID: 11400000, guid: 5f27fa890f2c4fa79f2ebd496c9d2d24, type: 2}
+  - {fileID: 11400000, guid: cefeddb9a0474987889f9046b93e0a35, type: 2}
+  - {fileID: 11400000, guid: 207e76569c19412fa127ee3972b20ac6, type: 2}
+  - {fileID: 11400000, guid: dce41348a088472f82691f1a37d2b304, type: 2}
+  - {fileID: 11400000, guid: db76b41be9294ea3b8190da330d1c64a, type: 2}
+  - {fileID: 11400000, guid: 9fcb252a774e480ea83731a2f91e4e2e, type: 2}
 --- !u!114 &7978071336943586650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,19 +195,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b27e5a0d9c1f4863a4d7e2b8c6f10d35, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipPlanPanel
---- !u!114 &4100000000000000004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6732478245275994801}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d19f7c3b5e2a48d6926b0a4e8c1d7f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipDamageScreen
+  m_EditorClassIdentifier: Assembly-CSharp::ShipOverviewPanel
 --- !u!114 &4100000000000000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200,3 +208,151 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a3c9e1d4b7f4258a0e5d2c8f19b3a74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameCursor
+--- !u!114 &4100000000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7edda55cd3f14c0cb15d91c98873bec8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  startingItems:
+  - item: {fileID: 11400000, guid: afc1bba37f4c473ab4a5537628ab0afb, type: 2}
+    amount: 60
+  - item: {fileID: 11400000, guid: 842c243b22b94683b16765cdb629018f, type: 2}
+    amount: 20
+  - item: {fileID: 11400000, guid: 6cb58b1cb41249c198c048837733ce51, type: 2}
+    amount: 30
+  - item: {fileID: 11400000, guid: e55ceb01dff94d05a8360837c0f907e4, type: 2}
+    amount: 10
+  tileDrops:
+  - tileNames:
+    - Rock
+    - StoneTile
+    item: {fileID: 11400000, guid: afc1bba37f4c473ab4a5537628ab0afb, type: 2}
+    amount: 1
+  - tileNames:
+    - Copper
+    - CopperTile
+    item: {fileID: 11400000, guid: 842c243b22b94683b16765cdb629018f, type: 2}
+    amount: 1
+  - tileNames:
+    - Iron
+    - IronOreTile
+    item: {fileID: 11400000, guid: 6cb58b1cb41249c198c048837733ce51, type: 2}
+    amount: 1
+  - tileNames:
+    - Steel
+    - SteelTile
+    item: {fileID: 11400000, guid: e55ceb01dff94d05a8360837c0f907e4, type: 2}
+    amount: 1
+  - tileNames:
+    - AllumOreTile
+    item: {fileID: 11400000, guid: 4843a70fc919476095fbd178363ebc54, type: 2}
+    amount: 1
+  - tileNames:
+    - ZincOreTile
+    item: {fileID: 11400000, guid: 2bf512d058bf48ef859cf2f7a9bf8f38, type: 2}
+    amount: 1
+  - tileNames:
+    - LithiumOreTile
+    item: {fileID: 11400000, guid: dcbd2d286b3b48ee9ba6711208727a59, type: 2}
+    amount: 1
+--- !u!114 &4100000000000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c634f37252684c58963d21e74ab68015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CraftingController
+--- !u!114 &4100000000000000008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f836199a2886427ab2f80f08e60d13bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipState
+  layout: {fileID: 11400000, guid: 58b70f4281e2401697ab8238ac63dfdc, type: 2}
+--- !u!114 &4100000000000000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f1938fb8c8a4d728318b10e71697ec3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupPopups
+--- !u!114 &4100000000000000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d04a5a216df5404b846f0513fb179af7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DebugItemMenu
+  allowInReleaseBuilds: 0
+  items:
+  - {fileID: 11400000, guid: afc1bba37f4c473ab4a5537628ab0afb, type: 2}
+  - {fileID: 11400000, guid: 842c243b22b94683b16765cdb629018f, type: 2}
+  - {fileID: 11400000, guid: 6cb58b1cb41249c198c048837733ce51, type: 2}
+  - {fileID: 11400000, guid: e55ceb01dff94d05a8360837c0f907e4, type: 2}
+  - {fileID: 11400000, guid: 6d531cb75bbd48c49c6ca0f5adf248d3, type: 2}
+  - {fileID: 11400000, guid: 5cc80ff38bcd42b088e98c7e970e320c, type: 2}
+  - {fileID: 11400000, guid: 4843a70fc919476095fbd178363ebc54, type: 2}
+  - {fileID: 11400000, guid: 2bf512d058bf48ef859cf2f7a9bf8f38, type: 2}
+  - {fileID: 11400000, guid: dcbd2d286b3b48ee9ba6711208727a59, type: 2}
+  - {fileID: 11400000, guid: fcfa9162176a4e22a7ee838bee9e1a61, type: 2}
+  - {fileID: 11400000, guid: 061930c9b1124177bc4bfcd9a8ee81cc, type: 2}
+  - {fileID: 11400000, guid: 4a59bf69b3ce465fb8b9d90ffdbeadf1, type: 2}
+  - {fileID: 11400000, guid: 2f41de46e8ba42e0886eaee50f78a2c6, type: 2}
+  - {fileID: 11400000, guid: 88e134385b274e8b9790127163c8b62a, type: 2}
+  - {fileID: 11400000, guid: d5f89cec5f6546cd8df68c08fcd18c7c, type: 2}
+  - {fileID: 11400000, guid: d382b1131b3a4c2aab007e421214893d, type: 2}
+  - {fileID: 11400000, guid: 124c2d7e57fe45718240cf23402b8078, type: 2}
+  - {fileID: 11400000, guid: cf353f8c191a4f18849aeda32ad40f48, type: 2}
+  - {fileID: 11400000, guid: 58d279a0e2c94332bef7c692e1e12d68, type: 2}
+--- !u!114 &4100000000000000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 898ccc3dd2b3471db19d8ce57218e49e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CraftFlyEffect
+--- !u!114 &4100000000000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6732478245275994801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 825d98fc7c9447f38f5228dd28864e66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaunchButtonEffect

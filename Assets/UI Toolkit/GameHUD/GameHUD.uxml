@@ -41,37 +41,24 @@
 
         <ui:Label text="CO2 detected! Tether invalid! Requires CO2 to O2 converter!" name="co2-warning" class="co2-warning" picking-mode="Ignore" style="display: none;" />
 
-        <ui:VisualElement name="plan-panel" class="plan-panel panel-anim slide-left panel-hidden" picking-mode="Ignore" style="display: none;">
-            <ui:VisualElement class="craft-box plan-list-box">
-                <ui:Label text="Plans" class="detail-header" />
-                <ui:ScrollView name="plan-list" class="plan-list" />
-            </ui:VisualElement>
-            <ui:VisualElement name="plan-detail" class="craft-box plan-detail">
-                <ui:Label name="plan-name" class="detail-header" />
-                <ui:Label text="Requirements" class="detail-header" />
-                <ui:VisualElement name="plan-requirements" class="plan-requirements" />
-                <ui:Button text="PLACE" name="place-button" class="craft-button plan-place" />
-            </ui:VisualElement>
-        </ui:VisualElement>
-
         <ui:Label name="hotbar-label" class="hotbar-label" picking-mode="Ignore" />
 
         <ui:VisualElement name="hotbar" class="hotbar" />
 
-        <ui:Button text="Build" name="build-toggle" class="build-toggle" />
-
-        <ui:VisualElement name="inventory-overlay" class="centered-overlay panel-anim slide-up panel-hidden" picking-mode="Ignore" style="display: none;">
-            <ui:VisualElement name="inventory-panel" class="inventory-panel">
-                <ui:ScrollView name="inventory-scroll" class="inventory-scroll">
-                    <ui:VisualElement name="inventory-grid" class="inventory-grid" />
-                </ui:ScrollView>
-            </ui:VisualElement>
-        </ui:VisualElement>
+        <ui:VisualElement name="pickup-layer" class="pickup-layer" picking-mode="Ignore" />
 
         <ui:Label text="Press E to craft" name="interact-hint" class="interact-hint" picking-mode="Ignore" style="display: none;" />
+        <ui:Label text="[E] to view ship" name="ship-hint" class="ship-hint" picking-mode="Ignore" style="display: none;" />
 
         <ui:VisualElement name="crafting-overlay" class="centered-overlay panel-anim slide-up panel-hidden" picking-mode="Ignore" style="display: none;">
             <ui:VisualElement name="crafting-screen" class="crafting-screen" picking-mode="Ignore">
+                <ui:VisualElement name="inventory-panel" class="craft-box inventory-panel">
+                    <ui:Label text="Inventory" class="detail-header" />
+                    <ui:ScrollView name="inventory-scroll" class="inventory-scroll">
+                        <ui:VisualElement name="inventory-grid" class="inventory-grid" />
+                    </ui:ScrollView>
+                </ui:VisualElement>
+
                 <ui:VisualElement class="crafting-left" picking-mode="Ignore">
                     <ui:VisualElement name="craft-tabs" class="craft-tabs" picking-mode="Ignore" />
                     <ui:ScrollView name="recipe-list" class="craft-box recipe-list" />
@@ -87,11 +74,41 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <ui:VisualElement name="damage-overlay" class="overlay-panel panel-anim panel-hidden" style="display: none;">
-            <ui:Label text="Ship Damage" class="overlay-title" />
-            <ui:Label text="Percent of each room damaged" class="overlay-subtitle" />
-            <ui:VisualElement name="damage-map" class="damage-map" />
-            <ui:Button text="Close" name="damage-close-button" class="state-button damage-close" />
+        <ui:VisualElement name="ship-overlay" class="centered-overlay panel-anim slide-up panel-hidden" picking-mode="Ignore" style="display: none;">
+            <ui:VisualElement name="ship-screen" class="ship-screen" picking-mode="Ignore">
+                <ui:VisualElement name="ship-board" class="craft-box ship-board">
+                    <ui:Label text="Ship Overview" class="detail-header" />
+                    <ui:VisualElement name="ship-status" class="ship-status" picking-mode="Ignore">
+                        <ui:Label text="Ship repair" class="ship-status-label" picking-mode="Ignore" />
+                        <ui:VisualElement class="ship-repair-meter" picking-mode="Ignore">
+                            <ui:VisualElement name="ship-repair-fill" class="ship-repair-fill" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="ship-repair-value" text="0%" class="ship-repair-value" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="ship-launch-area" class="ship-launch-area">
+                        <ui:Label name="ship-launch-warning" text="Build and repair every room to 100% to launch" class="ship-launch-warning" picking-mode="Ignore" />
+                        <ui:Button name="ship-launch-button" class="ship-launch-button" style="display: none;">
+                            <ui:VisualElement name="ship-launch-bg" class="ship-launch-bg" picking-mode="Ignore" />
+                            <ui:VisualElement name="ship-launch-face" class="ship-launch-bg ship-launch-face" picking-mode="Ignore" />
+                            <ui:Label text="LAUNCH SHIP" class="ship-launch-text" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="ship-map" class="ship-map" />
+                    <ui:Label text="Click a room to repair it, or a + slot to build" class="ship-muted ship-board-hint" picking-mode="Ignore" />
+                    <ui:VisualElement name="ship-resources" class="ship-resources" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="ship-build-menu" class="craft-box ship-build-menu">
+                    <ui:Label name="ship-build-title" text="Build" class="detail-header" />
+                    <ui:Label name="ship-build-hint" text="Pick a + slot on the ship to see what can go there" class="ship-muted ship-build-hint" />
+                    <ui:ScrollView name="ship-build-list" class="ship-build-list" />
+                    <ui:Button text="Close" name="ship-close-button" class="ship-button ship-close" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="debug-panel" class="debug-panel" style="display: none;">
+            <ui:Label text="Debug: Add Items (F1)" class="detail-header" />
+            <ui:ScrollView name="debug-item-list" class="debug-item-list" />
         </ui:VisualElement>
 
         <ui:VisualElement name="pause-panel" class="overlay-panel" style="display: none;">

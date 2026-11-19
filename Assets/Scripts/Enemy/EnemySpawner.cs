@@ -30,13 +30,20 @@ public class EnemySpawner : MonoBehaviour
 
     private void spawnEnemy()
     {
-        if (enemyPrefabs[0] == null || spawnPoints.Length == 0)
+        if (enemyPrefabs == null || enemyPrefabs.Length == 0 || spawnPoints.Length == 0)
+        {
+            return;
+        }
+
+        GameObject enemyPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+
+        if (enemyPrefab == null)
         {
             return;
         }
 
         int randomIndex = Random.Range(0, spawnPoints.Length);
 
-        Instantiate(enemyPrefabs[0], spawnPoints[randomIndex].position, Quaternion.identity);
+        Instantiate(enemyPrefab, spawnPoints[randomIndex].position, Quaternion.identity);
     }
 }

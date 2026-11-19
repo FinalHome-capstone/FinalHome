@@ -29,6 +29,11 @@ public class PlayerMovement : MonoBehaviour
     private bool _isGrounded;
     private bool _bumpedHead;
     private bool _hasCheckedGround;
+    private float _airTime;
+
+    private const float LandSoundMinAirTime = 0.12f;
+    private const float GroundSnapProbe = 0.05f;
+    private const float GroundSnapThickness = 0.01f;
 
     //jump vars
     public float VerticalVelocity { get; private set; }
@@ -183,6 +188,27 @@ public class PlayerMovement : MonoBehaviour
         #endregion
     }
 
+    private void SnapToGround()
+    {
+        Bounds feet = _feetColl.bounds;
+        Vector2 origin = new Vector2(feet.center.x, feet.min.y + GroundSnapProbe);
+        Vector2 size = new Vector2(feet.size.x, GroundSnapThickness);
+        float maxDistance = GroundSnapProbe + MoveStats.GroundDetectionRayLength * 2f;
+
+        RaycastHit2D hit = Physics2D.BoxCast(origin, size, 0f, Vector2.down, maxDistance, MoveStats.GroundLayer);
+
+        if (hit.collider == null)
+            return;
+
+        float gap = hit.distance + GroundSnapThickness * 0.5f - GroundSnapProbe;
+        float skin = Physics2D.defaultContactOffset;
+
+        if (gap > skin)
+        {
+            _rb.position += Vector2.down * (gap - skin);
+        }
+    }
+
     private void BumpedHead()
     {
         Vector2 boxCastOrigin = new Vector2(_feetColl.bounds.center.x, _bodyColl.bounds.max.y);
@@ -208,8 +234,22 @@ public class PlayerMovement : MonoBehaviour
 
     private void CollissionChecks()
     {
+        bool wasGrounded = _isGrounded;
+
         IsGrounded();
         BumpedHead();
+
+        if (_isGrounded)
+        {
+            if (!wasGrounded && _airTime >= LandSoundMinAirTime)
+                AudioManager.Play(Sound.Land);
+
+            _airTime = 0f;
+        }
+        else
+        {
+            _airTime += Time.fixedDeltaTime;
+        }
 
         _hasCheckedGround = true;
     }
@@ -295,6 +335,8 @@ public class PlayerMovement : MonoBehaviour
         _numberOfJumpsUsed++;
 
         VerticalVelocity = MoveStats.InitialJumpVelocity;
+
+        AudioManager.Play(Sound.Jump);
     }
 
     private void TryJumpCut()
@@ -331,6 +373,7 @@ public class PlayerMovement : MonoBehaviour
         {
             VerticalVelocity = 0f;
             _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, VerticalVelocity);
+            SnapToGround();
             return;
         }
 

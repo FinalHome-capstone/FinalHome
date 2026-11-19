@@ -42,7 +42,7 @@ public class PlayerShooting : MonoBehaviour
         {
             animator.ChangeLibrary("Gun");
         }
-        if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextShootTime && !UIPointer.IsOverUI)
+        if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextShootTime && !UIPointer.IsOverUI && !GameMenus.BlocksGameplay)
         {
             Shoot();
         }
@@ -51,6 +51,7 @@ public class PlayerShooting : MonoBehaviour
     private void Shoot()
     {
         nextShootTime = Time.time + shootCooldown;
+        AudioManager.Play(Sound.Pew);
 
         Vector3 mouseWorld = GetMouseWorldPosition();
         Vector2 direction = ((Vector2)mouseWorld - (Vector2)firePoint.position).normalized;

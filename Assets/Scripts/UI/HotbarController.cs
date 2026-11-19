@@ -74,6 +74,11 @@ public class HotbarController : MonoBehaviour
 
     void Update()
     {
+        if (Slots == null || GameMenus.BlocksGameplay)
+            return;
+
+        SelectFromNumberKeys();
+
         if (Mouse.current == null)
             return;
 
@@ -82,6 +87,28 @@ public class HotbarController : MonoBehaviour
         if (scroll != 0f)
         {
             StepToFilledSlot(scroll > 0f ? -1 : 1);
+        }
+    }
+
+    void SelectFromNumberKeys()
+    {
+        var keyboard = Keyboard.current;
+        if (keyboard == null)
+            return;
+
+        int keyCount = Mathf.Min(Slots.Count, 9);
+
+        for (int i = 0; i < keyCount; i++)
+        {
+            if (!keyboard[Key.Digit1 + i].wasPressedThisFrame)
+                continue;
+
+            if (i != Slots.SelectedIndex)
+            {
+                Slots.Select(i);
+            }
+
+            return;
         }
     }
 
@@ -96,7 +123,6 @@ public class HotbarController : MonoBehaviour
                 continue;
 
             Slots.Select(wrapped);
-            AudioManager.Instance.PlaySfx("HotbarSwitch");
             return;
         }
     }
@@ -107,6 +133,8 @@ public class HotbarController : MonoBehaviour
 
         if (syncingFromToolMode)
             return;
+
+        AudioManager.Play(Sound.HotbarSwitch);
 
         if (!TryFindToolModeController())
         {
