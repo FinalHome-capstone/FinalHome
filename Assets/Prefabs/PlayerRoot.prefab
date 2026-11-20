@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 590493324481015575}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.91, z: 0}
+  m_LocalPosition: {x: 0, y: -0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -298,6 +298,7 @@ MonoBehaviour:
   miningOrigin: {fileID: 6301486270141099847}
   originOffset: {x: 0, y: 1}
   pickaxePivot: {fileID: 6301486270141099847}
+  pickaxeSpriteObject: {fileID: 0}
   mineableLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -305,6 +306,10 @@ MonoBehaviour:
   miningCoolDown: 0.35
   swingDuration: 0.2
   swingAngle: 55
+  stoneTileNames:
+  - StoneTile
+  - CopperTile
+  - IronOreTile
   pickaxeDamage: 1
 --- !u!114 &1884666383873726989
 MonoBehaviour:
@@ -322,7 +327,6 @@ MonoBehaviour:
   damageInvincibilityTime: 0.7
   healthBarDisplay: {fileID: 0}
   fallLimitY: -20
-  menuSceneName: Menu
 --- !u!114 &7118638991406443041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -597,7 +601,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2489119741128755958
 Transform:
   m_ObjectHideFlags: 0

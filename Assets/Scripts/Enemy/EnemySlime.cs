@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections;
 public class EnemySlime : MonoBehaviour
 {
+    [SerializeField] public EnemySpawner enemySpawner;
+
     [Header("References")]
     [SerializeField] private Transform player;
     [SerializeField] private Animator animator;
@@ -244,6 +246,10 @@ public class EnemySlime : MonoBehaviour
             animator.SetTrigger("Death");
         }
 
+        if (enemySpawner != null)
+        {
+            enemySpawner.ReportDeath(transform.position);
+        }
         Destroy(gameObject, deathDestroyDelay);
     }
 }
