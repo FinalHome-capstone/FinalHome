@@ -13,6 +13,8 @@ public class Tile
 
     private double minedPercentage = 0.0;
 
+    private double dark_amb = 0.0;    
+
     public enum TYPE
         {
             GRASS,
@@ -46,7 +48,6 @@ public class Tile
             this.Y = other.Y;
             this.currType = other.currType;
         }
-
 
     public override string ToString()
         {
