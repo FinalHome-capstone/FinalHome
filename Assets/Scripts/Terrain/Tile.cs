@@ -13,8 +13,6 @@ public class Tile
 
     private double minedPercentage = 0.0;
 
-    private double dark_amb = 0.0;    
-
     public enum TYPE
         {
             GRASS,

@@ -9,6 +9,9 @@ public class TilemapCustomTile : TileBase
     //public BLOCK_TYPE currBlockType = BLOCK_TYPE.GRASS;
 
     public Sprite sprite;
+    
+    //Dark amb light
+    public double dark_amb = 0.0;
 
     public override void GetTileData(Vector3Int position, ITilemap tilemap, ref TileData tileData)
     {
