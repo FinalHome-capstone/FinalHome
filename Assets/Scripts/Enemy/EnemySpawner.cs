@@ -1,28 +1,41 @@
 
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class EnemySpawner : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private Transform player;
-    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private Tilemap groundTilemap;
+
+    [Header("Enemy Information")]
     [SerializeField] private GameObject[] enemyPrefabs;
-    //[SerializeField] private Transform[] spawnPoints;
     [SerializeField] private float spawnInterval = 4f; // also in use for death delay
     [SerializeField] private int maxEnemies = 5;
 
     [SerializeField] float minRadius = 12f;
-    [SerializeField] float maxRadius = 40f;
     [SerializeField] float despawnRadius = 50f;
     [SerializeField] float deathAvoidRadius = 1f;
     [SerializeField] float deathAvoidTime = 10f;
 
+    //SpawnPoints
+    [Header("Spawn Points")]
+    [SerializeField] private SpawnPointTrigger spawnPointPrefab;
+    [SerializeField] private int pointSpacing = 6;
+    [SerializeField] private int headroom = 3;
+    [SerializeField] private float pointCooldown = 15f;
+    //[SerializeField] private float triggerRadius = 25f;
+
+
+    //Non Serialized
+    readonly List<SpawnPointTrigger> spawnPoints = new();
     readonly List<GameObject> aliveEnemies = new();
     readonly List<(Vector2 pos, float time)> recentDeaths = new();
 
     private Camera mainCamera;
-
     private float nextSpawnTime;
+    bool pointsBuilt;
 
     private void Start()
     {
@@ -43,6 +56,12 @@ public class EnemySpawner : MonoBehaviour
 
     private void Update()
     {
+        if (!pointsBuilt)
+        {
+            BuildSpawnPoints();
+            if (!pointsBuilt) return;
+        }
+
         if (player == null)
         {
             return;
@@ -51,46 +70,23 @@ public class EnemySpawner : MonoBehaviour
         CleanAliveList();
         CleanRecentDeaths();
         DespawnFarEnemies();
-
-        if (Time.time < nextSpawnTime)
-        {
-            return;
-        }
-
-        if (aliveEnemies.Count >= maxEnemies)
-        {
-            nextSpawnTime = Mathf.Max(nextSpawnTime, Time.time + spawnInterval);
-            return;
-        }
-        SpawnEnemy();
-
-        nextSpawnTime = Time.time + spawnInterval;
     }
 
-    private void SpawnEnemy()
+    //--------Enemy-----------
+    private GameObject SpawnEnemyAt(Vector2 spawnPosition)
     {
-        int maxSpawnAttempt = 5;
         if (enemyPrefabs == null || enemyPrefabs.Length == 0)
         {
             Debug.Log("Error: no enemy prefab list");
-            return;
+            return null;
         }
 
-        GameObject enemyPrefab = ChooseEnemy();
-
+        GameObject enemyPrefab = ChooseEnemy(spawnPosition);
         if (enemyPrefab == null)
         {
             Debug.Log("Error: no enemy prefab chosen");
-            return;
+            return null;
         }
-        Vector2 spawnPosition = FindSpawnPoint(maxSpawnAttempt);
-        if (spawnPosition == Vector2.zero)
-        {
-            Debug.Log("Error: no position");
-            return; 
-        }
-
-        //int randomIndex = Random.Range(0, spawnPoints.Length);
 
         GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         aliveEnemies.Add(enemy);
@@ -106,8 +102,22 @@ public class EnemySpawner : MonoBehaviour
         {
             golem.enemySpawner = this;
         }
-    }
 
+        return enemy;
+    }
+    private GameObject ChooseEnemy(Vector2 spawnPosition)
+    {
+        GameObject enemyPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+        if (spawnPosition.y < 400)
+        {
+            enemyPrefab = enemyPrefabs[1];
+        }
+        else
+        {
+            enemyPrefab = enemyPrefabs[0];
+        }
+        return enemyPrefab;
+    }
     private void CleanAliveList()
     {
         for (int i = aliveEnemies.Count - 1; i >= 0; i--)
@@ -135,40 +145,6 @@ public class EnemySpawner : MonoBehaviour
     {
         recentDeaths.Add((pos,Time.time));
         nextSpawnTime = Mathf.Max(nextSpawnTime, Time.time + spawnInterval);
-    }
-
-    private Vector2 FindSpawnPoint(int tries)
-    {
-        Vector2 playerPos = player.position;
-
-        Vector2 direction, candidate;
-        float distance;
-
-        for(int i =0; i < tries; i++)
-        {
-            direction = Random.insideUnitCircle.normalized;
-            distance = Random.Range(minRadius, maxRadius);
-            candidate = playerPos + direction * distance;
-
-            if (Physics2D.OverlapCircle(candidate, deathAvoidRadius, groundLayer) != null)
-            {
-                continue;
-            }
-
-            if (IsOnScreen(candidate))
-            {
-                continue;
-            }
-
-            if (IsNearRecentDeath(candidate))
-            {
-                continue;
-            }
-
-            return candidate;
-        }
-        
-        return Vector2.zero;
     }
 
     private bool IsOnScreen(Vector2 position)
@@ -211,17 +187,82 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    private GameObject ChooseEnemy()
+    //--------Points-----------
+    private void BuildSpawnPoints()
     {
-        GameObject enemyPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
-        if (player.position.y < 400)
+        if (groundTilemap == null || spawnPointPrefab == null)
         {
-            enemyPrefab = enemyPrefabs[1];
-        }else
-        {
-            enemyPrefab = enemyPrefabs[0];
+            Debug.Log("Error: spawner missing tilemap or spawn point prefab");
+            return;
         }
-        return enemyPrefab;
+
+        foreach (SpawnPointTrigger sp in spawnPoints)
+        {
+            if (sp != null) Destroy(sp.gameObject);
+        }
+        spawnPoints.Clear();
+
+        BoundsInt b = groundTilemap.cellBounds;
+
+        for (int x = b.xMin; x < b.xMax; x += pointSpacing)
+        {
+            for (int y = b.yMin + 1; y < b.yMax - headroom; y++)
+            {
+                Vector3Int cell = new(x, y, 0);
+                if (!IsValidFloor(cell)) continue;
+
+                CreateSpawnPoint(cell);
+                y += headroom;
+            }
+        }
+        pointsBuilt = spawnPoints.Count > 0;
+        Debug.Log($"EnemySpawner: built {spawnPoints.Count} spawn points, bounds {b}");
     }
 
+    private bool IsValidFloor(Vector3Int cell)
+    {
+        if (!groundTilemap.HasTile(cell + Vector3Int.down)) return false;     // ground
+        for (int i = 0; i < headroom; i++)
+            if (groundTilemap.HasTile(cell + Vector3Int.up * i)) return false; // space
+        return true;
+    }
+
+    private void CreateSpawnPoint(Vector3Int cell)
+    {
+        Vector3 worldPos = groundTilemap.GetCellCenterWorld(cell);
+        SpawnPointTrigger sp = Instantiate(spawnPointPrefab, worldPos, Quaternion.identity, transform);
+
+        CircleCollider2D circle = sp.GetComponent<CircleCollider2D>();
+        circle.isTrigger = true;
+        //circle.radius = triggerRadius;
+
+        sp.spawner = this;
+        sp.cell = cell;
+        spawnPoints.Add(sp);
+    }
+
+    public void OnPlayerNearPoint(SpawnPointTrigger sp)
+    {
+        if (player == null) return;
+        if (sp.currentEnemy != null) return;
+        if (Time.time < nextSpawnTime) return;
+        if (Time.time - sp.lastUsed < pointCooldown) return;
+
+        CleanAliveList();
+        if (aliveEnemies.Count >= maxEnemies) return;
+
+        Vector2 spawnPosition = sp.transform.position;
+
+        if (((Vector2)player.position - spawnPosition).sqrMagnitude < minRadius * minRadius) return;
+        if (IsOnScreen(spawnPosition)) return;
+        if (IsNearRecentDeath(spawnPosition)) return;
+        if (!IsValidFloor(sp.cell)) return;
+
+        GameObject enemy = SpawnEnemyAt(spawnPosition);
+        if (enemy == null) return;
+
+        sp.currentEnemy = enemy;
+        sp.lastUsed = Time.time;
+        nextSpawnTime = Time.time + spawnInterval;
+    }
 }
