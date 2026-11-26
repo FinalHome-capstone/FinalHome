@@ -109,6 +109,7 @@ public class TerrainGenerator : MonoBehaviour
             {
                 ShowChunk();
                 PlacePlayerOnSurface();
+                SetSortingOrder(0);
             }
 
     }
@@ -264,11 +265,13 @@ public class TerrainGenerator : MonoBehaviour
                         Mathf.FloorToInt(val_y*MAX_HEIGHT),0,MAX_HEIGHT);
 
 
+
                 for (int atHeight = 0; atHeight < heightValues[x]; atHeight++)
                 {
 
                     sourceTiles[atHeight][x] = new Tile.Tile(x*32,atHeight*32); 
-                    
+
+                    //sourceTiles[atHeight][x].SetMineSoftness(0.8f);
 
                      if(atHeight < MAX_HEIGHT*0.99f)
                         {
@@ -303,6 +306,7 @@ public class TerrainGenerator : MonoBehaviour
                           if (sourceTiles[y][x] != null)
                             sourceTiles[y][x].currType = Tile.Tile.TYPE.STONE;
 
+                        //sourceTiles[y][x].SetMineSoftness(0.5f);
                     }
                     
                     if(y < MAX_HEIGHT * 0.95f)

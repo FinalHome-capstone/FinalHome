@@ -100,17 +100,23 @@ public class TerrainTests
     {
         //Arrange
         TerrainOperations terrainOperations = new TerrainOperations();
+        GameObject tileMiningAnim = GameObject.Instantiate(tileMiningAnimatedSquare);
+        GameObject terrainGeneratorInstance = GameObject.Instantiate(terrainGen);
+
+        terrainGeneratorInstance.GetComponent<TerrainGenerator>().GenerateTerrain();
 
         int tile_x = 0;
         int tile_y = 0;
 
+        terrainOperations.SetMiningAnimationHandler(tileMiningAnim.GetComponent<MiningAnimationTileHandler>());
+        terrainOperations.SetTerrain(terrainGeneratorInstance);
+
         //Act
         //tileMiningAnimation.GetComponent<MiningAnimationTileHandler>().Mine(50);
-        terrainOperations.MineTile(tile_x,tile_y,50);
+        terrainOperations.MineTile(tile_x,tile_y,0.5f);
+        terrainOperations.MineTile(tile_x,tile_y,0.5f);
 
-        //Debug.Log(tileMiningAnimatedSquare.GetComponent<MiningAnimationTileHandler>().GetYScale());
-        terrainOperations.MineTile(tile_x,tile_y,50);
-        //Debug.Log(tileMiningAnimatedSquare.GetComponent<MiningAnimationTileHandler>().GetYScale());
+        //Debug.Log(tileMiningAnim.GetComponent<MiningAnimationTileHandler>().GetYScale());
 
         //Assert
         Assert.IsTrue(terrainOperations.IsMiningAnimationFinished());
@@ -121,13 +127,19 @@ public class TerrainTests
     {
         //Arrange
         TerrainOperations terrainOperations = new TerrainOperations();
+        GameObject tileMiningAnim = GameObject.Instantiate(tileMiningAnimatedSquare);
+        GameObject terrainGeneratorInstance = GameObject.Instantiate(terrainGen);
+
+        terrainGeneratorInstance.GetComponent<TerrainGenerator>().GenerateTerrain();
+        terrainOperations.SetTerrain(terrainGeneratorInstance);
+        terrainOperations.SetMiningAnimationHandler(tileMiningAnim.GetComponent<MiningAnimationTileHandler>());
 
         int tile_x = 0;
         int tile_y = 0;
 
         //Act
         //tileMiningAnimation.GetComponent<MiningAnimationTileHandler>().Mine(50);
-        terrainOperations.MineTile(tile_x,tile_y,50);
+        terrainOperations.MineTile(tile_x,tile_y,0.2f);
         //Debug.Log(tileMiningAnimatedSquare.GetComponent<MiningAnimationTileHandler>().GetYScale());
 
         //Assert
@@ -144,6 +156,8 @@ public class TerrainTests
         yield return null;
 
         GameObject terrainGeneratorInstance = GameObject.FindGameObjectWithTag("TerrainGenerator");
+        GameObject tileMiningAnim = GameObject.FindGameObjectWithTag("MiningAnimation");
+
         Camera camera = GameObject.FindAnyObjectByType<Camera>();
 
         terrainGeneratorInstance.GetComponent<TerrainGenerator>().SetSortingOrder(0);
@@ -158,25 +172,23 @@ public class TerrainTests
 
         camera.transform.position = new Vector3(tile_x_pos, tile_y_pos, Camera.main.transform.position.z);
 
+        terrainOperations.SetTerrain(terrainGeneratorInstance);
+        terrainOperations.SetMiningAnimationHandler(tileMiningAnim.GetComponent<MiningAnimationTileHandler>());
+
         //Act
         Vector2 tilePos = new Vector2(terrainGeneratorInstance.GetComponent<TerrainGenerator>().getChunk().getTileAtChunk(0, 0).GetX(), terrainGeneratorInstance.GetComponent<TerrainGenerator>().getChunk().getTileAtChunk(0, 0).GetY());
         //tileMiningAnimation.GetComponent<MiningAnimationTileHandler>().PositionAtTile(tile_x_pos, tile_y_pos);
 
-        terrainOperations.SetTerrain(terrainGeneratorInstance);
+        //tileMiningAnimation.GetComponent<MiningAnimationTileHandler>().Mine(50);
+        minedTile = terrainOperations.MineTile(tile_x_pos, tile_y_pos,0.5f);
 
         //tileMiningAnimation.GetComponent<MiningAnimationTileHandler>().Mine(50);
-        minedTile = terrainOperations.MineTile(tile_x_pos, tile_y_pos,50);
-
-        //yield return new WaitForSeconds(2);
-
-        //tileMiningAnimation.GetComponent<MiningAnimationTileHandler>().Mine(50);
-        minedTile = terrainOperations.MineTile(tile_x_pos, tile_y_pos,50);
+        minedTile = terrainOperations.MineTile(tile_x_pos, tile_y_pos,0.5f);
 
 
         //Assert
 
         Assert.IsNotNull(minedTile);
-        //Assert.GreaterOrEqual(tileMiningAnimation.GetComponent<MiningAnimationTileHandler>().GetYScale(), 1);
         Assert.IsTrue(terrainOperations.IsMiningAnimationFinished());
 
         Vector2 expected = tilePos;
@@ -187,16 +199,21 @@ public class TerrainTests
 
         yield return new WaitForSeconds(5);
 
-
     }
+
 
     [Test]
     public void CheckIfMiningAnimationResets_Test()
     {
         //Arrange
         TerrainOperations terrainOperations = new TerrainOperations();
-        GameObject terrainGeneratorInstance = GameObject.FindGameObjectWithTag("TerrainGenerator");
+        GameObject tileMiningAnim = GameObject.Instantiate(tileMiningAnimatedSquare);
+        GameObject terrainGeneratorInstance = GameObject.Instantiate(terrainGen);
+
         terrainGeneratorInstance.GetComponent<TerrainGenerator>().GenerateTerrain();
+
+        terrainOperations.SetTerrain(terrainGeneratorInstance);
+        terrainOperations.SetMiningAnimationHandler(tileMiningAnim.GetComponent<MiningAnimationTileHandler>());
 
         //Act
         terrainOperations.MineTile(0, 0, 50);
@@ -206,6 +223,13 @@ public class TerrainTests
 
         //Assert
         Assert.IsFalse(terrainOperations.IsMiningAnimationFinished());
+    }
+
+
+    [UnityTest]
+    public void PlayerMinesCorrectTileTest()
+    {
+        
     }
 
 
@@ -222,6 +246,14 @@ public class TerrainTests
        //Check if its a specific type
     }
 
+
+    [Test]
+    public void CorrectTileHighlightTest()
+    {
+        
+    }
+
+     
 
 }
 

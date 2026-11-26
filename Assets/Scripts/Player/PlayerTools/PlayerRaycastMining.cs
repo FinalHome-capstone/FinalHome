@@ -2,8 +2,11 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
+using MiningAnimation;
+using TerrainGeneration;
 public class PlayerRaycastMining : MonoBehaviour
 {
+
     [Header("References")]
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Tilemap mineableTilemap;
@@ -13,6 +16,7 @@ public class PlayerRaycastMining : MonoBehaviour
     [Header("Pickaxe viusal")]
     [SerializeField] private Transform pickaxePivot;
     [SerializeField] private GameObject pickaxeSpriteObject;
+    private TerrainOperations terrainOperations;
 
     [Header("Mining settings")]
     [SerializeField] private LayerMask mineableLayer;
@@ -41,6 +45,16 @@ public class PlayerRaycastMining : MonoBehaviour
         playerAnimation = GetComponentInChildren<PlayerAnimationHandler>();
         if (miningOrigin == null) miningOrigin = transform;
         if (mainCamera == null) mainCamera = Camera.main;
+
+        terrainOperations = new TerrainOperations();
+
+        GameObject terrainGenInstance = GameObject.FindGameObjectWithTag("TerrainGenerator");
+        GameObject tileMiningAnimationInstance = GameObject.FindGameObjectWithTag("MiningAnimation");
+
+        terrainOperations.SetTerrain(terrainGenInstance);
+        terrainOperations.SetMiningAnimationHandler(tileMiningAnimationInstance.GetComponent<MiningAnimationTileHandler>());
+        terrainOperations.SetTerrainTilemap(mineableTilemap);
+
     }
 
     private void Update()
@@ -118,14 +132,42 @@ public class PlayerRaycastMining : MonoBehaviour
             Vector3Int cell = mineableTilemap.WorldToCell(hit.point - hit.normal * cellSize * 0.2f);
 
             TileBase tile = mineableTilemap.GetTile(cell);
+
+
+            //TODO: Implement from 'TerrainOperations.cs' instead
             if (tile != null)
             {
+                /*
                 bool isStone = System.Array.IndexOf(stoneTileNames, tile.name) >= 0;
                 mineableTilemap.SetTile(cell, null);
                 AudioManager.Play(isStone ? Sound.Stone : Sound.Dig);
 
                 if (PlayerInventory.Instance != null)
                     PlayerInventory.Instance.CollectTile(tile.name);
+                */
+
+                bool isStone = System.Array.IndexOf(stoneTileNames, tile.name) >= 0;
+                AudioManager.Play(isStone ? Sound.Stone : Sound.Dig);
+
+                if (isStone)
+                {
+                        float pickaxe_coefficient = 0.5f;
+                        float stone_softness = 0.2f;
+                        
+                        terrainOperations.MineTile(cell.x, cell.y, stone_softness + pickaxe_coefficient);
+
+                } else
+                {
+                        terrainOperations.MineTile(cell.x, cell.y, 0.4f);
+                }
+
+
+                if (terrainOperations.IsMiningAnimationFinished())
+                {
+                    terrainOperations.ResetMineAnimation();
+                    if (PlayerInventory.Instance != null)
+                        PlayerInventory.Instance.CollectTile(tile.name);
+                }
             }
         }
 
