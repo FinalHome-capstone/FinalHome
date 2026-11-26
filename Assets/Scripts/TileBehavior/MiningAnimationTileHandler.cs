@@ -56,6 +56,9 @@ namespace MiningAnimation
         {
             if(y <= 1)
                 transform.localScale = new Vector2(initialSize.x, y);
+            else
+                transform.localScale = new Vector2(initialSize.x, 1);
+
         }
 
         public int GetX() { return tileX; }
@@ -71,8 +74,8 @@ namespace MiningAnimation
         private void UpdatePosition()
         {
             float height = transform.localScale.y * tileScale;
-            transform.position = new Vector2((tileX + 0.5f) * tileScale,
-                                             tileY * tileScale + height / 2f);
+            transform.position = new Vector2((tileX + 0.5f),
+                                             tileY + height + 0.3f);
         }
 
         public double GetMinedPercentage() { return minedPercentage; }
